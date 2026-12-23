@@ -56,17 +56,13 @@ node --test tests/*.test.mjs
 
 ## Deploy
 
-Static site. Deploy the folder to Vercel, Netlify, or any static host.
-
-```bash
-vercel --prod
-```
-
-Cloudflare Workers is also set up (`wrangler.jsonc`, `.assetsignore`, `_headers`). Keep `_headers` and `vercel.json` in step:
+The live site runs on Cloudflare Workers at https://gabriel.kellelectricals.com as the `gabriel-ioryem` Worker. Merging to `main` does not publish it. To publish, run this from the project folder:
 
 ```bash
 npx wrangler deploy
 ```
+
+`wrangler.jsonc` holds the settings, `_headers` the security and cache headers, and `.assetsignore` the files kept off the public site.
 
 ## License
 

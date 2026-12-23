@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gabriel-ioryem.vercel.app/sitemap.xml
+Sitemap: https://gabriel.kellelectricals.com/sitemap.xml

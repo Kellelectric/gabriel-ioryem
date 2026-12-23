@@ -302,7 +302,7 @@
       if (title) title.textContent = "Thanks, " + firstName + ". Your brief is ready.";
 
       const subject = "Project brief: " + data.needs.join(", ");
-      const body = ["Hello, this is " + data.name + ". Here is a short brief from gabriel-ioryem.vercel.app.", ""]
+      const body = ["Hello, this is " + data.name + ". Here is a short brief from gabriel.kellelectricals.com.", ""]
         .concat(rows.map(([label, value]) => label + ": " + value)).join("\n");
       const mailto = "mailto:gabrielioryem@kellelectricals.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
       const mailLink = byId("lead-mailto");
