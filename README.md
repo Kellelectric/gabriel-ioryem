@@ -62,6 +62,12 @@ Static site. Deploy the folder to Vercel, Netlify, or any static host.
 vercel --prod
 ```
 
+Cloudflare Workers is also set up (`wrangler.jsonc`, `.assetsignore`, `_headers`). Keep `_headers` and `vercel.json` in step:
+
+```bash
+npx wrangler deploy
+```
+
 ## License
 
 All content © Gabriel Ioryem / Kell Electricals Ltd. All rights reserved.
