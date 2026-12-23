@@ -29,7 +29,10 @@ npx esbuild src/night.js --banner:js="/* Includes three.js r188, MIT License, Co
 
 - `assets/site.css`: shared header, footer, tokens and buttons
 - `assets/study.css`, `assets/directory.css`, `assets/tools.css`, `assets/notfound.css`, `assets/cv.css`: page types
-- `assets/studies/`: one picture per study, drawn with the homepage's 3D street. `src/studies.js` holds the camera positions and the extra objects. To retake one, bundle that file with esbuild, call `drawStudy(canvas, "<study folder name>", 2000, 1000)` on a page, save the canvas, then export `<name>.webp` (2000 wide), `<name>-900.webp` and `<name>-share.jpg` (1200 by 630, shown when the link is shared).
+- `assets/scene.js`: puts a live 3D scene over the picture in any element with `data-scene`. Visitors can drag to look around. The picture stays with data saver on or without 3D support, and nothing moves by itself for visitors who prefer reduced motion.
+- `assets/scenes.js`: the scenes themselves (camera, extra objects, moving parts, how far a visitor may turn), including the calculators' bench. It needs no build step.
+- `assets/studies/`: the still picture for each scene (`<name>.webp` 2000 wide, `<name>-900.webp`) and, for studies, `<name>-share.jpg` (1200 by 630, shown when the link is shared). Retake them if a scene changes: draw it with `createNight(canvas, { still: true, shot })` and save the canvas.
+- After changing `night.js`, `scenes.js`, `scene.js` or a stylesheet, raise its `?v=` number wherever it is linked.
 - `assets/fonts/archivo.woff2`: self-hosted, SIL Open Font License. three.js is MIT licensed.
 
 ## Local preview

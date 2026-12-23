@@ -19,8 +19,8 @@
   <meta property="og:url" content="https://gabriel.kellelectricals.com/engineering-tools/">
   <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/fonts.css">
-  <link rel="stylesheet" href="/assets/site.css?v=2">
-  <link rel="stylesheet" href="/assets/tools.css?v=2">
+  <link rel="stylesheet" href="/assets/site.css?v=3">
+  <link rel="stylesheet" href="/assets/tools.css?v=3">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -45,20 +45,17 @@
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-bar"><div class="wrap bar-row"><a class="brand" href="/">Gabriel Ioryem</a><nav class="bar-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/projects/">Studies</a><a href="/engineering-tools/" aria-current="page">Calculators</a><a href="/cv/">CV</a></nav><a class="nav-cta" href="/#contact">Message me</a></div></header>
   <main id="main-content">
-  <section class="hero">
-    <div class="wrap">
-      <h1>Check the numbers yourself</h1>
-      <p class="hero-copy">Four quick calculators for the early questions: how much current, how much voltage drop, how many panels, how much battery. Change a figure and the answer updates. Nothing you type leaves this page.</p>
-    </div>
-  </section>
-    <div class="wrap">
-    <div class="intro">
-      <h2>What they’re for</h2>
-      <p class="intro-note">Use them to understand the size of a job before you talk to anyone. They don’t choose your cables, breakers or inverter. That needs a look at the actual site.</p>
-    </div>
-    <div class="tool-grid">
-      <section class="tool" aria-labelledby="current-title">
-        <div class="tool-head"><div><h3 id="current-title">Load current estimate</h3><p class="tool-sub">Estimate steady-state current from useful load output power, voltage, power factor and efficiency.</p></div></div>
+    <div class="bench">
+      <div class="bench-view">
+        <div class="scene" data-scene="bench"><img src="/assets/studies/bench.webp" srcset="/assets/studies/bench-900.webp 900w, /assets/studies/bench.webp 1600w" sizes="(max-width:900px) 100vw, 55vw" width="1600" height="1280" alt="A clamp meter around a cable between a supply board and a load, with the current on its screen" fetchpriority="high"></div>
+        <p class="bench-note" id="bench-note">Change a number and watch it here.</p>
+      </div>
+      <div class="bench-side">
+        <h1>Check the numbers yourself</h1>
+        <p class="hero-copy">Four quick calculators for the early questions: how much current, how much voltage drop, how many panels, how much battery. Change a figure and the scene changes with it. Nothing you type leaves this page.</p>
+        <p class="hero-copy">They show the size of a job. They don’t choose your cables, breakers or inverter. That needs a look at the actual site.</p>
+        <section class="tool" data-station="0" aria-labelledby="current-title">
+        <div class="tool-head"><div><h2 id="current-title">Load current estimate</h2><p class="tool-sub">Estimate steady-state current from useful load output power, voltage, power factor and efficiency.</p></div></div>
         <div class="fields">
           <div class="field"><label for="current-phase">Supply type</label><select id="current-phase"><option value="1">Single-phase</option><option value="3">Three-phase</option></select></div>
           <div class="field"><label for="current-power">Useful output power (kW)</label><input id="current-power" type="number" min="0.01" max="100000" step="any" value="5"></div>
@@ -71,8 +68,8 @@
         <p class="assumption">Excludes motor starting current, harmonics, demand/diversity, unbalance and transient loading. Enter the equipment's useful/output power when applying efficiency. If you already have measured electrical input power, set efficiency to 100%.</p>
       </section>
 
-      <section class="tool" aria-labelledby="drop-title">
-        <div class="tool-head"><div><h3 id="drop-title">Resistive voltage drop</h3><p class="tool-sub">A simplified conductor-resistance estimate.</p></div></div>
+        <section class="tool" data-station="1" aria-labelledby="drop-title">
+        <div class="tool-head"><div><h2 id="drop-title">Resistive voltage drop</h2><p class="tool-sub">A simplified conductor-resistance estimate.</p></div></div>
         <div class="fields">
           <div class="field"><label for="drop-phase">Circuit type</label><select id="drop-phase"><option value="1">Single-phase / DC loop</option><option value="3">Balanced three-phase</option></select></div>
           <div class="field"><label for="drop-metal">Conductor material</label><select id="drop-metal"><option value="cu">Copper</option><option value="al">Aluminium</option></select></div>
@@ -86,8 +83,8 @@
         <p class="assumption">This is a resistance-only estimate. It excludes conductor operating-temperature correction, AC reactance, power factor, harmonics, joints and installation conditions. It is not a cable-sizing approval.</p>
       </section>
 
-      <section class="tool" aria-labelledby="pv-title">
-        <div class="tool-head"><div><h3 id="pv-title">Solar PV array estimate</h3><p class="tool-sub">Estimate array capacity from daily energy and solar resource.</p></div></div>
+        <section class="tool" data-station="2" aria-labelledby="pv-title">
+        <div class="tool-head"><div><h2 id="pv-title">Solar PV array estimate</h2><p class="tool-sub">Estimate array capacity from daily energy and solar resource.</p></div></div>
         <div class="fields">
           <div class="field"><label for="pv-energy">Daily energy demand (kWh)</label><input id="pv-energy" type="number" min="0.1" max="1000000" step="0.1" value="15"></div>
           <div class="field"><label for="pv-hours">Peak sun hours (h/day)</label><input id="pv-hours" type="number" min="0.1" max="12" step="0.1" value="5"></div>
@@ -98,8 +95,8 @@
         <p class="assumption">A first-pass energy estimate only. Actual yield depends on location and season, shading, orientation, temperature, soiling, system losses, clipping and load timing. Use site-specific solar data for design.</p>
       </section>
 
-      <section class="tool" aria-labelledby="battery-title">
-        <div class="tool-head"><div><h3 id="battery-title">Battery energy capacity</h3><p class="tool-sub">Estimate nominal storage for a defined critical-load autonomy.</p></div></div>
+        <section class="tool" data-station="3" aria-labelledby="battery-title">
+        <div class="tool-head"><div><h2 id="battery-title">Battery energy capacity</h2><p class="tool-sub">Estimate nominal storage for a defined critical-load autonomy.</p></div></div>
         <div class="fields">
           <div class="field"><label for="battery-energy">Critical-load energy (kWh/day)</label><input id="battery-energy" type="number" min="0.1" max="1000000" step="0.1" value="8"></div>
           <div class="field"><label for="battery-days">Autonomy (days)</label><input id="battery-days" type="number" min="0.1" max="30" step="0.1" value="1"></div>
@@ -110,17 +107,19 @@
         <p class="formula"><strong>Formula:</strong> nominal capacity ≈ daily critical-load energy × autonomy ÷ (usable DoD × discharge-path efficiency).</p>
         <p class="assumption">Does not check battery power rating, surge capability, temperature derating, ageing reserve, BMS limits, charge rate or inverter compatibility. Confirm manufacturer limits and required end-of-life autonomy.</p>
       </section>
-    </div>
-    <aside class="disclaimer">
+        <aside class="disclaimer">
       <strong>Engineering responsibility and limitations</strong>
       <p>All outputs are indicative calculations based only on the values entered. They are not a quotation, electrical design, installation instruction, compliance certificate or substitute for inspection and verification. Final engineering must consider applicable Nigerian requirements, relevant IEC/BS standards, equipment manufacturer data, site conditions, protection coordination, earthing, environmental factors and competent professional review. No values entered here are transmitted or stored by this page.</p>
     </aside>
+      </div>
     </div>
   </main>
   <footer class="site-foot"><div class="wrap foot-row"><span>© 2026 Gabriel Ioryem, Abuja, Nigeria</span><nav aria-label="Footer navigation"><a href="/">Home</a><a href="/projects/">Studies</a><a href="/engineering-tools/">Calculators</a><a href="/cv/">CV</a><a href="https://kellelectricals.com" target="_blank" rel="noopener">Kell Electricals Ltd</a></nav></div></footer>
   <script type="module">
     import { estimateLoadCurrent, estimateVoltageDrop, estimatePvArrayKwp, estimateBatteryCapacityKwh } from "./calculations.mjs";
+    import { ready } from "/assets/scene.js?v=1";
     (() => {
+      const now = {}; // what the 3D bench shows
       const byId = id => document.getElementById(id);
       const inputs = Array.from(document.querySelectorAll(".fields input, .fields select"));
       const read = id => Number(byId(id).value);
@@ -166,36 +165,53 @@
           powerFactor:read("current-pf"),
           efficiencyPercent:read("current-eff")
         });
-        byId("current-result").textContent=fmt(amps);
+        byId("current-result").textContent=fmt(amps); now.amps=amps;
       };
       const updateDrop = () => {
         const ids=["drop-current","drop-length","drop-area","drop-voltage"];
         if(!valid(ids,(_,n)=>n>0)){byId("drop-result").textContent="Check inputs";byId("drop-percent").textContent="";return;}
         const phase=byId("drop-phase").value, i=read("drop-current"), l=read("drop-length"), area=read("drop-area"), voltage=read("drop-voltage");
         const drop=estimateVoltageDrop({phase,currentA:i,routeLengthM:l,conductorAreaMm2:area,material:byId("drop-metal").value});
-        byId("drop-result").textContent=fmt(drop);
+        byId("drop-result").textContent=fmt(drop); Object.assign(now,{drop,volts:voltage,length:l,area});
         byId("drop-percent").textContent="V · "+fmt(drop/voltage*100)+"%";
       };
       const updatePv = () => {
         const ids=["pv-energy","pv-hours","pv-pr"];
         if(!valid(ids,(id,n)=>id==="pv-pr"?n>0&&n<=100:n>0)){byId("pv-result").textContent="Check inputs";return;}
-        byId("pv-result").textContent=fmt(estimatePvArrayKwp({
+        now.kwp=estimatePvArrayKwp({
           dailyEnergyKwh:read("pv-energy"),
           peakSunHours:read("pv-hours"),
           performanceRatioPercent:read("pv-pr")
-        }));
+        });
+        byId("pv-result").textContent=fmt(now.kwp);
       };
       const updateBattery = () => {
         const ids=["battery-energy","battery-days","battery-dod","battery-eff"];
         if(!valid(ids,(id,n)=>(id==="battery-dod"||id==="battery-eff")?n>0&&n<=100:n>0)){byId("battery-result").textContent="Check inputs";return;}
-        byId("battery-result").textContent=fmt(estimateBatteryCapacityKwh({
+        now.kwh=estimateBatteryCapacityKwh({
           dailyCriticalLoadKwh:read("battery-energy"),
           autonomyDays:read("battery-days"),
           depthOfDischargePercent:read("battery-dod"),
           dischargeEfficiencyPercent:read("battery-eff")
-        }));
+        });
+        byId("battery-result").textContent=fmt(now.kwh);
       };
-      const update = () => {updateCurrent();updateDrop();updatePv();updateBattery();};
+      let view = null, station = 0;
+      const whole = n => n.toLocaleString("en"), count = (n, one, many) => "about " + whole(n) + " " + (n === 1 ? one : many);
+      const notes = [
+        () => fmt(now.amps) + " A through the cable. It’s drawn thicker as the current rises.",
+        () => { const left = Math.max(0, now.volts - now.drop); return fmt(left) + " V left at the far end. The lamp dims as the drop grows."; },
+        () => { const n = Math.max(1, Math.ceil(now.kwp / .45 - 1e-9)); return "That’s " + count(n, "panel", "panels") + " if each one is 450 W." + (n > 60 ? " The scene stops at 60." : ""); },
+        () => { const n = Math.max(1, Math.ceil(now.kwh / 5 - 1e-9)); return "That’s " + count(n, "battery module", "battery modules") + " if each one holds 5 kWh." + (n > 64 ? " The scene stops at 64." : ""); }
+      ];
+      const show = () => { byId("bench-note").textContent = notes[station](); if (view) { Object.assign(view.shot.now, now); view.shot.station = station; view.shot.apply(); view.wake(); } };
+      const update = () => {updateCurrent();updateDrop();updatePv();updateBattery();show();};
+      const tools = [...document.querySelectorAll(".tool")], go = tool => { const n = +tool.dataset.station; if (n !== station) { station = n; show(); } };
+      tools.forEach(tool => tool.addEventListener("focusin", () => go(tool)));
+      // the bench follows whichever calculator is in the middle of the screen, unless one is being typed into
+      const follow = new IntersectionObserver(list => { if (document.activeElement?.closest(".tool")) return; const seen = list.find(e => e.isIntersecting); if (seen) go(seen.target); }, { rootMargin: matchMedia("(max-width:900px)").matches ? "-68% 0px -22% 0px" : "-45% 0px -45% 0px" });
+      tools.forEach(tool => follow.observe(tool));
+      ready.then(([mounted]) => { view = mounted; show(); });
       inputs.forEach(el=>el.addEventListener("input",update));
       inputs.forEach(el=>el.addEventListener("change",update));
       update();

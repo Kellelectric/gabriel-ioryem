@@ -217,11 +217,14 @@ function yourHouse(k) {
   for (let i = 0; i < 9; i++) k.add("leaf", -12.4 + i * 1.1, .7, 11, 1.2, 1, .9, i % 2 ? "#35563a" : "#43683f");
 }
 
+// What a scene in assets/scenes.js may build with
+const three = { BoxGeometry, CanvasTexture, Color, CylinderGeometry, Group, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, PlaneGeometry, PointLight, Quaternion, Euler, Vector3 };
+
 export function createNight(canvas, { lite = false, still = false, shot = null } = {}) {
   const renderer = new WebGLRenderer({ canvas, antialias: lite, powerPreference: "high-performance" });
   renderer.toneMapping = ACESFilmicToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFShadowMap; renderer.shadowMap.autoUpdate = false;
   const scene = new Scene(); scene.fog = new FogExp2("#000", .0062);
-  const camera = new PerspectiveCamera(38, 1, .5, 1800);
+  const camera = new PerspectiveCamera(38, 1, .5, 2600);
   const U = { uWave: { value: 0 }, uOwn: { value: 1 }, uRooms: { value: 0 }, uDay: { value: 0 }, uTime: { value: 0 }, uFog: { value: .0062 }, uFlash: { value: 0 }, uFogC: { value: new Color() }, uTop: { value: new Color() }, uHor: { value: new Color() }, uMid: { value: new Color() }, uSun: { value: new Vector3() }, uSunC: { value: new Color() }, uStars: { value: 0 }, uCloud: { value: 0 } };
 
   scene.add(new Mesh(new SphereGeometry(1500, 40, 24), new ShaderMaterial({
@@ -275,7 +278,7 @@ export function createNight(canvas, { lite = false, still = false, shot = null }
   const wires = new BufferGeometry(); wires.setAttribute("position", new BufferAttribute(new Float32Array(wire), 3));
   scene.add(new LineSegments(wires, new LineBasicMaterial({ color: "#15171c", transparent: true, opacity: .8 })));
   k.box(-31, 4.6, 23.4, 2.2, .16, 1.6, "#5a544e"); k.box(-31, 5.6, 23.4, 1.7, 1.8, 1.2, "#8b9298"); k.add("cyl", -32, 2.4, 23.4, .24, 4.8, .24, "#77706a"); k.add("cyl", -30, 2.4, 23.4, .24, 4.8, .24, "#77706a");
-  shot?.build?.(k, scene, { PointLight }); // extra objects for the study pictures, see src/studies.js
+  shot?.build?.(k, scene, three); // extra objects for the inner pages, see assets/scenes.js
   k.build(scene, U, lite);
 
   /* the rock on the horizon */
@@ -332,6 +335,9 @@ export function createNight(canvas, { lite = false, still = false, shot = null }
   for (const [x, y, z, w, h, d, ry] of [[-7.3, 10.6, 3.9, .16, 5.6, .16, 0], [-7.66, 3.9, 4.3, .17, 7.8, .17, 0], [-8.1, .36, 5.3, .16, .08, 2.3, -.45]]) { const m = new Mesh(new BoxGeometry(w, h, d), pathM); m.position.set(x, y, z); m.rotation.y = ry; path.add(m); }
   const rings = [0, 1, 2].map(() => { const m = new Mesh(new PlaneGeometry(1, 1), new ShaderMaterial({ transparent: true, depthWrite: false, blending: AdditiveBlending, uniforms: { a: { value: 0 } }, vertexShader: "varying vec2 u; void main(){ u=uv-.5; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }", fragmentShader: "uniform float a; varying vec2 u; void main(){ float r=length(u); gl_FragColor=vec4(vec3(.45,1.,.7),a*smoothstep(.4,.48,r)*smoothstep(.5,.485,r)); }" })); m.rotation.x = -Math.PI / 2; m.position.set(-8.6, .32, 6.4); scene.add(m); return m; });
 
+  const halo = (x, y, z, size, color) => { const s = new Sprite(new SpriteMaterial({ map: tex, color, blending: AdditiveBlending, depthWrite: false, transparent: true, fog: false })); s.position.set(x, y, z); s.scale.setScalar(size); scene.add(s); return s; };
+  shot?.setup?.(scene, { ...three, halo, castShadows: () => { renderer.shadowMap.needsUpdate = true; } });
+
   let strikeSeen = 0, onStrike = () => {};
   let composer, bloom;
   if (!lite) {
@@ -343,7 +349,9 @@ export function createNight(canvas, { lite = false, still = false, shot = null }
   const P = new Vector3(), T = new Vector3(), tmp = new Color();
   const resize = (w, h, dpr) => { W = w; H = h; ratio = dpr; renderer.setPixelRatio(dpr); renderer.setSize(w, h, false); if (composer) { composer.setPixelRatio(dpr); composer.setSize(w, h); } };
 
+  let yaw = 0, pitch = 0, yawTo = 0, pitchTo = 0, begun = 0;
   const frame = (now, dt) => {
+    if (shot) { begun ||= now; if (shot.chapterAt && !still) chapter = shot.chapterAt(now - begun); shot.tick?.(now, dt, still); }
     // power: the street follows the grid, your house does not
     const off = cut || chapter > .55, goal = off ? 1.35 : 0;
     if (still) wave = goal; else wave = off ? Math.min(goal, wave + dt * .95) : Math.max(0, wave - dt * 2.6);
@@ -387,7 +395,12 @@ export function createNight(canvas, { lite = false, still = false, shot = null }
     camera.position.copy(P); camera.fov = mix(v0.f, v1.f, u); camera.aspect = W / H;
     camera.setViewOffset(W, H, -mix(v0.s[0], v1.s[0], u) * W, -mix(v0.s[1], v1.s[1], u) * H, W, H); camera.lookAt(T);
     if (shot) {
-      camera.position.set(...shot.p); camera.fov = shot.f; camera.setViewOffset(W, H, -(shot.s?.[0] || 0) * W, -(shot.s?.[1] || 0) * H, W, H); camera.lookAt(T.set(...shot.t));
+      // drag to look around: the camera circles what it is looking at
+      const ease = still ? 1 : Math.min(1, dt * 5), sway = still ? 0 : Math.sin(now * .21) * .035, wide = W / H > 1.5 ? 1 : 0;
+      yaw += (yawTo - yaw) * ease; pitch += (pitchTo - pitch) * ease; T.set(...shot.t); P.set(...shot.p).sub(T);
+      const flat = Math.hypot(P.x, P.z), turn = Math.atan2(P.x, P.z) + yaw + sway, far = Math.hypot(flat, P.y) * Math.max(1, (shot.room || 0) / (W / H)), rise = Math.atan2(P.y, flat) + pitch;
+      camera.position.set(T.x + Math.sin(turn) * Math.cos(rise) * far, T.y + Math.sin(rise) * far, T.z + Math.cos(turn) * Math.cos(rise) * far);
+      camera.fov = shot.f; camera.setViewOffset(W, H, -(shot.s?.[0] || 0) * W * wide, -(shot.s?.[1] || 0) * H * wide, W, H); camera.lookAt(T);
       if (shot.at) { sun.target.position.set(...shot.at); sun.position.add(sun.target.position); }
     }
     const key = sky.toFixed(2); if (key !== shadowKey) { shadowKey = key; renderer.shadowMap.needsUpdate = true; }
@@ -400,6 +413,7 @@ export function createNight(canvas, { lite = false, still = false, shot = null }
     setCut(v) { if (v !== cut) { cut = v; if (v && chapter <= .55) dip = sparkT = last; } },
     set onStrike(f) { onStrike = f; },
     point(x, y) { mx = x; my = y; },
+    look(dx, dy) { const [a, b, c, d] = shot.turn || [-.4, .4, -.06, .22]; yawTo = clamp(yawTo + dx, a, b); pitchTo = clamp(pitchTo + dy, c, d); },
     render(now) { const dt = Math.min(.05, now - last || .016); last = now; frame(now, dt); },
     get dark() { return cut || chapter > .55; }
   };

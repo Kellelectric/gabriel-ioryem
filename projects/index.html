@@ -34,17 +34,20 @@
   </script>
   <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/fonts.css">
-  <link rel="stylesheet" href="/assets/site.css?v=2">
-  <link rel="stylesheet" href="/assets/directory.css?v=2">
+  <link rel="stylesheet" href="/assets/site.css?v=3">
+  <link rel="stylesheet" href="/assets/directory.css?v=3">
+  <script type="module" src="/assets/scene.js?v=1"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-bar"><div class="wrap bar-row"><a class="brand" href="/">Gabriel Ioryem</a><nav class="bar-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/projects/" aria-current="page">Studies</a><a href="/engineering-tools/">Calculators</a><a href="/cv/">CV</a></nav><a class="nav-cta" href="/#contact">Message me</a></div></header>
 
   <main id="main-content">
-    <section class="wrap index-head">
-      <h1>Ten kinds of job, and how I think each one through</h1>
+    <section class="scene-top">
+      <div class="scene" data-scene="studies"><img src="/assets/studies/studies.webp" srcset="/assets/studies/studies-900.webp 900w, /assets/studies/studies.webp 2000w" sizes="(max-width:760px) 180vw, 100vw" width="2000" height="1000" alt="A neighbourhood at night from the air, mostly dark, with one house fully lit" fetchpriority="high"></div>
+      <div class="wrap"><h1>Ten kinds of job, and how I think each one through</h1>
       <p>These are plain technical studies. Each one starts with the problem, works through the decisions, and ends with what should be tested before anyone calls the job finished. The pictures are drawn, not photos of clients’ sites.</p>
+      <p class="drawn"><span class="drag">Drag the picture to look around.</span></p></div>
     </section>
     <div class="project-grid" id="project-grid">
         <a class="project-card" href="/projects/residential-electrical-installation/"><span class="shot"><img src="/assets/studies/residential-electrical-installation-900.webp" srcset="/assets/studies/residential-electrical-installation-900.webp 900w, /assets/studies/residential-electrical-installation.webp 2000w" sizes="100vw" width="2000" height="1000" alt="A lit two-storey house on an Abuja street at dusk"></span><h2>Wiring a home</h2><p>Planning circuits, distribution and protection around how a home is used, maintained and expected to grow.</p></a>

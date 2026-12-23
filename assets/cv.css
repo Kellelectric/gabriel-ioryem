@@ -102,3 +102,12 @@ em{font-style:normal!important}
 .eyebrow:before{display:none}
 .actions .download-bio,.actions button{border-radius:10px}
 .note a{color:#3b5195;text-decoration:underline;text-underline-offset:3px}
+
+/* The street at dusk behind the top of the sheet. Never printed. */
+.scene{position:relative;overflow:hidden;background:#0c1a40}
+.scene img,.scene canvas{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.scene canvas{opacity:0;transition:opacity .9s;touch-action:pan-y;cursor:grab}
+.scene.live canvas{opacity:1}
+.cv-scene{height:clamp(240px,44vw,560px)}
+.cv-scene+.sheet{position:relative;margin-top:clamp(-150px,-10vw,-50px)}
+@media print{@page{margin:11mm 14mm}.cv-scene,.note,.sheet footer,.where{display:none!important}.cv-scene+.sheet{margin-top:0;zoom:.74}.summary{max-width:none}} /* one page */
