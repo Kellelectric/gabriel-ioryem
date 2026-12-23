@@ -5,7 +5,6 @@
   const progress = document.getElementById("scroll-progress");
   const menuToggle = document.getElementById("menu-toggle");
   const mobileNav = document.getElementById("mobile-navigation");
-  const exploreTrack = document.getElementById("explore-track");
 
   const closeMenu = (returnFocus = false) => {
     if (!menuToggle || !mobileNav) return;
@@ -57,15 +56,6 @@
   window.addEventListener("scroll", updateScroll, { passive: true });
   updateScroll();
 
-  // Soft glow that follows the pointer across engineering cards.
-  if (window.matchMedia("(hover: hover)").matches) {
-    document.querySelectorAll(".study-card").forEach(card => card.addEventListener("pointermove", event => {
-      const box = card.getBoundingClientRect();
-      card.style.setProperty("--mx", event.clientX - box.left + "px");
-      card.style.setProperty("--my", event.clientY - box.top + "px");
-    }));
-  }
-
   const revealItems = document.querySelectorAll(".fade-up, .reveal-line");
   if ("IntersectionObserver" in window) {
     const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
@@ -83,132 +73,21 @@
     line.style.transitionDelay = (120 + index * 110) + "ms";
   });
 
-  if (exploreTrack) {
-    const arrows = document.querySelectorAll("[data-scroll]");
-    const links = [...exploreTrack.querySelectorAll("a[href^='#']")];
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let loopWidth = 0;
-    let animationFrame = 0;
-    let previousFrame = 0;
-    let hoverPaused = false;
-    let focusPaused = false;
-    let pauseUntil = 0;
-
-    // Duplicate the links once so the strip can glide continuously without
-    // removing the original, keyboard-accessible navigation links.
-    if (!reducedMotion.matches && exploreTrack.scrollWidth > exploreTrack.clientWidth + 4) {
-      const copies = links.map(link => {
-        const copy = link.cloneNode(true);
-        copy.removeAttribute("id");
-        copy.removeAttribute("aria-current");
-        copy.classList.remove("is-current");
-        copy.setAttribute("aria-hidden", "true");
-        copy.tabIndex = -1;
-        copy.dataset.autoCopy = "true";
-        return copy;
+  // Mark the section being read in the desktop navigation.
+  const navLinks = [...document.querySelectorAll(".desktop-nav a[href^='#']")];
+  if (navLinks.length && "IntersectionObserver" in window) {
+    const sectionObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      const id = "#" + entry.target.id;
+      navLinks.filter(link => link.getAttribute("href") === id).forEach(link => {
+        link.classList.toggle("is-current", entry.isIntersecting);
+        if (entry.isIntersecting) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
       });
-      copies.forEach(copy => exploreTrack.appendChild(copy));
-      exploreTrack.dataset.autoSliding = "true";
-      exploreTrack.style.scrollSnapType = "none";
-      exploreTrack.style.scrollBehavior = "auto";
-      loopWidth = copies[0].getBoundingClientRect().left - links[0].getBoundingClientRect().left;
-    }
-
-    const pauseAuto = (duration = 2600) => {
-      pauseUntil = Math.max(pauseUntil, performance.now() + duration);
-    };
-    const updateArrows = () => {
-      const max = exploreTrack.scrollWidth - exploreTrack.clientWidth;
-      const looping = exploreTrack.dataset.autoSliding === "true";
-      const prev = document.querySelector('[data-scroll="prev"]');
-      const next = document.querySelector('[data-scroll="next"]');
-      if (prev) prev.disabled = !looping && exploreTrack.scrollLeft <= 2;
-      if (next) next.disabled = !looping && exploreTrack.scrollLeft >= max - 2;
-    };
-
-    arrows.forEach(button => button.addEventListener("click", () => {
-      pauseAuto(3200);
-      exploreTrack.scrollBy({
-        left: (button.dataset.scroll === "next" ? 1 : -1) * Math.max(180, exploreTrack.clientWidth * 0.65),
-        behavior: "smooth"
-      });
-    }));
-    exploreTrack.addEventListener("scroll", updateArrows, { passive: true });
-    exploreTrack.addEventListener("pointerenter", () => { hoverPaused = true; });
-    exploreTrack.addEventListener("pointerleave", () => { hoverPaused = false; pauseAuto(900); });
-    exploreTrack.addEventListener("focusin", () => { focusPaused = true; });
-    exploreTrack.addEventListener("focusout", event => {
-      if (!exploreTrack.contains(event.relatedTarget)) {
-        focusPaused = false;
-        pauseAuto(1400);
-      }
+    }), { rootMargin: "-30% 0px -69% 0px" });
+    navLinks.forEach(link => {
+      const section = document.querySelector(link.getAttribute("href"));
+      if (section) sectionObserver.observe(section);
     });
-    exploreTrack.addEventListener("pointerdown", () => pauseAuto(3200));
-    exploreTrack.addEventListener("touchstart", () => pauseAuto(3200), { passive: true });
-    exploreTrack.addEventListener("wheel", () => pauseAuto(2400), { passive: true });
-    window.addEventListener("resize", updateArrows);
-    document.addEventListener("visibilitychange", () => {
-      previousFrame = 0;
-    });
-    updateArrows();
-
-    const animateExplore = timestamp => {
-      if (!previousFrame) previousFrame = timestamp;
-      const elapsed = Math.min(40, timestamp - previousFrame);
-      previousFrame = timestamp;
-      if (
-        loopWidth > 0 &&
-        !document.hidden &&
-        !hoverPaused &&
-        !focusPaused &&
-        timestamp >= pauseUntil &&
-        !reducedMotion.matches
-      ) {
-        exploreTrack.scrollLeft += elapsed * 0.022;
-        if (exploreTrack.scrollLeft >= loopWidth) exploreTrack.scrollLeft -= loopWidth;
-      }
-      animationFrame = window.requestAnimationFrame(animateExplore);
-    };
-    if (loopWidth > 0) animationFrame = window.requestAnimationFrame(animateExplore);
-
-    if (reducedMotion.addEventListener) {
-      reducedMotion.addEventListener("change", event => {
-        if (event.matches && animationFrame) {
-          window.cancelAnimationFrame(animationFrame);
-          animationFrame = 0;
-          exploreTrack.querySelectorAll("[data-auto-copy='true']").forEach(copy => copy.remove());
-          exploreTrack.removeAttribute("data-auto-sliding");
-          exploreTrack.style.scrollSnapType = "";
-          exploreTrack.style.scrollBehavior = "";
-          loopWidth = 0;
-          updateArrows();
-        }
-      });
-    }
-
-    if ("IntersectionObserver" in window) {
-      const sectionObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (!entry.isIntersecting) return;
-          const id = "#" + entry.target.id;
-          links.forEach(link => {
-            const active = link.getAttribute("href") === id;
-            link.classList.toggle("is-current", active);
-            if (active) link.setAttribute("aria-current", "location");
-            else link.removeAttribute("aria-current");
-          });
-          // Mirror the current section in the desktop header navigation.
-          document.querySelectorAll(".desktop-nav a[href^='#']").forEach(navLink => {
-            navLink.classList.toggle("is-current", navLink.getAttribute("href") === id);
-          });
-          // Keep section observation passive; it must not change document scroll position.
-        });
-      }, { rootMargin: "-25% 0px -60% 0px" });
-      links.forEach(link => {
-        const section = document.querySelector(link.getAttribute("href"));
-        if (section) sectionObserver.observe(section);
-      });
-    }
   }
 
   // Quick load-current check: I = P / (V x PF) single-phase, P / (sqrt(3) x V x PF) three-phase, PF 0.9.
@@ -296,6 +175,7 @@
       set("brief-timing", data.timing);
     };
 
+    let closeBreaker = () => {};
     if (panel) {
       const breaker = byId("breaker");
       const visual = panel.querySelector(".panel-visual");
@@ -304,15 +184,15 @@
         breaker.setAttribute("aria-checked", String(on));
         byId("breaker-state").textContent = on ? "ON" : "OFF";
         visual.classList.toggle("is-off", !on);
-        panelSwitches.forEach(button => { button.disabled = !on; });
-        if (hint) hint.textContent = on ? "Main breaker closed. Switch on the systems you need; the building shows what each one adds." : "Flip the main breaker, then switch on the systems you need. Your choices carry into the project brief.";
-        panel.querySelector(".panel-controls").classList.toggle("nudge", on && !panelSwitches.some(button => button.getAttribute("aria-pressed") === "true"));
+        if (hint) hint.textContent = on ? "The building is live. Switch on the systems you need and see what each one adds." : "Flip the main breaker, or go straight to the systems you need. Your choices carry into the project brief.";
       };
       setBreaker(false);
+      closeBreaker = () => { if (breaker.getAttribute("aria-checked") !== "true") setBreaker(true); };
       breaker.addEventListener("click", () => setBreaker(breaker.getAttribute("aria-checked") !== "true"));
+      // Choosing a system closes the main breaker too, so nobody meets a dead control.
       panelSwitches.forEach(button => button.addEventListener("click", () => {
+        closeBreaker();
         flow.querySelector('[data-field="needs"] .lead-option[data-part="' + button.dataset.part + '"]')?.click();
-        panel.querySelector(".panel-controls").classList.remove("nudge");
       }));
     }
 
@@ -422,7 +302,7 @@
       if (title) title.textContent = "Thanks, " + firstName + ". Your brief is ready.";
 
       const subject = "Project brief: " + data.needs.join(", ");
-      const body = ["Hello, this is " + data.name + ". Here is a short brief from gabriel-ioryem.vercel.app.", ""]
+      const body = ["Hello, this is " + data.name + ". Here is a short brief from gabriel.kellelectricals.com.", ""]
         .concat(rows.map(([label, value]) => label + ": " + value)).join("\n");
       const mailto = "mailto:gabrielioryem@kellelectricals.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
       const mailLink = byId("lead-mailto");
@@ -438,47 +318,14 @@
     const preset = new URLSearchParams(window.location.search).get("system");
     if (preset) {
       const option = flow.querySelector('[data-field="needs"] .lead-option[data-part="' + CSS.escape(preset) + '"]');
-      if (option && option.getAttribute("aria-pressed") !== "true") option.click();
+      if (option && option.getAttribute("aria-pressed") !== "true") { closeBreaker(); option.click(); }
     }
-  }
-
-  // Live busbar: one node per section, placed by the section's position in the page.
-  const busbar = document.getElementById("busbar");
-  if (busbar) {
-    const sections = ["about", "expertise", "approach", "references", "studies", "tools", "contact"]
-      .map(id => document.getElementById(id)).filter(Boolean);
-    const nodes = sections.map((section, index) => {
-      const node = document.createElement("i");
-      node.className = "busbar-node";
-      const label = document.createElement("span");
-      label.textContent = "S" + String(index + 1).padStart(2, "0");
-      node.appendChild(label);
-      busbar.appendChild(node);
-      return node;
-    });
-    const place = () => {
-      const total = document.documentElement.scrollHeight - window.innerHeight;
-      sections.forEach((section, index) => {
-        nodes[index].style.top = Math.min(100, Math.max(0, (section.offsetTop - window.innerHeight * 0.4) / total * 100)) + "%";
-      });
-    };
-    const energise = () => {
-      const total = document.documentElement.scrollHeight - window.innerHeight;
-      busbar.style.setProperty("--busbar", total > 0 ? String(Math.min(1, window.scrollY / total)) : "0");
-      const reach = window.scrollY + window.innerHeight * 0.4;
-      sections.forEach((section, index) => nodes[index].classList.toggle("live", reach >= section.offsetTop));
-    };
-    place();
-    energise();
-    window.addEventListener("scroll", energise, { passive: true });
-    window.addEventListener("resize", () => { place(); energise(); });
-    window.addEventListener("load", () => { place(); energise(); });
   }
 
   // Phone action bar: appears once the hero buttons scroll away, and steps aside while the
   // dashboard or the contact section is on screen so it never covers their controls.
   const mobileCta = document.getElementById("mobile-cta");
-  const heroActions = document.querySelector("#home .btn-primary")?.parentElement;
+  const heroActions = document.querySelector(".hero-actions");
   const dashboard = document.getElementById("panel");
   const contact = document.getElementById("contact");
   if (mobileCta && heroActions && contact && "IntersectionObserver" in window) {

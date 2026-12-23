@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-test("homepage navigation exposes working desktop, mobile and sliding section links", async () => {
+test("homepage navigation exposes working desktop and mobile section links", async () => {
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const js = await readFile(new URL("../assets/portfolio.js", import.meta.url), "utf8");
   for (const id of ["about", "expertise", "approach", "references", "studies", "tools", "contact"]) {
@@ -11,10 +11,7 @@ test("homepage navigation exposes working desktop, mobile and sliding section li
   }
   assert.match(html, /id="menu-toggle"[^>]*aria-controls="mobile-navigation"/);
   assert.match(html, /id="mobile-navigation"/);
-  assert.match(html, /data-scroll="prev"/);
-  assert.match(html, /data-scroll="next"/);
   assert.match(js, /event\.key === "Escape"/, "mobile menu closes on Escape");
-  assert.match(js, /scrollBy\(/, "Explore strip arrows scroll the navigation");
 });
 
 test("contact flow prepares an email draft without claiming a message was sent", async () => {

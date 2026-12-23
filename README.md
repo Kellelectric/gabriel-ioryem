@@ -17,9 +17,9 @@ See `DESIGN.md` for the full visual system (colours, typography, spacing, ration
 
 ## Features
 
-- Editorial single-page layout (Hero → Profile → Expertise → Approach → Guiding principle → Project references → Technical studies → Tools → Contact)
-- Signature details: a drawing-style cover sheet with title block, an interactive distribution-board dashboard (main breaker and toggle switches that light up a building drawing, redraw an illustrative daily load chart and pre-fill the project brief), a dark glass pill navigation, service chips and floating badges in the hero, a reference schedule table, a live busbar down the page edge, an animated AC-waveform band and an oversized footer wordmark
-- Professional studio portrait
+- Editorial single-page layout (Hero → Distribution board → Profile → Expertise → Approach → Guiding principle → Project references → Technical studies → Tools → Contact)
+- Signature details: an arch portrait outlined by a live conductor, an interactive distribution board (main breaker and toggle switches that light up a building drawing, redraw an illustrative daily load chart and pre-fill the project brief), the disciplines drawn as a single-line diagram, an approach list whose conductor fills on scroll, a reference schedule table, an AC-waveform band and an oversized footer wordmark
+- Studio portraits in `assets/`: `gabriel-ioryem-portrait.webp` and `gabriel-ioryem-portrait-640.webp` (hero, large and phone sizes) and `gabriel-ioryem-profile.webp` (profile)
 - Multi-step low-friction contact flow (one question at a time)
 - Advanced but restrained motion
 - Accessibility: skip link, ARIA, focus styles, reduced-motion
@@ -29,7 +29,7 @@ See `DESIGN.md` for the full visual system (colours, typography, spacing, ration
 
 ## Local preview
 
-Serve the folder with any static server (for example `python3 -m http.server`) and open http://localhost:8000. The homepage portrait is embedded in `index.html`; share images live in `assets/share/`.
+Serve the folder with any static server (for example `python3 -m http.server`) and open http://localhost:8000. Share images live in `assets/share/`.
 
 ## Contact: project brief
 
@@ -56,11 +56,13 @@ node --test tests/*.test.mjs
 
 ## Deploy
 
-Static site. Deploy the folder to Vercel, Netlify, or any static host.
+The live site runs on Cloudflare Workers at https://gabriel.kellelectricals.com as the `gabriel-ioryem` Worker. Merging to `main` does not publish it. To publish, run this from the project folder:
 
 ```bash
-vercel --prod
+npx wrangler deploy
 ```
+
+`wrangler.jsonc` holds the settings, `_headers` the security and cache headers, and `.assetsignore` the files kept off the public site.
 
 ## License
 

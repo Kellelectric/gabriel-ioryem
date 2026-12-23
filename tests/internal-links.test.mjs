@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const origin = "https://gabriel-ioryem.vercel.app";
+const origin = "https://gabriel.kellelectricals.com";
 const pages = [
   "index.html",
   "cv/index.html",

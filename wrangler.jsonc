@@ -1,0 +1,7 @@
+{
+  // Static site on Cloudflare Workers. Deploy with: npx wrangler deploy
+  "name": "gabriel-ioryem",
+  "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "gabriel.kellelectricals.com", "custom_domain": true }],
+  "assets": { "directory": ".", "not_found_handling": "404-page" }
+}
