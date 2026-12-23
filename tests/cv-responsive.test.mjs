@@ -6,7 +6,7 @@ const page = await readFile(new URL("../cv/index.html", import.meta.url), "utf8"
 const css = await readFile(new URL("../assets/cv.css", import.meta.url), "utf8");
 
 test("CV action toolbar stacks and keeps both actions usable on narrow screens", () => {
-  assert.ok(page.includes('<div class="actions">'));
+  assert.ok(page.includes('<nav class="actions" aria-label="CV actions">'));
   assert.ok(page.includes('download-bio'));
   assert.ok(page.includes('onclick="window.print()"'));
   assert.ok(css.includes("@media(max-width:650px){\n  .actions{flex-direction:column"));

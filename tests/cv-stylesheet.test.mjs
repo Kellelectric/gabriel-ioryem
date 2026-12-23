@@ -6,7 +6,7 @@ const html = await readFile(new URL("../cv/index.html", import.meta.url), "utf8"
 const css = await readFile(new URL("../assets/cv.css", import.meta.url), "utf8");
 
 test("CV loads its dedicated stylesheet without changing the document structure", () => {
-  assert.match(html, /<link\s+rel="stylesheet"\s+href="\/assets\/cv\.css"\s*>/i);
+  assert.match(html, /<link\s+rel="stylesheet"\s+href="\/assets\/cv\.css(?:\?v=\d+)?"\s*>/i);
   assert.equal((html.match(/<style\b/gi) ?? []).length, 0, "CV presentation rules live in the external stylesheet");
   assert.equal((html.match(/<main\b/gi) ?? []).length, 1, "one main landmark remains");
   assert.equal((html.match(/<h1\b/gi) ?? []).length, 1, "one primary heading remains");

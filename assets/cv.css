@@ -101,3 +101,4 @@ em{font-style:normal!important}
 .eyebrow{font-size:15px;font-weight:560;letter-spacing:0;text-transform:none}
 .eyebrow:before{display:none}
 .actions .download-bio,.actions button{border-radius:10px}
+.note a{color:#3b5195;text-decoration:underline;text-underline-offset:3px}
