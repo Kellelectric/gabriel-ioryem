@@ -56,7 +56,7 @@ The site is built on one moment every client in Abuja knows: the light goes. The
 
 ## Colors
 
-Dusk blue is the ground at night and pale sky is the ground by day. Lamp yellow means power is on. It marks lit windows, chosen appliances and the main button, and nothing else on the homepage.
+Dusk blue is the ground at night and pale sky is the ground by day. Lamp yellow means power is on. It marks lit windows, chosen appliances, the main button and the clients' section.
 
 ## Typography
 
