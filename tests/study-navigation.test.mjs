@@ -38,3 +38,15 @@ test("homepage reads the system from the link and selects the matching topic", a
   assert.match(js, /new URLSearchParams\(location\.search\)\.get\("system"\)/);
   assert.match(js, /CSS\.escape\(preset\)/, "the value is escaped before it is used in a selector");
 });
+
+test("every study opens with its own picture and says it is drawn, not photographed", async () => {
+  const { access } = await import("node:fs/promises");
+  for (const slug of order) {
+    const html = await readFile(new URL("../projects/" + slug + "/index.html", import.meta.url), "utf8");
+    assert.match(html, new RegExp('<img src="/assets/studies/' + slug + '\\.webp"[^>]*alt="[^"]{20,}"'), slug);
+    assert.match(html, /isn’t a photo of a client’s site/, slug);
+    assert.doesNotMatch(html, /will be added once/, slug);
+    assert.ok(html.includes('content="https://gabriel.kellelectricals.com/assets/studies/' + slug + '-share.jpg"'), slug);
+    for (const end of [".webp", "-900.webp", "-share.jpg"]) await access(new URL("../assets/studies/" + slug + end, import.meta.url));
+  }
+});

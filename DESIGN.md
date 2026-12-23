@@ -85,3 +85,7 @@ Controls have small corners. Photographs have none: the portrait blends into a s
 - Do keep "Since 2010" and "15+ years" as the only experience claims.
 - Don't add small capital labels above headings, card grids or a second accent colour.
 - Don't retouch the portrait's face.
+
+## Inner pages
+
+Studies open with a full-width picture taken inside the same 3D street, with the title set over its dark side. On phones the picture sits above the title. The index is a run of pictures with two sizes taking turns, not a grid of equal cards. Pictures are always described as drawn. No small labels above headings and no numbered cards.

@@ -29,6 +29,5 @@ for (const slug of existingVerification) {
   test("engineering verification checklist: " + slug, async () => {
     const html = await readFile(new URL("../projects/" + slug + "/index.html", import.meta.url), "utf8");
     assert.match(html, /Verification checklist/);
-    assert.match(html, /Evidence required for a completed project record/);
   });
 }

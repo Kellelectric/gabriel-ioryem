@@ -42,7 +42,7 @@ for (const pagePath of pages) {
     assert.equal(contentOf(html, "name", "twitter:title"), contentOf(html, "property", "og:title"));
     assert.equal(contentOf(html, "name", "twitter:description"), contentOf(html, "property", "og:description"));
     assert.equal(contentOf(html, "property", "og:site_name"), "Gabriel Ioryem");
-    assert.equal(contentOf(html, "name", "twitter:card"), pagePath === "../index.html" ? "summary_large_image" : "summary");
+    assert.equal(contentOf(html, "name", "twitter:card"), /\.\.\/(index|projects\/.*)\.?/.test(pagePath) ? "summary_large_image" : "summary");
     assert.ok(contentOf(html, "name", "twitter:title"), "Twitter title is present");
     assert.ok(contentOf(html, "name", "twitter:description"), "Twitter description is present");
   });

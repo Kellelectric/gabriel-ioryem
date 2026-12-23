@@ -217,7 +217,7 @@ function yourHouse(k) {
   for (let i = 0; i < 9; i++) k.add("leaf", -12.4 + i * 1.1, .7, 11, 1.2, 1, .9, i % 2 ? "#35563a" : "#43683f");
 }
 
-export function createNight(canvas, { lite = false, still = false } = {}) {
+export function createNight(canvas, { lite = false, still = false, shot = null } = {}) {
   const renderer = new WebGLRenderer({ canvas, antialias: lite, powerPreference: "high-performance" });
   renderer.toneMapping = ACESFilmicToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFShadowMap; renderer.shadowMap.autoUpdate = false;
   const scene = new Scene(); scene.fog = new FogExp2("#000", .0062);
@@ -275,6 +275,7 @@ export function createNight(canvas, { lite = false, still = false } = {}) {
   const wires = new BufferGeometry(); wires.setAttribute("position", new BufferAttribute(new Float32Array(wire), 3));
   scene.add(new LineSegments(wires, new LineBasicMaterial({ color: "#15171c", transparent: true, opacity: .8 })));
   k.box(-31, 4.6, 23.4, 2.2, .16, 1.6, "#5a544e"); k.box(-31, 5.6, 23.4, 1.7, 1.8, 1.2, "#8b9298"); k.add("cyl", -32, 2.4, 23.4, .24, 4.8, .24, "#77706a"); k.add("cyl", -30, 2.4, 23.4, .24, 4.8, .24, "#77706a");
+  shot?.build?.(k, scene, { PointLight }); // extra objects for the study pictures, see src/studies.js
   k.build(scene, U, lite);
 
   /* the rock on the horizon */
@@ -385,6 +386,10 @@ export function createNight(canvas, { lite = false, still = false } = {}) {
     if (!still) { px += (mx - px) * Math.min(1, dt * 2.5); py += (my - py) * Math.min(1, dt * 2.5); P.x += px * 1.6 + Math.sin(now * .12) * .35; P.y -= py * .8; }
     camera.position.copy(P); camera.fov = mix(v0.f, v1.f, u); camera.aspect = W / H;
     camera.setViewOffset(W, H, -mix(v0.s[0], v1.s[0], u) * W, -mix(v0.s[1], v1.s[1], u) * H, W, H); camera.lookAt(T);
+    if (shot) {
+      camera.position.set(...shot.p); camera.fov = shot.f; camera.setViewOffset(W, H, -(shot.s?.[0] || 0) * W, -(shot.s?.[1] || 0) * H, W, H); camera.lookAt(T.set(...shot.t));
+      if (shot.at) { sun.target.position.set(...shot.at); sun.position.add(sun.target.position); }
+    }
     const key = sky.toFixed(2); if (key !== shadowKey) { shadowKey = key; renderer.shadowMap.needsUpdate = true; }
     composer ? composer.render(dt) : renderer.render(scene, camera);
   };

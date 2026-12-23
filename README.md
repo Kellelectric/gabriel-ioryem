@@ -29,6 +29,7 @@ npx esbuild src/night.js --banner:js="/* Includes three.js r188, MIT License, Co
 
 - `assets/site.css`: shared header, footer, tokens and buttons
 - `assets/study.css`, `assets/directory.css`, `assets/tools.css`, `assets/notfound.css`, `assets/cv.css`: page types
+- `assets/studies/`: one picture per study, drawn with the homepage's 3D street. `src/studies.js` holds the camera positions and the extra objects. To retake one, bundle that file with esbuild, call `drawStudy(canvas, "<study folder name>", 2000, 1000)` on a page, save the canvas, then export `<name>.webp` (2000 wide), `<name>-900.webp` and `<name>-share.jpg` (1200 by 630, shown when the link is shared).
 - `assets/fonts/archivo.woff2`: self-hosted, SIL Open Font License. three.js is MIT licensed.
 
 ## Local preview

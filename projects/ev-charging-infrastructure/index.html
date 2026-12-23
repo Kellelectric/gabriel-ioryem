@@ -9,7 +9,12 @@
   <meta property="og:description" content="Electric-vehicle charging should be planned as part of the building’s electrical capacity, protection and operating strategy, not treated as a simple socket addition.">
   <meta property="og:url" content="https://gabriel.kellelectricals.com/projects/ev-charging-infrastructure/">
   <meta property="og:site_name" content="Gabriel Ioryem">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://gabriel.kellelectricals.com/assets/studies/ev-charging-infrastructure-share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="An electric car plugged into a wall charger in a carport at night">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://gabriel.kellelectricals.com/assets/studies/ev-charging-infrastructure-share.jpg">
   <meta name="twitter:title" content="EV Charging Infrastructure & Load Management | Gabriel Ioryem">
   <meta name="twitter:description" content="Electric-vehicle charging should be planned as part of the building’s electrical capacity, protection and operating strategy, not treated as a simple socket addition.">
   <link rel="icon" type="image/svg+xml" href="/assets/gi-monogram.svg">
@@ -17,8 +22,8 @@
   <link rel="canonical" href="https://gabriel.kellelectricals.com/projects/ev-charging-infrastructure/">
   <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/fonts.css">
-  <link rel="stylesheet" href="/assets/site.css">
-  <link rel="stylesheet" href="/assets/study.css">
+  <link rel="stylesheet" href="/assets/site.css?v=2">
+  <link rel="stylesheet" href="/assets/study.css?v=2">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -76,16 +81,16 @@
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
-<header class="site-bar"><div class="wrap bar-row"><a class="brand" href="/">Gabriel Ioryem</a><nav class="bar-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/projects/" aria-current="page">Engineering studies</a><a href="/engineering-tools/">Calculation tools</a><a href="/cv/">Professional profile</a></nav><a class="nav-cta" href="/#contact">Message me</a></div></header>
-<main class="wrap" id="main-content">
-<section class="hero"><a class="back" href="/projects/">← Back to engineering studies</a><p class="eyebrow">Electrical infrastructure & energy management</p><h1>EV Charging Infrastructure & Load Management</h1><p class="lead">Electric-vehicle charging should be planned as part of the building’s electrical capacity, protection and operating strategy, not treated as a simple socket addition.</p></section>
-<div class="study-plate"><span class="plate-badge" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="/assets/icons.svg#i-ev"/></svg></span><svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 60 C100 0 200 0 300 60 S500 120 600 60 800 0 900 60 1100 120 1200 60"/></svg><div><p class="plate-kicker">Illustrative engineering study</p><p class="plate-title">Electrical infrastructure & energy management</p><p class="plate-note">Site photographs and drawings will be added once project records are approved for publication.</p></div></div>
-<p class="disclosure"><strong>Editorial status:</strong> This is an illustrative engineering study, not a claim of a completed EV-charging project. Final design values depend on the actual supply, charger model, installation conditions and applicable standards.</p>
+<header class="site-bar"><div class="wrap bar-row"><a class="brand" href="/">Gabriel Ioryem</a><nav class="bar-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/projects/" aria-current="page">Studies</a><a href="/engineering-tools/">Calculators</a><a href="/cv/">CV</a></nav><a class="nav-cta" href="/#contact">Message me</a></div></header>
+<main id="main-content">
+<section class="study-top"><img src="/assets/studies/ev-charging-infrastructure.webp" srcset="/assets/studies/ev-charging-infrastructure-900.webp 900w, /assets/studies/ev-charging-infrastructure.webp 2000w" sizes="(max-width:760px) 180vw, 100vw" width="2000" height="1000" alt="An electric car plugged into a wall charger in a carport at night" fetchpriority="high">
+<div class="wrap"><a class="back" href="/projects/">All studies</a><h1>Charging electric vehicles</h1><p class="lead">Electric-vehicle charging should be planned as part of the building’s electrical capacity, protection and operating strategy, not treated as a simple socket addition.</p><p class="drawn">Drawn for this study. It isn’t a photo of a client’s site.</p></div></section>
+<div class="wrap">
 <div class="layout"><article class="main">
 <h2>The engineering challenge</h2><p>EV charging introduces a sustained, high-demand load that may operate for several hours. In buildings with existing residential, commercial or mixed-use demand, adding chargers without checking available capacity can increase maximum demand, cause nuisance tripping or require expensive upstream upgrades. Cable routes, outdoor exposure, user access and future expansion also influence the design.</p>
 <h2>Engineering approach</h2><p>The sequence below is a practical framework. Site-specific design must be based on inspection, verified equipment information, calculations and the requirements applicable to the actual installation.</p><ol><li>Confirm the vehicle and charger requirements, charging mode, rated input current, connector standard and intended charging duration.</li><li>Review the existing supply capacity, transformer or service limitations, main switchgear, distribution board schedules and measured demand where available.</li><li>Calculate the additional demand and assess diversity or managed charging only where the control strategy is defined and reliable.</li><li>Check cable sizing, voltage drop, installation method, thermal conditions, fault protection, residual-current protection and manufacturer requirements.</li><li>Plan physical protection, impact resistance, weather exposure, earthing, isolation, emergency access and clear user instructions.</li><li>Where multiple chargers are planned, assess dynamic load management, communications reliability, fail-safe behaviour and a practical route for future expansion.</li><li>Commission the installation in accordance with the charger manufacturer’s instructions and applicable electrical installation requirements, then document settings and handover information.</li></ol>
 <h2>Key engineering decision</h2><p>The central decision is whether charging is unmanaged or actively load-managed. A load-management system must have a defined measurement point, operating limits, communications behaviour and a safe response if control or communications fail.</p>
-<figure class="system-diagram">
+<figure class="system-diagram" tabindex="0">
 <svg viewBox="0 0 900 340" role="img" aria-labelledby="ev-diagram-title ev-diagram-desc">
 <title id="ev-diagram-title">Conceptual EV charging and dynamic load management architecture</title>
 <desc id="ev-diagram-desc">Electrical power flows from the incoming service through main distribution and protection to EV charging equipment. A meter or current transformer provides demand data to a load controller, which sends control signals to the chargers.</desc>
@@ -112,9 +117,9 @@
 <figcaption>Conceptual arrangement for a managed charging installation. The measurement point, load limit, controller logic, communications path and safe fallback behaviour must be defined for the actual charger and site. This is not a single-line diagram or a substitute for equipment-specific design.</figcaption>
 </figure>
 <h2>Verification and handover</h2><p>A credible handover should make the design intent and the installed condition traceable. Records should identify the equipment and settings actually installed, the tests completed, any limitations, and the maintenance actions required. Results must be recorded from the real installation rather than inferred from a design example.</p>
-<div class="cta"><h2>Engineering starts with the actual site conditions.</h2><p>For electrical assessments, system design or project discussions, contact Kell Electricals Ltd.</p><a href="https://kellelectricals.com/book-appointment">Discuss an engineering requirement ↗</a><a class="cta-ghost" href="/?system=installation#contact">Message me about this</a></div>
+<div class="cta"><h2>Have a job like this?</h2><p>Tell me what’s happening on your site. If it needs a visit, we’ll arrange an assessment and agree the scope before any work starts.</p><a class="cta-ghost" href="/?system=installation#contact">Message me about this</a><a href="https://kellelectricals.com/book-appointment">Book an assessment</a></div>
 </article>
-<aside class="side"><h3>Verification checklist</h3><ul><li>Verified available supply capacity and maximum-demand assessment</li><li>Cable sizing, voltage-drop and protective-device coordination</li><li>Manufacturer-compliant residual-current and DC fault-current protection</li><li>Earthing, isolation, environmental and impact protection</li><li>Functional testing of charging control and load-management behaviour</li><li>Clear labelling, user guidance and maintenance records</li></ul><h3>Evidence required for a completed project record</h3><p>Approved scope, site photographs, equipment schedule, design calculations, test sheets, commissioning records and client publication permission.</p><h3>Professional standard</h3><p>Safety · Accuracy · Workmanship · Maintainability · Accountability</p></aside></div>
-<nav class="study-pager" aria-label="More engineering studies"><a class="pager-prev" rel="prev" href="/projects/earthing-surge-protection/"><small>Previous study / 09</small><span>Earthing, Bonding &amp; Surge Protection</span></a><a class="pager-next" href="/projects/"><small>Back to</small><span>All engineering studies</span></a></nav></main>
-<footer class="site-foot"><div class="wrap"><p class="foot-mark" aria-hidden="true">Gabriel <em>Ioryem</em></p><div class="foot-row"><span>© 2026 Gabriel Ioryem · Abuja, Nigeria</span><nav aria-label="Footer navigation"><a href="/">Home</a><a href="/projects/">Engineering studies</a><a href="/engineering-tools/">Calculation tools</a><a href="/cv/">Professional profile</a><a href="https://kellelectricals.com" target="_blank" rel="noopener">Kell Electricals Ltd ↗</a></nav></div></div></footer>
+<aside class="side"><h3>Verification checklist</h3><ul><li>Verified available supply capacity and maximum-demand assessment</li><li>Cable sizing, voltage-drop and protective-device coordination</li><li>Manufacturer-compliant residual-current and DC fault-current protection</li><li>Earthing, isolation, environmental and impact protection</li><li>Functional testing of charging control and load-management behaviour</li><li>Clear labelling, user guidance and maintenance records</li></ul></aside></div>
+<nav class="study-pager" aria-label="More engineering studies"><a class="pager-prev" rel="prev" href="/projects/earthing-surge-protection/"><small>Before this</small><span>Earthing and surge protection</span></a><a class="pager-next" href="/projects/"><small>Back to</small><span>All the studies</span></a></nav></div></main>
+<footer class="site-foot"><div class="wrap foot-row"><span>© 2026 Gabriel Ioryem, Abuja, Nigeria</span><nav aria-label="Footer navigation"><a href="/">Home</a><a href="/projects/">Studies</a><a href="/engineering-tools/">Calculators</a><a href="/cv/">CV</a><a href="https://kellelectricals.com" target="_blank" rel="noopener">Kell Electricals Ltd</a></nav></div></footer>
 </body></html>

@@ -19,8 +19,8 @@
   <meta property="og:url" content="https://gabriel.kellelectricals.com/engineering-tools/">
   <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/fonts.css">
-  <link rel="stylesheet" href="/assets/site.css">
-  <link rel="stylesheet" href="/assets/tools.css">
+  <link rel="stylesheet" href="/assets/site.css?v=2">
+  <link rel="stylesheet" href="/assets/tools.css?v=2">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -43,24 +43,22 @@
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
-  <header class="site-bar"><div class="wrap bar-row"><a class="brand" href="/">Gabriel Ioryem</a><nav class="bar-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/projects/">Engineering studies</a><a href="/engineering-tools/" aria-current="page">Calculation tools</a><a href="/cv/">Professional profile</a></nav><a class="nav-cta" href="/#contact">Message me</a></div></header>
+  <header class="site-bar"><div class="wrap bar-row"><a class="brand" href="/">Gabriel Ioryem</a><nav class="bar-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/projects/">Studies</a><a href="/engineering-tools/" aria-current="page">Calculators</a><a href="/cv/">CV</a></nav><a class="nav-cta" href="/#contact">Message me</a></div></header>
   <main id="main-content">
   <section class="hero">
     <div class="wrap">
-      <p class="eyebrow">Engineering desk / preliminary design tools</p>
-      <h1>Numbers first.<br><em>Decisions with context.</em></h1>
-      <p class="hero-copy">A small set of transparent calculators for early-stage electrical assessment. Change the inputs, see the calculation and understand the assumptions before moving to a proper site-specific design.</p>
-      <div class="hero-meta"><span>Four calculators</span><span>Live results</span><span>No data submitted</span></div>
+      <h1>Check the numbers yourself</h1>
+      <p class="hero-copy">Four quick calculators for the early questions: how much current, how much voltage drop, how many panels, how much battery. Change a figure and the answer updates. Nothing you type leaves this page.</p>
     </div>
   </section>
     <div class="wrap">
     <div class="intro">
-      <div><p class="kicker">Interactive engineering notes</p><h2>Explore the numbers.</h2></div>
-      <p class="intro-note">These tools are intentionally preliminary. They explain basic relationships; they do not select cable sizes, protective devices, inverter models or final system configurations.</p>
+      <h2>What they’re for</h2>
+      <p class="intro-note">Use them to understand the size of a job before you talk to anyone. They don’t choose your cables, breakers or inverter. That needs a look at the actual site.</p>
     </div>
     <div class="tool-grid">
       <section class="tool" aria-labelledby="current-title">
-        <div class="tool-head"><div><h3 id="current-title">Load current estimate</h3><p class="tool-sub">Estimate steady-state current from useful load output power, voltage, power factor and efficiency.</p></div><span class="tool-number">01</span></div>
+        <div class="tool-head"><div><h3 id="current-title">Load current estimate</h3><p class="tool-sub">Estimate steady-state current from useful load output power, voltage, power factor and efficiency.</p></div></div>
         <div class="fields">
           <div class="field"><label for="current-phase">Supply type</label><select id="current-phase"><option value="1">Single-phase</option><option value="3">Three-phase</option></select></div>
           <div class="field"><label for="current-power">Useful output power (kW)</label><input id="current-power" type="number" min="0.01" max="100000" step="any" value="5"></div>
@@ -74,7 +72,7 @@
       </section>
 
       <section class="tool" aria-labelledby="drop-title">
-        <div class="tool-head"><div><h3 id="drop-title">Resistive voltage drop</h3><p class="tool-sub">A simplified conductor-resistance estimate.</p></div><span class="tool-number">02</span></div>
+        <div class="tool-head"><div><h3 id="drop-title">Resistive voltage drop</h3><p class="tool-sub">A simplified conductor-resistance estimate.</p></div></div>
         <div class="fields">
           <div class="field"><label for="drop-phase">Circuit type</label><select id="drop-phase"><option value="1">Single-phase / DC loop</option><option value="3">Balanced three-phase</option></select></div>
           <div class="field"><label for="drop-metal">Conductor material</label><select id="drop-metal"><option value="cu">Copper</option><option value="al">Aluminium</option></select></div>
@@ -89,7 +87,7 @@
       </section>
 
       <section class="tool" aria-labelledby="pv-title">
-        <div class="tool-head"><div><h3 id="pv-title">Solar PV array estimate</h3><p class="tool-sub">Estimate array capacity from daily energy and solar resource.</p></div><span class="tool-number">03</span></div>
+        <div class="tool-head"><div><h3 id="pv-title">Solar PV array estimate</h3><p class="tool-sub">Estimate array capacity from daily energy and solar resource.</p></div></div>
         <div class="fields">
           <div class="field"><label for="pv-energy">Daily energy demand (kWh)</label><input id="pv-energy" type="number" min="0.1" max="1000000" step="0.1" value="15"></div>
           <div class="field"><label for="pv-hours">Peak sun hours (h/day)</label><input id="pv-hours" type="number" min="0.1" max="12" step="0.1" value="5"></div>
@@ -101,7 +99,7 @@
       </section>
 
       <section class="tool" aria-labelledby="battery-title">
-        <div class="tool-head"><div><h3 id="battery-title">Battery energy capacity</h3><p class="tool-sub">Estimate nominal storage for a defined critical-load autonomy.</p></div><span class="tool-number">04</span></div>
+        <div class="tool-head"><div><h3 id="battery-title">Battery energy capacity</h3><p class="tool-sub">Estimate nominal storage for a defined critical-load autonomy.</p></div></div>
         <div class="fields">
           <div class="field"><label for="battery-energy">Critical-load energy (kWh/day)</label><input id="battery-energy" type="number" min="0.1" max="1000000" step="0.1" value="8"></div>
           <div class="field"><label for="battery-days">Autonomy (days)</label><input id="battery-days" type="number" min="0.1" max="30" step="0.1" value="1"></div>
@@ -119,7 +117,7 @@
     </aside>
     </div>
   </main>
-  <footer class="site-foot"><div class="wrap"><p class="foot-mark" aria-hidden="true">Gabriel <em>Ioryem</em></p><div class="foot-row"><span>© 2026 Gabriel Ioryem · Abuja, Nigeria</span><nav aria-label="Footer navigation"><a href="/">Home</a><a href="/projects/">Engineering studies</a><a href="/engineering-tools/">Calculation tools</a><a href="/cv/">Professional profile</a><a href="https://kellelectricals.com" target="_blank" rel="noopener">Kell Electricals Ltd ↗</a></nav></div></div></footer>
+  <footer class="site-foot"><div class="wrap foot-row"><span>© 2026 Gabriel Ioryem, Abuja, Nigeria</span><nav aria-label="Footer navigation"><a href="/">Home</a><a href="/projects/">Studies</a><a href="/engineering-tools/">Calculators</a><a href="/cv/">CV</a><a href="https://kellelectricals.com" target="_blank" rel="noopener">Kell Electricals Ltd</a></nav></div></footer>
   <script type="module">
     import { estimateLoadCurrent, estimateVoltageDrop, estimatePvArrayKwp, estimateBatteryCapacityKwh } from "./calculations.mjs";
     (() => {
