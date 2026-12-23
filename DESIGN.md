@@ -1,102 +1,87 @@
 ---
-version: alpha
-name: Gabriel Ioryem Executive
-description: Personal site for Gabriel Ioryem, Electrical Engineer and Founder of Kell Electricals Ltd. The visual language comes from switchgear and single-line diagrams, so the site reads as an electrical engineer's.
+name: Gabriel Ioryem
+description: One night without power on an Abuja street, then daylight. One light source, one typeface.
 colors:
-  primary: "#13322C"
-  forest-deep: "#0A1F1B"
-  secondary: "#D9925A"
-  copper-soft: "#F0B88B"
-  copper-ink: "#8C4519"
-  signal: "#F2C230"
-  neutral: "#F7F4EF"
-  sage: "#E8EEE9"
-  graphite: "#1A1C1E"
-  slate: "#525D56"
-  white: "#FFFFFF"
+  night: "#0c1a40"
+  ink: "#0b1838"
+  dusk: "#2b3d7c"
+  lamp: "#ffc878"
+  lamp-ink: "#3a2304"
+  wall: "#9c998b"
+  day: "#eef3fa"
+  link: "#3b5195"
 typography:
   display:
-    fontFamily: Cormorant Garamond
-    fontSize: 6.3rem
-    fontWeight: 500
-    lineHeight: 0.94
-    letterSpacing: -0.045em
-  heading:
-    fontFamily: Cormorant Garamond
-    fontSize: 4.6rem
-    fontWeight: 500
-    lineHeight: 1
+    fontFamily: Archivo
+    fontSize: 122px
+    fontWeight: 640
+    lineHeight: 0.92
     letterSpacing: -0.035em
+  heading:
+    fontFamily: Archivo
+    fontSize: 42px
+    fontWeight: 640
+    lineHeight: 0.98
+    letterSpacing: -0.025em
   body:
-    fontFamily: Inter
-    fontSize: 1rem
+    fontFamily: Archivo
+    fontSize: 18px
     fontWeight: 400
-    lineHeight: 1.75
-  technical:
-    fontFamily: IBM Plex Mono
-    fontSize: 0.875rem
-    fontWeight: 500
+    lineHeight: 1.6
 rounded:
-  sm: 6px
-  md: 12px
-  full: 999px
+  control: 10px
+  form: 16px
+spacing:
+  gutter: 76px
+  section: 180px
 components:
-  button-primary:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.white}"
-    rounded: "{rounded.full}"
-  button-on-dark:
-    backgroundColor: "{colors.secondary}"
-    textColor: "{colors.forest-deep}"
-    rounded: "{rounded.full}"
-  link-on-dark:
-    backgroundColor: "{colors.forest-deep}"
-    textColor: "{colors.copper-soft}"
-  section:
-    backgroundColor: "{colors.neutral}"
-    textColor: "{colors.graphite}"
-  section-sage:
-    backgroundColor: "{colors.sage}"
-    textColor: "{colors.slate}"
-  accent-text:
-    backgroundColor: "{colors.neutral}"
-    textColor: "{colors.copper-ink}"
-  switch-live:
-    backgroundColor: "{colors.signal}"
-    textColor: "{colors.primary}"
+  switch:
+    backgroundColor: "{colors.lamp}"
+    textColor: "{colors.lamp-ink}"
+    rounded: "{rounded.control}"
+    height: 58px
+  page:
+    backgroundColor: "{colors.day}"
+    textColor: "{colors.ink}"
+  night-page:
+    backgroundColor: "{colors.night}"
+    textColor: "{colors.day}"
 ---
 
-# Gabriel Ioryem Executive
+# Design
 
 ## Overview
 
-Engineered, not decorated. One idea runs through the homepage: a conductor. It outlines the portrait, feeds the distribution board, joins the disciplines as a single-line diagram and runs down the approach steps. If an ornament does not carry that idea or a fact, leave it out.
+The site is built on one moment every client in Abuja knows: the light goes. The homepage opens on a street at dusk. The visitor can cut the power and see one house stay on. Scrolling then runs through a single night, and each problem that night is one of Gabriel's disciplines at work. After sunrise the page is about the person, the work and the visitor's own backup.
 
 ## Colors
 
-- Forest and forest-deep carry the hero, the board, the studies and the footer.
-- Copper is the material of the trade. Bright copper is for dark surfaces, fills and lines. Copper-ink is for small text on light surfaces.
-- Signal yellow means live: the closed breaker, switched-on toggles, lit windows. Never use it for decoration.
-- Ivory is the default light surface. Sage marks the expertise and tools sections. White is for cards only.
-- Focus rings are two-tone, forest inside copper, so they show on dark and light.
+Dusk blue is the ground at night and pale sky is the ground by day. Lamp yellow means power is on. It marks lit windows, chosen appliances and the main button, and nothing else on the homepage.
 
 ## Typography
 
-Cormorant Garamond for headings, Inter for everything read at length, IBM Plex Mono only for instrument readings (breaker state, chart axis, step numbers). Headings use lining figures. Sections open with the heading itself, with no numbered or uppercase label above it.
+Archivo everywhere. Its width axis does the work a second typeface would: wide and firm for headings, narrow and light for places and the clock.
 
 ## Layout
 
-Each homepage section has its own composition. The hero fits one screen at laptop sizes, and the portrait scales with viewport height. There is one navigation bar.
+Text sits left, the scene sits right. On phones the scene is above and the text below. Sections are full width with no cards.
+
+## Elevation & Depth
+
+Depth comes from light. The form glows on the dusk ground. There are no grey drop shadows on the homepage.
+
+## Shapes
+
+Controls have small corners. Photographs have none: the portrait blends into a section painted in the studio wall's own colour.
 
 ## Components
 
-- Distribution board: the breaker and switches share one state with the project brief. Choosing a system also closes the breaker.
-- Single-line diagram: sources, then the distribution bar, then loads, with assessment metering the whole system. On phones it becomes one vertical run.
-- Discipline icons live in `assets/icons.svg` (24px grid, 1.5 stroke, currentColor).
+- Switch: the main button. The one that cuts the power shows a rocker that moves.
+- Words as switches: in the planner, appliance names light up when chosen.
 
 ## Do's and Don'ts
 
-- Do state only facts that are confirmed on the site.
-- Do label illustrative data as an illustration.
-- Don't state a credential twice on the same screen.
-- Don't add motion that keeps running under reduced motion.
+- Do keep the scene labelled as an illustration.
+- Do keep "Since 2010" and "15+ years" as the only experience claims.
+- Don't add small capital labels above headings, card grids or a second accent colour.
+- Don't retouch the portrait's face.

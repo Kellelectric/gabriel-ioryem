@@ -1,0 +1,73 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile, stat } from "node:fs/promises";
+import { gzipSync } from "node:zlib";
+import { momentAt, planFor } from "../assets/home-model.mjs";
+
+const read = path => readFile(new URL("../" + path, import.meta.url), "utf8");
+const html = await read("index.html"), css = await read("assets/home.css"), js = await read("assets/home.js"), scene = await read("assets/night.js");
+const gz = text => gzipSync(text, { level: 9 }).length;
+
+test("the headline, the name and the facts are plain text in the page", () => {
+  assert.match(html, /<h1 id="hero-title">They’ll take the light\. Not yours\.<\/h1>/);
+  assert.match(html, /I’m Gabriel Ioryem, an electrical engineer in Abuja/);
+  assert.match(html, /since 2010/); assert.match(html, /15\+ years/);
+  assert.doesNotMatch(html, /20\+? years|two decades/i, "experience is never overstated");
+});
+
+test("project references name places without claiming scope", () => {
+  for (const name of ["Paradise Phase 1", "Drol Apartments", "CBN Multipurpose Cooperative"]) assert.ok(html.includes(name));
+  assert.match(html, /I only list names here/);
+  assert.match(html, /An illustrated night in a model building/, "the scene is labelled as an illustration");
+});
+
+test("every in-page link has a target", () => {
+  for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.match(html, new RegExp('id="' + id + '"'), id);
+});
+
+test("the power switch is a real toggle and its answer is announced", () => {
+  assert.match(html, /<button type="button" class="switch" id="take" aria-pressed="false">/);
+  assert.match(html, /id="answer" role="status"/);
+  assert.match(js, /setAttribute\("aria-pressed", String\(cut\)\)/);
+});
+
+test("pictures come first and the 3D scene is loaded after the page", async () => {
+  assert.match(html, /rel="preload" href="\/assets\/night\/0\.webp"/);
+  assert.doesNotMatch(html, /night\.js/, "the scene never blocks the page");
+  assert.match(js, /await import\("\/assets\/night\.js"\)/);
+  assert.match(js, /saveData/, "data saver keeps the pictures");
+  for (const name of ["0", "0-tall", "1", "2", "3", "4", "5"]) assert.ok((await stat(new URL("../assets/night/" + name + ".webp", import.meta.url))).size < 80000, name);
+});
+
+test("download budgets", () => {
+  assert.ok(gz(html) < 9000, "html"); assert.ok(gz(css) < 8000, "css"); assert.ok(gz(js) < 6000, "js"); assert.ok(gz(scene) < 175000, "scene");
+});
+
+test("reduced motion is respected by the styles and the scene", () => {
+  assert.match(css, /prefers-reduced-motion:reduce/); assert.match(js, /still: reduced\.matches/);
+});
+
+test("the night runs forward from dusk to sunrise", () => {
+  assert.equal(momentAt(0).clock, "18:52"); assert.equal(momentAt(1).clock, "19:12"); assert.equal(momentAt(3).clock, "02:15"); assert.equal(momentAt(5).clock, "06:20");
+  assert.equal(momentAt(0).source, "On the grid"); assert.match(momentAt(0, true).source, /Grid off/);
+  assert.match(momentAt(3).source, /Generator/); assert.match(momentAt(5).source, /Solar/);
+  assert.equal(momentAt(-3).clock, "18:52"); assert.equal(momentAt(99).clock, "06:20");
+});
+
+test("backup planner arithmetic", () => {
+  const fridge = { name: "Fridge", watts: 150, duty: .45, fixedHours: 0 }, pump = { name: "Water pump", watts: 1100, duty: 0, fixedHours: .5 };
+  const p = planFor([fridge, pump], 8);
+  assert.equal(p.watts, 1250);
+  assert.ok(Math.abs(p.useKwh - (.15 * .45 * 8 + 1.1 * .5)) < 1e-9);
+  assert.ok(Math.abs(p.kvaRaw - 1250 * 1.25 / .8 / 1000) < 1e-9); assert.equal(p.kva, 2);
+  assert.ok(Math.abs(p.kwhRaw - p.useKwh / .9 / .8) < 1e-9); assert.equal(p.kwh, 2);
+  assert.equal(planFor([], 8).kva, 0);
+  assert.match(html, /has to be checked against the real equipment/, "the estimate is presented as a starting point");
+});
+
+test("the message goes through the visitor's own WhatsApp or email", () => {
+  assert.match(js, /https:\/\/wa\.me\/2348140205895\?text=/); assert.match(js, /mailto:gabrielioryem@kellelectricals\.com/);
+  assert.doesNotMatch(js, /fetch\(|XMLHttpRequest|sendBeacon/); assert.match(html, /Nothing is sent until you press send there/);
+  assert.match(html, /href="tel:\+2348140205895"/);
+  assert.match(html, /id="brief-error" role="alert"/);
+});
