@@ -34,9 +34,8 @@ test("homepage uses cacheable local assets without a runtime CSS compiler", asyn
   // Raised from 4.5 KB for the same feature (multi-step brief with WhatsApp and email handoff).
   assert.ok(gzipBytes(js) < 7000, "portfolio.js stays under 7 KB gzipped");
   assert.ok(js.length < 32000, "portfolio.js stays under 32 KB uncompressed");
-  assert.match(css, /\.explore-track/);
   assert.match(css, /\.mobile-navigation/);
-  assert.match(utility, /\.lg\\:grid-cols-12/);
+  assert.match(utility, /\.max-w-content/);
   assert.match(css, /prefers-reduced-motion/);
   assert.match(js, /aria-expanded/);
   assert.match(js, /mailto:gabrielioryem@kellelectricals\.com/);
@@ -75,13 +74,13 @@ test("homepage keeps the arch portrait and uses the forest, ivory and copper pal
 
 test("desktop hero headline stays within its text column and clear of the portrait", async () => {
   const css = await readFile(new URL("../assets/executive.css", import.meta.url), "utf8");
-  assert.ok(css.includes("@media(min-width:1024px){.hero-section .display{max-width:100%;font-size:clamp(2.65rem,3.9vw,4.2rem);"));
-  assert.ok(css.includes('[class~="lg:col-span-7"]{min-width:0}'));
-  assert.ok(css.includes(".hero-section .portrait-column{width:100%;max-width:440px}"));
+  assert.match(css, /\.hero-grid\{[^}]*grid-template-columns:minmax\(0,1\.35fr\) minmax\(0,1fr\)/, "columns cannot grow past their share");
+  assert.match(css, /\.display\{[^}]*font-size:clamp\(3\.1rem,6\.7vw,6\.3rem\)/, "the headline scales with the viewport");
+  assert.match(css, /\.portrait-column\{[^}]*100svh/, "the portrait also scales with viewport height, so the hero fits one screen");
 });
 
-test("desktop anchor targets clear both fixed header and sticky section navigation", async () => {
+test("desktop anchor targets clear the fixed header", async () => {
   const css = await readFile(new URL("../assets/executive.css", import.meta.url), "utf8");
-  assert.match(css, /@media\(min-width:768px\)\{html\{scroll-padding-top:148px\}\}/);
-  assert.match(css, /@media\(max-width:767px\)\{\.explore-nav\{position:relative;top:auto/);
+  assert.match(css, /html\{[^}]*scroll-padding-top:92px/);
+  assert.match(css, /\.header-row\{height:76px/);
 });

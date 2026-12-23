@@ -34,7 +34,8 @@ test("panel and brief share one state and the drawing is not duplicated in marku
   assert.equal((html.match(/<svg class="iso"/g) ?? []).length, 1, "one building drawing in the markup");
   assert.match(js, /cloneNode\(true\)/);
   assert.match(js, /\.lead-option\[data-part="' \+ button\.dataset\.part/);
-  assert.match(js, /disabled = !on/, "switches are inert while the breaker is open");
+  assert.doesNotMatch(js, /disabled = !on/, "switches are never dead controls");
+  assert.match(js, /panelSwitches\.forEach\(button => button\.addEventListener\("click", \(\) => \{\s*closeBreaker\(\)/, "choosing a system also closes the main breaker");
 });
 
 test("panel never traps focus or hides content from keyboard users", () => {
@@ -71,4 +72,15 @@ test("load chart is labelled as an illustration and described for assistive tech
   assert.match(html, /<svg class="chart" id="chart"[^>]*role="img" aria-label="Illustrative daily load profile"/);
   assert.match(js, /setAttribute\("aria-label", "Illustrative daily load profile\. " \+ text\)/);
   assert.doesNotMatch(html, /Daily load profile[\s\S]{0,200}\d+\s?%/, "no invented percentages");
+});
+
+test("expertise diagram is an ordered, linked list and its conductors are decorative", async () => {
+  const diagram = html.match(/<ul class="sld[^>]*>([\s\S]*?)<\/ul>/)[1];
+  const nodes = [...diagram.matchAll(/<li class="sld-node[\s\S]*?<\/li>/g)].map(match => match[0]);
+  assert.equal(nodes.length, 6, "six disciplines");
+  for (const node of nodes) {
+    assert.match(node, /<h3>[^<]+<\/h3>/);
+    assert.match(node, /<a href="\/projects\/[a-z-]+\/">Read the study<span class="sr-only">: [^<]+<\/span>/, "each link names its study");
+  }
+  for (const feed of diagram.matchAll(/<i class="feed"[^>]*>/g)) assert.match(feed[0], /aria-hidden="true"/);
 });
