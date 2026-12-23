@@ -19,6 +19,9 @@ npm install --no-save three@0.188.0 esbuild
 npx esbuild src/night.js --banner:js="/* Includes three.js r188, MIT License, Copyright 2010-2026 three.js authors */" --bundle --minify --format=esm --legal-comments=none --outfile=assets/night.js
 ```
 
+- `assets/home-sound.js`: the optional sound, made in the browser. Off until the visitor taps "Turn sound on".
+- Reviews are quoted word for word from Google and Trustpilot, as shown on kellelectricals.com/testimonials. Keep the name and source with each one.
+- After changing `home.css`, `home.js` or `night.js`, raise the `?v=` number where it is linked, so returning visitors get the new file.
 - `assets/night/`: still pictures of each scene. They show first, and they stay for visitors with data saver on or without 3D support. Retake them if the scene changes.
 - The message form has no backend. It opens the visitor's own WhatsApp or email with the message filled in.
 

@@ -4,7 +4,7 @@ import {
   ACESFilmicToneMapping, AdditiveBlending, BackSide, BoxGeometry, BufferAttribute, BufferGeometry, CanvasTexture, Color,
   CylinderGeometry, DirectionalLight, DoubleSide, FogExp2, Group, HalfFloatType, HemisphereLight, IcosahedronGeometry,
   InstancedBufferAttribute, InstancedMesh, LineBasicMaterial, LineSegments, Matrix4, Mesh, MeshBasicMaterial,
-  MeshStandardMaterial, PCFShadowMap, PerspectiveCamera, PlaneGeometry, PointLight, Points, PointsMaterial, Quaternion,
+  MeshStandardMaterial, PCFShadowMap, PerspectiveCamera, PlaneGeometry, PointLight, Points, PointsMaterial, Quaternion, SpotLight,
   Euler, Scene, ShaderMaterial, SphereGeometry, Sprite, SpriteMaterial, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget
 } from "three";
 import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
@@ -304,6 +304,18 @@ export function createNight(canvas, { lite = false, still = false } = {}) {
   const inside = [[-3, 2.6, 8, 34, 17], [1, 6.2, 8, 15, 13], [9.8, 3, 2.4, 13, 10], [-10.4, 2.9, -.6, 13, 8]].map(([x, y, z, i, d]) => { const l = new PointLight("#ffb163", i, d, 1.7); l.position.set(x, y, z); scene.add(l); return { l, i }; });
   const genLight = new PointLight("#ffd9a0", 0, 12, 1.6); genLight.position.set(12.3, 2.7, 2.2); scene.add(genLight);
 
+  /* two cars, so the dark street still has life in it */
+  const beam = new SpotLight("#fff0d2", 0, 42, .5, .7, 1.3); scene.add(beam, beam.target);
+  const cars = [[15.7, 1, 11.5, "#c9ccd1", 30], [19.2, -1, 10, "#33475f", 118]].map(([z, dir, speed, color, start]) => {
+    const g = new Group(), part = (w, h, d, x, y, c, basic) => { const m = new Mesh(new BoxGeometry(w, h, d), basic ? new MeshBasicMaterial({ color: c, fog: false }) : new MeshStandardMaterial({ color: c, roughness: .5 })); m.position.set(x * dir, y, 0); g.add(m); return m; };
+    part(4.3, .62, 1.8, 0, .74, color); part(2.4, .56, 1.6, -.25, 1.3, "#10151c"); part(1.8, .08, 1.5, -.3, 1.6, color);
+    for (const sx of [-1.35, 1.35]) for (const sz of [-.8, .8]) { const w = part(.62, .62, .22, sx, .42, "#0c0e12"); w.position.z = sz; }
+    const lights = [];
+    for (const sz of [-.62, .62]) for (const [x, c, size] of [[2.18, "#fff1d4", 2.1], [-2.18, "#ff3a26", 1.1]]) { const s = new Sprite(new SpriteMaterial({ map: tex, color: c, blending: AdditiveBlending, depthWrite: false, transparent: true, fog: false })); s.position.set(x * dir, .82, sz); s.scale.setScalar(size); g.add(s); lights.push(s); part(.06, .16, .34, x, .82, c, true).position.z = sz; }
+    const throwM = new Mesh(new PlaneGeometry(17, 7), new MeshBasicMaterial({ map: tex, color: "#ffe2ae", blending: AdditiveBlending, depthWrite: false, transparent: true, fog: false })); throwM.rotation.x = -Math.PI / 2; throwM.position.set(9 * dir, .1, 0); g.add(throwM);
+    g.position.z = z; g.visible = false; scene.add(g); return { g, dir, speed, start, lights, throwM };
+  });
+
   /* rain, exhaust, lightning */
   const N = lite ? 900 : 2200, rain = new Float32Array(N * 6), drops = [];
   for (let i = 0; i < N; i++) drops.push([mix(-46, 34, rnd()), rnd() * 34, mix(-34, 34, rnd()), mix(26, 38, rnd())]);
@@ -319,6 +331,7 @@ export function createNight(canvas, { lite = false, still = false } = {}) {
   for (const [x, y, z, w, h, d, ry] of [[-7.3, 10.6, 3.9, .16, 5.6, .16, 0], [-7.66, 3.9, 4.3, .17, 7.8, .17, 0], [-8.1, .36, 5.3, .16, .08, 2.3, -.45]]) { const m = new Mesh(new BoxGeometry(w, h, d), pathM); m.position.set(x, y, z); m.rotation.y = ry; path.add(m); }
   const rings = [0, 1, 2].map(() => { const m = new Mesh(new PlaneGeometry(1, 1), new ShaderMaterial({ transparent: true, depthWrite: false, blending: AdditiveBlending, uniforms: { a: { value: 0 } }, vertexShader: "varying vec2 u; void main(){ u=uv-.5; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }", fragmentShader: "uniform float a; varying vec2 u; void main(){ float r=length(u); gl_FragColor=vec4(vec3(.45,1.,.7),a*smoothstep(.4,.48,r)*smoothstep(.5,.485,r)); }" })); m.rotation.x = -Math.PI / 2; m.position.set(-8.6, .32, 6.4); scene.add(m); return m; });
 
+  let strikeSeen = 0, onStrike = () => {};
   let composer, bloom;
   if (!lite) {
     composer = new EffectComposer(renderer, new WebGLRenderTarget(4, 4, { type: HalfFloatType, samples: 4 }));
@@ -349,7 +362,7 @@ export function createNight(canvas, { lite = false, still = false } = {}) {
     const gen = smooth(2.6, 2.95, chapter) * (1 - smooth(4.1, 4.5, chapter));
 
     let flash = 0, strike = 0;
-    if (storm > .5 && !still) { stormT += dt; const c = stormT % 7.5; strike = c > .5 && c < 2.6 ? 1 : 0; flash = c > .5 ? Math.exp(-(c - .5) * 5.5) : 0; boltM.opacity = c > .5 && c < .95 ? Math.exp(-(c - .5) * 5) : 0; pathM.opacity = strike * Math.exp(-(c - .5) * 1.5);
+    if (storm > .5 && !still) { stormT += dt; const c = stormT % 7.5, turn = Math.floor(stormT / 7.5) + 1; if (c > .5 && c < 1 && strikeSeen !== turn) { strikeSeen = turn; onStrike(); } strike = c > .5 && c < 2.6 ? 1 : 0; flash = c > .5 ? Math.exp(-(c - .5) * 5.5) : 0; boltM.opacity = c > .5 && c < .95 ? Math.exp(-(c - .5) * 5) : 0; pathM.opacity = strike * Math.exp(-(c - .5) * 1.5);
       rings.forEach((r, j) => { const q = (c - .75 - j * .28) / 1.5; r.scale.setScalar(1 + clamp(q) * 11); r.material.uniforms.a.value = q > 0 && q < 1 ? (1 - q) * .95 : 0; }); rodGlow.s.material.opacity = flash * .95; pitGlow.s.material.opacity = strike * Math.exp(-Math.max(0, c - .7) * 1.6) * .85;
     } else { stormT = still ? 0 : stormT * (storm > .1 ? 1 : 0); boltM.opacity = still && storm > .5 ? .8 : 0; pathM.opacity = still && storm > .5 ? .9 : 0; rodGlow.s.material.opacity = still && storm > .5 ? .7 : 0; pitGlow.s.material.opacity = still && storm > .5 ? .7 : 0; rings.forEach((r, j) => { r.scale.setScalar(4 + j * 3); r.material.uniforms.a.value = still && storm > .5 ? .5 : 0; }); }
     U.uFlash.value = flash * storm * .5; hemi.intensity += flash * 1.4 * storm;
@@ -361,6 +374,9 @@ export function createNight(canvas, { lite = false, still = false } = {}) {
     puffs.forEach(g => { const q = (time * .22 + g.o) % 1; g.s.position.set(10.2 + q * 1.8, 3.6 + q * 4.6, -2.8 - q * 1.2); g.s.scale.setScalar(.7 + q * 3.4); g.s.material.opacity = gen * (1 - q) * .13; });
     inside.forEach(({ l, i: base }, j) => { l.intensity = base * own * (1 - day * .85) * (j === 1 ? 1 - .3 * U.uRooms.value / 5 : 1) * (j === 2 ? 1 - .8 * U.uRooms.value / 5 : 1); }); genLight.intensity = gen * 20;
     farM.opacity = (1 - day) * (off ? mix(1, .13, smooth(.75, 1.3, wave)) : 1) * mix(1, .5, storm);
+
+    beam.intensity = 0;
+    if (!still) cars.forEach((c, j) => { const x = (now * c.speed + c.start) % 260 - 130; c.g.visible = Math.abs(x) < 128; c.g.position.x = x * c.dir; const glow = 1 - day * .9; c.lights.forEach(l => { l.material.opacity = glow; }); c.throwM.material.opacity = .34 * glow; if (!j) { beam.position.set(x + 2.6, 1, 15.7); beam.target.position.set(x + 22, .4, 14.4); beam.intensity = 260 * glow; } });
 
     // camera
     const c = Math.min(4, Math.floor(chapter)), u = chapter - c, V = W / H < .9 ? VIEW.tall : VIEW.wide, v0 = V[c], v1 = V[c + 1];
@@ -377,6 +393,7 @@ export function createNight(canvas, { lite = false, still = false } = {}) {
     resize, renderer,
     setChapter(x) { const was = chapter > .55; chapter = clamp(x, 0, 5); if (!was && chapter > .55 && !cut) { dip = sparkT = last; } },
     setCut(v) { if (v !== cut) { cut = v; if (v && chapter <= .55) dip = sparkT = last; } },
+    set onStrike(f) { onStrike = f; },
     point(x, y) { mx = x; my = y; },
     render(now) { const dt = Math.min(.05, now - last || .016); last = now; frame(now, dt); },
     get dark() { return cut || chapter > .55; }

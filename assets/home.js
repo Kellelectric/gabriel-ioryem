@@ -7,6 +7,8 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const night = document.querySelector(".night"), stage = night.querySelector(".stage"), canvas = $("scene"), still = $("still");
 const chapters = [...night.querySelectorAll(".chapter")], copies = chapters.map(c => c.querySelector(".copy"));
 
+const times = [...document.querySelectorAll("[data-go]")];
+let sound = null;
 let scene = null, cut = false, current = 0, visible = true, lastStill = 0;
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
@@ -29,6 +31,10 @@ const paint = () => {
   const m = momentAt(current, cut);
   $("clock").textContent = m.clock; $("source").textContent = m.source;
   night.classList.toggle("dawn", current > 4.55);
+  const end = night.getBoundingClientRect().bottom;
+  $("top").classList.toggle("solid", end < 70); $("top").classList.toggle("sunlit", current > 4.55); night.classList.toggle("past", end < innerHeight * .9);
+  times.forEach((b, i) => i === Math.round(current) ? b.setAttribute("aria-current", "time") : b.removeAttribute("aria-current"));
+  sound?.present(end > innerHeight * .35 && !document.hidden); sound?.update(current, cut || current > .55);
   if (scene) scene.setChapter(reduced.matches ? Math.round(current) : current);
   else {
     const n = Math.round(current);
@@ -38,6 +44,15 @@ const paint = () => {
 addEventListener("scroll", paint, { passive: true });
 // Keyboard users can tab to a link in a faded chapter: bring that chapter into view.
 night.addEventListener("focusin", e => { const c = e.target.closest(".chapter"); if (c && Math.abs(current - chapters.indexOf(c)) > .4) c.scrollIntoView({ block: "start" }); });
+
+times.forEach((b, i) => b.addEventListener("click", () => scrollTo({ top: i ? chapters[i].getBoundingClientRect().top + scrollY + innerHeight * .15 : 0, behavior: reduced.matches ? "auto" : "smooth" })));
+
+// Sound is made on the spot and only after a tap.
+$("sound").addEventListener("click", async () => {
+  if (!sound) { const { createSound } = await import("/assets/home-sound.js?v=3"); sound = createSound(); if (scene) scene.onStrike = () => sound.thunder(); }
+  const on = sound.toggle(); $("sound").setAttribute("aria-pressed", String(on)); $("sound").textContent = on ? "Turn sound off" : "Turn sound on"; paint();
+});
+document.addEventListener("visibilitychange", paint);
 
 const take = $("take");
 take.addEventListener("click", () => {
@@ -56,11 +71,11 @@ async function startScene() {
   if (navigator.connection?.saveData) { night.dataset.fallback = "1"; return; }
   try {
     const small = innerWidth < 900 || matchMedia("(pointer: coarse)").matches || (navigator.deviceMemory || 8) < 4;
-    const { createNight } = await import("/assets/night.js");
+    const { createNight } = await import("/assets/night.js?v=3");
     const s = createNight(canvas, { lite: small, still: reduced.matches });
     let dpr = Math.min(devicePixelRatio || 1, small ? 1.5 : 1.75), width = 0, height = 0;
     const fit = () => { const r = stage.getBoundingClientRect(); if (!r.width || (r.width === width && Math.abs(r.height - height) < 1)) return; width = r.width; height = r.height; s.resize(width, height, dpr); };
-    fit(); scene = s; s.setCut(cut); paint(); s.render(performance.now() / 1000);
+    fit(); scene = s; s.onStrike = () => sound?.thunder(); s.setCut(cut); paint(); s.render(performance.now() / 1000);
     canvas.classList.add("on");
     canvas.addEventListener("webglcontextlost", () => { canvas.classList.remove("on"); scene = null; night.dataset.fallback = "1"; paint(); });
     new ResizeObserver(() => { fit(); wake(); }).observe(stage);
@@ -109,6 +124,11 @@ words.forEach(b => b.addEventListener("click", () => { b.setAttribute("aria-pres
 hours.addEventListener("input", updatePlan);
 $("plan-send").addEventListener("click", () => { sendPlan = true; showCarried(); document.querySelector('[data-part="solar"]').checked = true; });
 updatePlan();
+
+document.querySelectorAll("[data-ask]").forEach(a => a.addEventListener("click", () => {
+  document.querySelector('[data-part="' + a.dataset.ask + '"]').checked = true;
+  $("details").value = a.closest("details").querySelector("summary").textContent.replace(/[“”]/g, "");
+}));
 
 /* Message form. Study pages link here as /?system=solar#contact. */
 const preset = new URLSearchParams(location.search).get("system");

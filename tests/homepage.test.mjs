@@ -34,13 +34,13 @@ test("the power switch is a real toggle and its answer is announced", () => {
 test("pictures come first and the 3D scene is loaded after the page", async () => {
   assert.match(html, /rel="preload" href="\/assets\/night\/0\.webp"/);
   assert.doesNotMatch(html, /night\.js/, "the scene never blocks the page");
-  assert.match(js, /await import\("\/assets\/night\.js"\)/);
+  assert.match(js, /await import\("\/assets\/night\.js\?v=\d+"\)/);
   assert.match(js, /saveData/, "data saver keeps the pictures");
   for (const name of ["0", "0-tall", "1", "2", "3", "4", "5"]) assert.ok((await stat(new URL("../assets/night/" + name + ".webp", import.meta.url))).size < 80000, name);
 });
 
 test("download budgets", () => {
-  assert.ok(gz(html) < 9000, "html"); assert.ok(gz(css) < 8000, "css"); assert.ok(gz(js) < 6000, "js"); assert.ok(gz(scene) < 175000, "scene");
+  assert.ok(gz(html) < 11000, "html"); assert.ok(gz(css) < 8000, "css"); assert.ok(gz(js) < 6000, "js"); assert.ok(gz(scene) < 180000, "scene");
 });
 
 test("reduced motion is respected by the styles and the scene", () => {
@@ -70,4 +70,26 @@ test("the message goes through the visitor's own WhatsApp or email", () => {
   assert.doesNotMatch(js, /fetch\(|XMLHttpRequest|sendBeacon/); assert.match(html, /Nothing is sent until you press send there/);
   assert.match(html, /href="tel:\+2348140205895"/);
   assert.match(html, /id="brief-error" role="alert"/);
+});
+
+test("a visit starts at the top, and only links from this site may open further down", () => {
+  assert.match(html, /history\.scrollRestoration = "manual"/);
+  assert.match(html, /document\.referrer\.indexOf\(location\.origin \+ "\/"\) === 0/);
+  assert.ok(html.indexOf("scrollRestoration") < html.indexOf('rel="stylesheet"'), "it runs before the page is drawn");
+});
+
+test("sound is off until asked for, and no audio files are shipped", () => {
+  assert.match(html, /id="sound" aria-pressed="false">Turn sound on/);
+  assert.doesNotMatch(html, /<audio|autoplay/); assert.match(js, /await import\("\/assets\/home-sound\.js/);
+});
+
+test("reviews are quoted with their author and source, and link to where they were posted", () => {
+  const section = html.slice(html.indexOf('id="reviews"'), html.indexOf('id="work"'));
+  assert.equal((section.match(/<blockquote>/g) || []).length, (section.match(/<figcaption>[^<]+, on (Google|Trustpilot)/g) || []).length);
+  assert.match(section, /kellelectricals\.com\/testimonials/); assert.match(section, /reviews of Kell Electricals/, "the rating is attributed to the company");
+});
+
+test("every problem leads to a topic the form understands", () => {
+  const topics = new Set([...html.matchAll(/data-part="([^"]+)"/g)].map(m => m[1])), asks = [...html.matchAll(/data-ask="([^"]+)"/g)].map(m => m[1]);
+  assert.ok(asks.length >= 5); for (const a of asks) assert.ok(topics.has(a), a);
 });
