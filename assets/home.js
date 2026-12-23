@@ -1,0 +1,126 @@
+// Homepage behaviour: the night scene, the backup planner and the message form.
+import { MOMENTS, momentAt, planFor } from "/assets/home-model.mjs";
+
+const $ = id => document.getElementById(id);
+document.documentElement.classList.add("js");
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const night = document.querySelector(".night"), stage = night.querySelector(".stage"), canvas = $("scene"), still = $("still");
+const chapters = [...night.querySelectorAll(".chapter")], copies = chapters.map(c => c.querySelector(".copy"));
+
+let scene = null, cut = false, current = 0, visible = true, lastStill = 0;
+const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+// Where the reader is in the night: 0 is dusk, 5 is sunrise. Each chapter holds still in the middle and travels at its edges.
+const position = () => {
+  const vh = innerHeight;
+  for (let i = chapters.length - 1; i > 0; i--) {
+    const top = chapters[i].getBoundingClientRect().top;
+    if (top < vh * .75) return i - 1 + smooth(vh * .75, -vh * .12, top);
+  }
+  return 0;
+};
+
+const paint = () => {
+  current = position();
+  chapters.forEach((c, i) => {
+    const o = Math.min(1, Math.max(0, 1.9 - Math.abs(current - i) * 4.4));
+    copies[i].style.setProperty("--o", o.toFixed(3)); copies[i].classList.toggle("gone", o < .02 && !copies[i].contains(document.activeElement));
+  });
+  const m = momentAt(current, cut);
+  $("clock").textContent = m.clock; $("source").textContent = m.source;
+  night.classList.toggle("dawn", current > 4.55);
+  if (scene) scene.setChapter(reduced.matches ? Math.round(current) : current);
+  else {
+    const n = Math.round(current);
+    if (n !== lastStill && night.dataset.fallback) { lastStill = n; still.closest("picture").querySelector("source")?.remove(); still.src = "/assets/night/" + n + ".webp"; }
+  }
+};
+addEventListener("scroll", paint, { passive: true });
+// Keyboard users can tab to a link in a faded chapter: bring that chapter into view.
+night.addEventListener("focusin", e => { const c = e.target.closest(".chapter"); if (c && Math.abs(current - chapters.indexOf(c)) > .4) c.scrollIntoView({ block: "start" }); });
+
+const take = $("take");
+take.addEventListener("click", () => {
+  cut = !cut;
+  take.setAttribute("aria-pressed", String(cut));
+  take.lastElementChild.textContent = cut ? "Bring it back" : "Take the light";
+  night.classList.toggle("is-cut", cut);
+  $("answer").textContent = cut ? "The street went dark. You didn’t." : "";
+  scene?.setCut(cut);
+  if (!scene) { still.closest("picture").querySelector("source")?.remove(); still.src = cut ? "/assets/night/1.webp" : "/assets/night/0.webp"; }
+  paint();
+});
+paint();
+
+async function startScene() {
+  if (navigator.connection?.saveData) { night.dataset.fallback = "1"; return; }
+  try {
+    const small = innerWidth < 900 || matchMedia("(pointer: coarse)").matches || (navigator.deviceMemory || 8) < 4;
+    const { createNight } = await import("/assets/night.js");
+    const s = createNight(canvas, { lite: small, still: reduced.matches });
+    let dpr = Math.min(devicePixelRatio || 1, small ? 1.5 : 1.75), width = 0, height = 0;
+    const fit = () => { const r = stage.getBoundingClientRect(); if (!r.width || (r.width === width && Math.abs(r.height - height) < 1)) return; width = r.width; height = r.height; s.resize(width, height, dpr); };
+    fit(); scene = s; s.setCut(cut); paint(); s.render(performance.now() / 1000);
+    canvas.classList.add("on");
+    canvas.addEventListener("webglcontextlost", () => { canvas.classList.remove("on"); scene = null; night.dataset.fallback = "1"; paint(); });
+    new ResizeObserver(() => { fit(); wake(); }).observe(stage);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) wake(); }).observe(stage);
+    if (matchMedia("(hover: hover)").matches) stage.parentElement.addEventListener("pointermove", e => s.point(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1));
+
+    // Draw while the scene is on screen. If the device struggles, lower the resolution first, then draw only when something changes.
+    let running = false, prev = 0, slow = 0, frames = 0, onDemand = reduced.matches, until = 0;
+    const loop = t => {
+      if (!scene || !visible || document.hidden || (onDemand && t > until)) { running = false; return; }
+      s.render(t / 1000);
+      if (prev && !onDemand) {
+        slow += t - prev;
+        if (++frames === 45) {
+          const ms = slow / 45; frames = slow = 0;
+          if (ms > 30 && dpr > .75) { dpr = Math.max(.75, dpr * .75); s.resize(width, height, dpr); } else if (ms > 70) onDemand = true;
+        }
+      }
+      prev = t; requestAnimationFrame(loop);
+    };
+    const wake = () => { until = performance.now() + (reduced.matches ? 60 : 900); if (!running) { running = true; prev = 0; requestAnimationFrame(loop); } };
+    addEventListener("scroll", wake, { passive: true }); take.addEventListener("click", wake); document.addEventListener("visibilitychange", wake); wake();
+  } catch (error) {
+    console.info("3D scene unavailable, using pictures instead.", error.message);
+    canvas.classList.remove("on"); scene = null; night.dataset.fallback = "1"; paint();
+  }
+}
+if (document.readyState === "complete") startScene(); else addEventListener("load", startScene);
+
+/* Backup planner */
+const words = [...document.querySelectorAll(".words button")], hours = $("hours");
+let plan = null, sendPlan = false;
+const updatePlan = () => {
+  const items = words.filter(b => b.getAttribute("aria-pressed") === "true").map(b => ({ name: b.textContent, watts: +b.dataset.w, duty: +b.dataset.duty, fixedHours: +b.dataset.hours }));
+  plan = planFor(items, +hours.value);
+  $("hours-out").textContent = plan.hours + " hours"; hours.setAttribute("aria-valuetext", plan.hours + " hours");
+  const out = $("result"), strong = t => { const s = document.createElement("strong"); s.textContent = t; return s; };
+  if (!items.length) out.textContent = "Nothing selected, so the whole house goes dark.";
+  else out.replaceChildren("You’d need about a ", strong(plan.kva + " kVA inverter"), " and ", strong(plan.kwh + " kWh of battery"), ".");
+  $("working").textContent = items.length ? `Everything you picked adds up to ${plan.watts.toLocaleString("en")} W if it all runs at once. Adding 25% headroom and dividing by a power factor of 0.8 gives ${plan.kvaRaw.toFixed(1)} kVA. Over ${plan.hours} hours, allowing for things that cycle on and off, it uses about ${plan.useKwh.toFixed(1)} kWh. Allowing for 90% inverter efficiency and using 80% of the battery gives ${plan.kwhRaw.toFixed(1)} kWh. Both are rounded up.` : "Pick at least one thing to see the working.";
+  $("plan-send").hidden = !items.length; if (!items.length) sendPlan = false; showCarried();
+};
+const planText = () => `Keep on for ${plan.hours} hours: ${plan.names.join(", ")}. Website estimate: ${plan.kva} kVA inverter, ${plan.kwh} kWh battery.`;
+const showCarried = () => { $("carried").hidden = !sendPlan; $("carried").textContent = sendPlan ? "Your plan goes with the message. " + planText() : ""; };
+words.forEach(b => b.addEventListener("click", () => { b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true")); updatePlan(); }));
+hours.addEventListener("input", updatePlan);
+$("plan-send").addEventListener("click", () => { sendPlan = true; showCarried(); document.querySelector('[data-part="solar"]').checked = true; });
+updatePlan();
+
+/* Message form. Study pages link here as /?system=solar#contact. */
+const preset = new URLSearchParams(location.search).get("system");
+if (preset) { const r = document.querySelector('[data-part="' + CSS.escape(preset) + '"]'); if (r) r.checked = true; }
+$("brief").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("full-name").value.trim(), need = document.querySelector('[name="need"]:checked')?.value || "", details = $("details").value.trim(), area = $("area").value.trim(), error = $("brief-error");
+  $("full-name").setAttribute("aria-invalid", String(!name));
+  if (!name) { error.textContent = "Add your name so I know who I’m replying to."; $("full-name").focus(); return; }
+  if (!need && !details && !sendPlan) { error.textContent = "Choose what it’s about, or tell me what’s happening."; $("details").focus(); return; }
+  error.textContent = "";
+  const text = [`Hello Gabriel, this is ${name}.`, need && "It's about: " + need, details, area && "Location: " + area, sendPlan && planText()].filter(Boolean).join("\n\n");
+  if (e.submitter?.value === "email") location.href = "mailto:gabrielioryem@kellelectricals.com?subject=" + encodeURIComponent(need || "Message from your website") + "&body=" + encodeURIComponent(text);
+  else open("https://wa.me/2348140205895?text=" + encodeURIComponent(text), "_blank", "noopener");
+});

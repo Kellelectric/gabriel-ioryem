@@ -4,3 +4,5 @@ tests
 node_modules
 vercel.json
 wrangler.jsonc
+src
+package.json

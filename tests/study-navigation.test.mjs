@@ -9,7 +9,7 @@ const order = [
   "smart-building-automation", "generator-automatic-transfer", "earthing-surge-protection", "ev-charging-infrastructure"
 ];
 const home = await readFile(new URL("../index.html", import.meta.url), "utf8");
-const parts = new Set([...home.matchAll(/class="lead-option" data-value="[^"]+" data-part="([^"]+)"/g)].map(match => match[1]));
+const parts = new Set([...home.matchAll(/<input type="radio"[^>]*data-part="([^"]+)"/g)].map(match => match[1]));
 const directory = await readFile(new URL("../projects/index.html", import.meta.url), "utf8");
 
 test("directory lists the studies in the order the previous and next links follow", () => {
@@ -26,15 +26,15 @@ for (const [index, slug] of order.entries()) {
     const next = pager[1].match(/class="pager-next"(?: rel="next")? href="([^"]+)"/)[1];
     assert.equal(previous, index === 0 ? "/projects/" : "/projects/" + order[index - 1] + "/");
     assert.equal(next, index === order.length - 1 ? "/projects/" : "/projects/" + order[index + 1] + "/");
-    const brief = html.match(/<a class="cta-ghost" href="\/\?system=([a-z]+)#contact">Start a brief about this<\/a>/);
+    const brief = html.match(/<a class="cta-ghost" href="\/\?system=([a-z]+)#contact">Message me about this<\/a>/);
     assert.ok(brief, "study offers a brief with the matching system pre-selected");
     assert.ok(parts.has(brief[1]), brief[1] + " is a system the homepage brief understands");
     assert.ok(html.indexOf('class="cta-ghost"') < html.indexOf("</main>"), "link sits inside the page content");
   });
 }
 
-test("homepage reads the system from the link and presses the matching brief option", async () => {
-  const js = await readFile(new URL("../assets/portfolio.js", import.meta.url), "utf8");
-  assert.match(js, /new URLSearchParams\(window\.location\.search\)\.get\("system"\)/);
+test("homepage reads the system from the link and selects the matching topic", async () => {
+  const js = await readFile(new URL("../assets/home.js", import.meta.url), "utf8");
+  assert.match(js, /new URLSearchParams\(location\.search\)\.get\("system"\)/);
   assert.match(js, /CSS\.escape\(preset\)/, "the value is escaped before it is used in a selector");
 });
