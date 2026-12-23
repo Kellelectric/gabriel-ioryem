@@ -14,20 +14,16 @@ const detailed = [
 ];
 const existingVerification = ["earthing-surge-protection", "ev-charging-infrastructure"];
 
-for (const slug of detailed) {
-  test("engineering design and verification note: " + slug, async () => {
+for (const slug of [...detailed, ...existingVerification]) {
+  test("study says what goes wrong, what gets tested and what to ask: " + slug, async () => {
     const html = await readFile(new URL("../projects/" + slug + "/index.html", import.meta.url), "utf8");
     assert.match(html, /class="engineering-checks"/);
-    assert.match(html, /Design inputs to confirm/);
-    assert.match(html, /Verification before handover/);
-    assert.match(html, /verified site conditions/);
-    assert.match(html, /illustrative technical guide/i);
-  });
-}
-
-for (const slug of existingVerification) {
-  test("engineering verification checklist: " + slug, async () => {
-    const html = await readFile(new URL("../projects/" + slug + "/index.html", import.meta.url), "utf8");
-    assert.match(html, /Verification checklist/);
+    assert.match(html, /What I need to know first/);
+    assert.match(html, /What gets tested before handover/);
+    assert.match(html, /Three things to ask any installer/);
+    assert.match(html, /your actual site/);
+    assert.match(html, /not one client’s project/);
+    // textbook phrases that should not creep back
+    assert.doesNotMatch(html, /Intended outcome|Key engineering considerations|Design basis|appropriate approach/);
   });
 }

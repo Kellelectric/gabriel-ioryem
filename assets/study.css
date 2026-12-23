@@ -90,3 +90,10 @@ main :is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab) 
 main :is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab) :is(small,[class$=-note],[class$=-footnote],[class$=-disclaimer]){color:#b4c2e4!important;font-size:14px!important;letter-spacing:0}
 main :is(.flow-canvas,.dist-svg,.security-visual,.motor-diagram){background:#081230;border-color:rgba(255,255,255,.12)}
 main :is(.dist-info,.security-detail,.motor-detail,.upgrade-detail,.auto-detail,.ats-status,.fault-detail,.lab-status div,.lab-explain){background:#15275a;border-color:transparent}
+
+/* Questions a client can take to any installer */
+.ask{margin:64px 0 0;padding:clamp(26px,3.6vw,44px);background:var(--forest-deep);color:#fff}
+.ask h2{margin:0 0 18px!important;color:#fff!important}
+.ask ul{margin:0;padding:0;list-style:none}
+.ask li{padding:9px 0;font-size:clamp(1.15rem,1.7vw,1.5rem);font-stretch:92%;line-height:1.35}
+.ask p{margin:16px 0 0;color:var(--copper);font-size:17px}
