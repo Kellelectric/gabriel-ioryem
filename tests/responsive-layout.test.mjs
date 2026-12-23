@@ -24,7 +24,7 @@ for (const pagePath of pages) {
     const html = await readFile(new URL("../" + pagePath, import.meta.url), "utf8");
     const inlineCss = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(match => match[1]).join("\n");
     // Read every local stylesheet the page links, so the guardrails follow the real cascade.
-    const sheets = [...html.matchAll(/<link\s+rel="stylesheet"\s+href="(\/assets\/[^"]+\.css)"/gi)].map(match => match[1]);
+    const sheets = [...html.matchAll(/<link\s+rel="stylesheet"\s+href="(\/assets\/[^"]+\.css)(?:\?v=\d+)?"/gi)].map(match => match[1]);
     const linkedCss = (await Promise.all(sheets.map(href => readFile(new URL(".." + href, import.meta.url), "utf8")))).join("\n");
     const css = inlineCss + "\n" + linkedCss;
 
