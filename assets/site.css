@@ -49,6 +49,31 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .btn-ghost{border:1px solid rgba(11,24,56,.4);background:transparent;color:var(--forest)}
 .btn-ghost:hover{background:var(--forest);border-color:var(--forest);color:#fff}
 
+/* Live 3D: a canvas over the still picture, see assets/scene.js */
+.scene{position:relative;overflow:hidden;background:var(--forest-deep)}
+.scene img,.scene canvas{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:78% 50%}
+.scene canvas{opacity:0;transition:opacity .9s;touch-action:pan-y;cursor:grab}
+.scene canvas:active{cursor:grabbing}
+.scene.live canvas{opacity:1}
+.drag{display:none}
+.scene.live~.wrap .drag{display:inline}
+
+/* A page that opens inside the scene, with its title over the dark side */
+.scene-top,.study-top{position:relative;display:grid;align-items:end;min-height:min(820px,calc(100svh - 72px));background:var(--forest-deep);color:#fff;overflow:hidden}
+:is(.scene-top,.study-top) .scene{position:absolute;inset:0}
+:is(.scene-top,.study-top):after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(9,18,46,.93),rgba(9,18,46,.72) 34%,rgba(9,18,46,0) 66%),linear-gradient(0deg,rgba(9,18,46,.6),rgba(9,18,46,0) 40%)}
+:is(.scene-top,.study-top) .wrap{position:relative;z-index:1;padding:40px 0 clamp(36px,5vw,64px);pointer-events:none}
+:is(.scene-top,.study-top) .wrap>*{pointer-events:auto;width:fit-content}
+.scene-top h1{margin:0 0 22px;max-width:12ch;color:#fff;font-size:clamp(2.7rem,6.4vw,5.9rem)}
+.scene-top p{max-width:48ch;margin:0;color:#e6ecfa;font-size:18px;line-height:1.6}
+:is(.scene-top,.study-top) .drawn{min-height:1.6em;margin:26px 0 0;color:#c3cfeb;font-size:14px}
+@media(max-width:760px){
+  .scene-top,.study-top{display:block;min-height:0}
+  :is(.scene-top,.study-top) .scene{position:relative;inset:auto;height:78vw}
+  :is(.scene-top,.study-top):after{display:none}
+  :is(.scene-top,.study-top) .wrap{padding:22px 0 40px}
+}
+
 /* Footer */
 .site-foot{background:var(--forest-deep);color:#b4c2e4;font-size:15px}
 .foot-row{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:34px}

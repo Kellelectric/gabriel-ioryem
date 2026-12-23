@@ -71,7 +71,7 @@ async function startScene() {
   if (navigator.connection?.saveData) { night.dataset.fallback = "1"; return; }
   try {
     const small = innerWidth < 900 || matchMedia("(pointer: coarse)").matches || (navigator.deviceMemory || 8) < 4;
-    const { createNight } = await import("/assets/night.js?v=4");
+    const { createNight } = await import("/assets/night.js?v=5");
     const s = createNight(canvas, { lite: small, still: reduced.matches });
     let dpr = Math.min(devicePixelRatio || 1, small ? 1.5 : 1.75), width = 0, height = 0;
     const fit = () => { const r = stage.getBoundingClientRect(); if (!r.width || (r.width === width && Math.abs(r.height - height) < 1)) return; width = r.width; height = r.height; s.resize(width, height, dpr); };

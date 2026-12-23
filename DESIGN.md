@@ -89,3 +89,5 @@ Controls have small corners. Photographs have none: the portrait blends into a s
 ## Inner pages
 
 Studies open with a full-width picture taken inside the same 3D street, with the title set over its dark side. On phones the picture sits above the title. The index is a run of pictures with two sizes taking turns, not a grid of equal cards. Pictures are always described as drawn. No small labels above headings and no numbered cards.
+
+Every page has a live scene, and each one shows something about its subject: a breaker that keeps tripping, a camera that sweeps the gate, a motor that turns, charge moving along a cable. On the calculators page the objects are the answer: the meter, the lamp, the panels and the batteries follow the numbers.
