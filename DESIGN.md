@@ -64,7 +64,7 @@ Archivo everywhere. Its width axis does the work a second typeface would: wide a
 
 ## Layout
 
-Text sits left, the scene sits right. On phones the scene is above and the text below. Sections are full width with no cards.
+Text sits left, the scene sits right. On phones the scene is above and the text below. Sections are full width with no cards. In a study the heading sits left and its text right, and pictures, labs and the closing invitation run edge to edge between the parts.
 
 ## Elevation & Depth
 
@@ -77,6 +77,10 @@ Controls have small corners. Photographs have none: the portrait blends into a s
 ## Components
 
 - Switch: the main button. The one that cuts the power shows a rocker that moves.
+- Problems: the open question lights its own picture across the whole section, under a night gradient that keeps the words readable.
+- Slices: ten narrow windows onto the studies. The one you point at opens. On phones they swipe.
+- Wire: one line runs through the steps and lights up as you scroll.
+- Closer look: every study has a second camera (CLOSE in `assets/scenes.js`) used for one full-width picture.
 - Words as switches: in the planner, appliance names light up when chosen.
 
 ## Do's and Don'ts

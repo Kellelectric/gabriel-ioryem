@@ -71,7 +71,7 @@ async function startScene() {
   if (navigator.connection?.saveData) { night.dataset.fallback = "1"; return; }
   try {
     const small = innerWidth < 900 || matchMedia("(pointer: coarse)").matches || (navigator.deviceMemory || 8) < 4;
-    const { createNight } = await import("/assets/night.js?v=5");
+    const { createNight } = await import("/assets/night.js?v=6");
     const s = createNight(canvas, { lite: small, still: reduced.matches });
     let dpr = Math.min(devicePixelRatio || 1, small ? 1.5 : 1.75), width = 0, height = 0;
     const fit = () => { const r = stage.getBoundingClientRect(); if (!r.width || (r.width === width && Math.abs(r.height - height) < 1)) return; width = r.width; height = r.height; s.resize(width, height, dpr); };
@@ -111,6 +111,7 @@ let plan = null, sendPlan = false;
 const updatePlan = () => {
   const items = words.filter(b => b.getAttribute("aria-pressed") === "true").map(b => ({ name: b.textContent, watts: +b.dataset.w, duty: +b.dataset.duty, fixedHours: +b.dataset.hours }));
   plan = planFor(items, +hours.value);
+  $("plan-house").style.setProperty("--lit", (items.length / words.length).toFixed(2)); // the more you keep on, the brighter the house
   $("hours-out").textContent = plan.hours + " hours"; hours.setAttribute("aria-valuetext", plan.hours + " hours");
   const out = $("result"), strong = t => { const s = document.createElement("strong"); s.textContent = t; return s; };
   if (!items.length) out.textContent = "Nothing selected, so the whole house goes dark.";

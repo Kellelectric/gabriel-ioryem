@@ -31,7 +31,7 @@ npx esbuild src/night.js --banner:js="/* Includes three.js r188, MIT License, Co
 - `assets/study.css`, `assets/directory.css`, `assets/tools.css`, `assets/notfound.css`, `assets/cv.css`: page types
 - `assets/scene.js`: puts a live 3D scene over the picture in any element with `data-scene`. Visitors can drag to look around. The picture stays with data saver on or without 3D support, and nothing moves by itself for visitors who prefer reduced motion.
 - `assets/scenes.js`: the scenes themselves (camera, extra objects, moving parts, how far a visitor may turn), including the calculators' bench. It needs no build step.
-- `assets/studies/`: the still picture for each scene (`<name>.webp` 2000 wide, `<name>-900.webp`) and, for studies, `<name>-share.jpg` (1200 by 630, shown when the link is shared). Retake them if a scene changes: draw it with `createNight(canvas, { still: true, shot })` and save the canvas.
+- `assets/studies/`: the still picture for each scene (`<name>.webp` 2000 wide, `<name>-900.webp`) and, for studies, `<name>-close.webp` (1800 by 860, the camera is in `CLOSE` in `scenes.js`) and `<name>-share.jpg` (1200 by 630, shown when the link is shared). Retake them if a scene changes: draw it with `createNight(canvas, { still: true, shot })` and save the canvas.
 - After changing `night.js`, `scenes.js`, `scene.js` or a stylesheet, raise its `?v=` number wherever it is linked.
 - `assets/fonts/archivo.woff2`: self-hosted, SIL Open Font License. three.js is MIT licensed.
 

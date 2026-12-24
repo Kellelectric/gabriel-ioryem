@@ -38,7 +38,8 @@ export const SHOTS = {
   "residential-electrical-installation": { chapter: .15, p: [15, 3.4, 23], t: [.4, 4.2, 0], f: 40, s: [.17, .02] },
   "hybrid-solar-battery-storage": { chapter: 5, chapterAt: t => Math.min(5, 4.66 + t * .05), p: [6.5, 13.4, 9.5], t: [-2.6, 8, -3.4], f: 44, s: [.16, .02] },
   "commercial-electrical-upgrade": { chapter: .1, at: [172, 0, -4], p: [193, 3.4, 37], t: [172, 9.6, -4], f: 46, s: [.17, 0],
-    build(k) {
+    build(k, scene, three) {
+      lamp(scene, three, 193, 4.6, 11, 60, 16, "#ffd2a0");
       const x = 172, z = -4, w = 26, d = 16, n = 6, f = 3.5;
       k.box(x, .1, z + 3, 44, .2, 27, "#a9a297");
       for (let i = 0; i < n; i++) {
@@ -65,7 +66,7 @@ export const SHOTS = {
       const hub = part(three, this.spin, new three.CylinderGeometry(.41, .41, .34, 28), "#e0a21c"); hub.rotation.z = PI / 2;
       for (let i = 0; i < 6; i++) { const a = i / 6 * PI * 2, b = part(three, this.spin, new three.BoxGeometry(.44, .1, .1), "#30363e"); b.position.set(0, Math.sin(a) * .29, Math.cos(a) * .29); }
       part(three, this.spin, new three.BoxGeometry(.36, .06, .84), "#8a5f0c");
-      lamp(scene, three, X + 1, 6, Z + 2.5, 95, 26, "#ffdcae"); lamp(scene, three, X - 7, 5.6, Z - 3, 55, 18, "#ffcf95"); lamp(scene, three, X + 5, 4.4, Z - 5.2, 34, 12, "#ffe2bd");
+      lamp(scene, three, X + 1, 6, Z + 2.5, 95, 26, "#ffdcae"); lamp(scene, three, X - 7, 5.6, Z - 3, 55, 18, "#ffcf95"); lamp(scene, three, X + 5, 4.6, Z - 4.4, 15, 12, "#ffe2bd");
     },
     tick(now, dt, still) { if (!still) this.spin.rotation.x += dt * 7; } },
   "cctv-access-control": { chapter: 2, p: [7.3, 2.75, 15.2], t: [4.5, 2.75, 11.4], f: 40, s: [.13, .02],
@@ -107,7 +108,7 @@ export const SHOTS = {
     build(k, scene, three) {
       k.box(-12.78, 1.75, 2, .22, .95, .6, "#f4f6f7"); k.box(-12.66, 1.95, 2, .03, .3, .4, "#11151b"); 
       let a = cable(0); for (let i = 1; i <= 16; i++) { const b = cable(i / 16), m = a.map((v, j) => (v + b[j]) / 2), l = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]); k.box(m[0], m[1], m[2], .07, .07, l + .05, "#1c2128", Math.atan2(b[0] - a[0], b[2] - a[2]), -Math.asin((b[1] - a[1]) / l)); a = b; }
-      k.box(-11.2, .95, 1.22, .14, .16, .16, "#1c2128"); for (const o of [-.62, .62]) k.box(-10.3 + o, .86, 1.76, .34, .14, .04, "#fff3d8");
+      k.box(-11.2, .95, 1.22, .14, .16, .16, "#1c2128");
       lamp(scene, three, -8.8, 3, 3.6, 12, 9, "#ffd9ab");
       this.bars = [0, 1, 2, 3, 4].map(i => { const m = part(three, scene, new three.BoxGeometry(.02, .05, .055), "#5dffa9", true); m.position.set(-12.63, 1.68, 2.15 - i * .075); return m; });
     },
@@ -127,6 +128,20 @@ SHOTS["industrial-machinery-power"].turn = [-.6, .25, -.12, .22];
 SHOTS["electrical-fault-power-quality"].turn = [-.3, .45, -.15, .2];
 SHOTS["generator-automatic-transfer"].turn = [-.3, .02, -.04, .3];
 SHOTS["ev-charging-infrastructure"].turn = [-.12, .28, -.1, .12];
+
+/* A second, closer look for the middle of each study. The pictures in assets/studies/*-close.webp are made from these. */
+export const CLOSE = {
+  "residential-electrical-installation": { chapter: .3, p: [1.2, 2.5, 11.4], t: [-1.6, 2.3, 4.5], f: 42 },
+  "hybrid-solar-battery-storage": { chapter: 2, p: [-11.05, 2.2, 1.5], t: [-13.2, 1.9, -1.9], f: 38 },
+  "commercial-electrical-upgrade": { p: [195, 3.1, 12.5], t: [189, 2, 4], f: 38 },
+  "industrial-machinery-power": { p: [X + 6.6, 2.5, Z - 4.4], t: [X + 3.2, 1.9, Z - 8.2], f: 46 },
+  "cctv-access-control": { p: [3.3, 3.5, 14.3], t: [4.8, 3.1, 12.1], f: 38 },
+  "electrical-fault-power-quality": { p: [X + .62, 1.96, Z - 1.75], t: [X + .1, 1.82, Z - 2.7], f: 40 },
+  "smart-building-automation": { chapter: 1.95, p: [4.5, 6.6, 14.5], t: [-2, 5.4, 4.6], f: 42 },
+  "generator-automatic-transfer": { p: [9.7, 2.5, 4.4], t: [9, 1.7, -.9], f: 46 },
+  "earthing-surge-protection": { p: [-11.4, 1.9, 9.8], t: [-8.2, .8, 5.8], f: 42 },
+  "ev-charging-infrastructure": { p: [-9, 1.75, 4.9], t: [-11.2, 1.05, 1.5], f: 42 }
+};
 
 /* The calculators' bench: four stations in a row, each showing the answer beside it */
 const BX = 420, BZ = 300, AT = [BX - 36, BX - 12, BX + 12, BX + 36], PER_ROW = 10, MOST = 60, STACK = 8, SHELVES = 64;

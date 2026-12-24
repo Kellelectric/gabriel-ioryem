@@ -10,7 +10,7 @@ a{color:inherit}
 img{display:block;max-width:100%}
 button,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--lamp);outline-offset:4px;border-radius:4px}
-.me :focus-visible,.work :focus-visible,.learn :focus-visible{outline-color:var(--ink)}
+.me :focus-visible,.work :focus-visible,.learn .links :focus-visible{outline-color:var(--ink)}
 .skip-link{position:fixed;z-index:100;top:10px;left:10px;padding:12px 16px;background:#fff;color:var(--ink);transform:translateY(-200%)}
 .skip-link:focus{transform:none}
 .text-link{display:inline-block;padding:10px 0;font-weight:560;text-underline-offset:.32em;text-decoration-thickness:1px;transition:text-underline-offset .25s var(--ease)}
@@ -33,6 +33,7 @@ button,input,textarea{font:inherit;color:inherit}
 .top.solid{background:var(--day);color:var(--ink)}
 .top.solid .message{padding-inline:18px;border-radius:9px;background:var(--lamp);color:var(--lamp-ink);font-weight:640}
 .top.solid :focus-visible{outline-color:var(--ink)}
+.top a{white-space:nowrap}
 .name{margin-right:auto;padding:8px 0;font-size:20px;font-weight:660;font-stretch:112%;letter-spacing:-.02em;text-decoration:none}
 .top nav{display:flex;gap:30px}
 .top nav a,.message{padding:10px 0;font-size:16px;font-weight:520;text-decoration:none}
@@ -90,16 +91,21 @@ h1,.answer{font-size:clamp(50px,7.5vw,122px)!important;max-width:9ch!important;l
 .me h2{font-size:clamp(42px,5.4vw,88px);margin-bottom:14px}
 .me p{max-width:50ch}
 
-/* the problems, in the caller's words */
-.problems{padding:clamp(80px,11vw,160px) var(--gut) clamp(80px,10vw,150px)}
+/* the problems, in the caller's words. The open one lights its own picture across the whole section */
+.problems{position:relative;isolation:isolate;overflow:hidden;padding:clamp(80px,10vw,150px) var(--gut) clamp(40px,4vw,60px);background:var(--night);color:#fff}
 .problems h2,.reviews h2{font-size:clamp(28px,2.7vw,42px);letter-spacing:-.025em}
+.problems:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(9,18,46,.96),rgba(9,18,46,.9) 46%,rgba(9,18,46,.62) 68%,rgba(9,18,46,0) 96%)}
 .list{margin-top:clamp(24px,3.4vw,50px)}
 .list details{margin:0;max-width:none;font-size:inherit}
-.list summary{padding:.1em 0;font-size:clamp(29px,5.1vw,82px);font-weight:300;font-stretch:86%;line-height:1.12;letter-spacing:-.035em;color:#3b5195;list-style:none;text-indent:-.42em;padding-left:.42em;transition:color .15s,font-weight .3s var(--ease)}
+.list img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%;animation:light .9s var(--ease)}
+@keyframes light{from{opacity:0;transform:scale(1.04)}}
+.list details:is(:nth-child(1),:nth-child(3)) img{object-position:0 50%}
+.list summary{width:fit-content;padding:.1em 0;font-size:clamp(29px,4vw,64px);font-weight:300;font-stretch:86%;line-height:1.12;letter-spacing:-.035em;color:#b9c8f2;list-style:none;text-indent:-.42em;padding-left:.42em;transition:color .15s,font-weight .3s var(--ease)}
 .list summary::-webkit-details-marker{display:none}
-.list summary:hover{color:var(--ink)}
-.list [open] summary{color:var(--ink);font-weight:660}
-.list details>div{display:grid;gap:8px;max-width:62ch;padding:14px 0 38px;font-size:clamp(18px,1.35vw,21px)}
+.list summary:hover{color:#fff}
+.list [open] summary{color:#ffdca4;font-weight:660}
+.list details>div{display:grid;gap:8px;max-width:58ch;padding:14px 0 38px;font-size:clamp(18px,1.35vw,21px)}
+.problems>.fine{margin-top:clamp(40px,5vw,80px);color:#d3ddf3}
 
 /* lit by the clients */
 .reviews{padding:clamp(80px,10vw,150px) var(--gut);background:var(--lamp);color:var(--ink)}
@@ -122,15 +128,20 @@ h1,.answer{font-size:clamp(50px,7.5vw,122px)!important;max-width:9ch!important;l
 .work h2+.steps{margin-top:36px}
 #approach{margin-top:clamp(90px,11vw,160px)}
 #approach{scroll-margin-top:60px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:44px clamp(24px,4vw,70px);padding:0;list-style:none;counter-reset:s}
-.steps li{counter-increment:s;display:grid;grid-template-rows:auto 1fr;align-content:start;grid-template-columns:auto 1fr;gap:4px 18px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:56px 0;padding:0;list-style:none;counter-reset:s}
+.steps li{position:relative;padding:30px clamp(24px,4vw,70px) 0 0;counter-increment:s;display:grid;grid-template-rows:auto 1fr;align-content:start;grid-template-columns:auto 1fr;gap:4px 18px}
 .steps li:before{content:counter(s);grid-row:span 2;font-size:66px;font-weight:200;font-stretch:70%;line-height:.86;color:#3b5195}
+/* one wire runs through the steps and lights up as you reach them */
+.steps li:after{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#ef9d2f,#ffc878) 0 0/100% 100% no-repeat #cbd6ee}
+@supports(animation-timeline:view()){.steps li:after{animation:wire linear both;animation-timeline:view();animation-range:entry 100% cover 46%}.steps li:nth-child(3n+2):after{animation-range:cover 26% cover 54%}.steps li:nth-child(3n):after{animation-range:cover 32% cover 62%}}
+@keyframes wire{from{background-size:0 100%}}
 .steps h3{font-size:21px;font-weight:660;line-height:1.2}
 .steps p{font-size:17px;line-height:1.5}
 
 /* the words are the switches */
-.plan{padding:clamp(90px,12vw,180px) var(--gut);background:var(--night);color:var(--pale)}
+.plan{position:relative;isolation:isolate;overflow:hidden;padding:clamp(90px,12vw,180px) var(--gut);background:var(--night);color:var(--pale)}
 .plan h2{font-size:clamp(28px,2.7vw,42px);letter-spacing:-.025em}
+.plan-house{position:absolute;z-index:-1;right:0;bottom:0;width:min(66%,1200px);height:auto;filter:brightness(calc(.3 + var(--lit,.4) * 1.1));-webkit-mask:linear-gradient(90deg,transparent,#000 46%),linear-gradient(transparent,#000 40%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 46%),linear-gradient(transparent,#000 40%);mask-composite:intersect;transition:filter .5s}
 .hint{margin-top:10px}
 .words{display:flex;flex-wrap:wrap;gap:0 .42em;margin:clamp(28px,4vw,54px) 0 clamp(40px,5vw,72px) -.06em;font-size:clamp(37px,6.9vw,116px);line-height:1.06}
 .words button{padding:0 .06em;border:0;background:none;color:#5b71b4;font-weight:300;font-stretch:88%;letter-spacing:-.035em;line-height:inherit;text-align:left;cursor:pointer;transition:color .12s,text-shadow .5s,font-weight .3s var(--ease)}
@@ -147,9 +158,18 @@ details p+p{margin-top:12px}
 
 .learn{padding:clamp(90px,12vw,170px) var(--gut)}
 .learn h2{font-size:clamp(28px,2.7vw,42px);letter-spacing:-.025em}
-.run{max-width:33em;margin:30px 0 26px;font-size:clamp(23px,2.9vw,42px);font-weight:320;line-height:1.34;letter-spacing:-.018em}
-.run a{font-weight:560;text-decoration-thickness:1px;text-underline-offset:.16em;text-decoration-color:#8fa3dc}
-.run a:hover{background:#ffe2b0;text-decoration-color:currentColor}
+.run{max-width:33em;margin:18px 0 clamp(28px,3.6vw,54px);font-size:19px}
+/* ten slices of the same city; the one you point at opens */
+.slices{display:flex;gap:4px;height:clamp(420px,44vw,680px);margin:0 calc(var(--gut)*-1) 26px;padding:0;list-style:none}
+.slices li{flex:1;min-width:0;transition:flex .6s var(--ease)}
+.slices li:first-child{flex:5}
+.slices:is(:hover,:focus-within) li{flex:1}
+.slices li:is(:hover,:focus-within){flex:5!important}
+.slices a{position:relative;display:block;height:100%;overflow:hidden;background:var(--night);color:#fff;text-decoration:none}
+.slices img{width:100%;height:100%;object-fit:cover;object-position:72% 50%}
+.slices a:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(9,18,46,.92),rgba(9,18,46,.6) 55%,rgba(9,18,46,.12) 85%)}
+.slices span{position:absolute;z-index:1;left:min(50%,52px);bottom:22px;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);font-size:clamp(17px,1.5vw,23px);font-weight:600;font-stretch:92%;letter-spacing:-.01em;line-height:1.1;white-space:nowrap}
+.slices a:focus-visible{outline-offset:-5px;outline-color:var(--lamp)}
 
 /* dusk again */
 .contact{padding:clamp(90px,12vw,170px) var(--gut) 0;background:linear-gradient(#22336f,#3d4585 46%,#8a6f9e 80%,#e9a27e);color:#fff}
@@ -194,6 +214,7 @@ footer a{padding:6px 0;text-underline-offset:.3em;text-decoration-thickness:1px}
   .dial>button,.dial>a,.night.dawn .dial>*{flex:none;padding:0 13px;border-radius:9px;background:rgba(12,26,64,.62);color:#fff}
   .night.dawn .readout{color:var(--ink)}
 }
+@media(max-width:960px){.top nav{display:none}}
 @media(max-width:1100px){
   .top nav{gap:20px}
   .me{display:flex;flex-direction:column;padding-top:70px;background:linear-gradient(#e2c2a2,rgba(226,194,162,0)) top/100% 90px no-repeat,#9d9b8c}
@@ -209,6 +230,13 @@ footer a{padding:6px 0;text-underline-offset:.3em;text-decoration-thickness:1px}
   .places li{display:block;margin-bottom:22px}
   .places span{display:block;font-size:.72em}
   .steps{grid-template-columns:1fr;gap:30px}
+  .problems:after{display:none}
+  .list img{position:static;height:58vw;margin:4px calc(var(--gut)*-1) 10px;width:calc(100% + var(--gut)*2);max-width:none}
+  .plan{padding-bottom:62vw}
+  .plan-house{width:100%;-webkit-mask:linear-gradient(transparent,#000 34%);mask:linear-gradient(transparent,#000 34%)}
+  .slices{overflow-x:auto;height:112vw;padding:0 var(--gut);scroll-snap-type:x mandatory;scroll-padding:var(--gut);-webkit-overflow-scrolling:touch}
+  .slices li,.slices li:first-child,.slices li:is(:hover,:focus-within){flex:0 0 74vw!important;scroll-snap-align:start}
+  .slices span{left:20px;right:20px;bottom:20px;writing-mode:horizontal-tb;transform:none;font-size:25px;white-space:normal}
   .contact-in{grid-template-columns:minmax(0,1fr)}
   form{margin-inline:calc(var(--gut)*-.4)}
   .hours{grid-template-columns:1fr auto}
