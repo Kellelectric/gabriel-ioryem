@@ -93,3 +93,8 @@ test("every problem leads to a topic the form understands", () => {
   const topics = new Set([...html.matchAll(/data-part="([^"]+)"/g)].map(m => m[1])), asks = [...html.matchAll(/data-ask="([^"]+)"/g)].map(m => m[1]);
   assert.ok(asks.length >= 5); for (const a of asks) assert.ok(topics.has(a), a);
 });
+
+test("visitors learn about the inspection fee and the area covered before they get in touch", async () => {
+  const steps = html.slice(html.indexOf('id="approach"'), html.indexOf('id="plan"')), contact = html.slice(html.indexOf('id="contact"'));
+  for (const part of [steps, contact]) { assert.match(part, /Abuja/); assert.match(part, /fee/); }
+});

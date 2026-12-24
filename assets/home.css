@@ -123,7 +123,7 @@ h1,.answer{font-size:clamp(50px,7.5vw,122px)!important;max-width:9ch!important;l
 #approach{margin-top:clamp(90px,11vw,160px)}
 #approach{scroll-margin-top:60px}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:44px clamp(24px,4vw,70px);padding:0;list-style:none;counter-reset:s}
-.steps li{counter-increment:s;display:grid;grid-template-columns:auto 1fr;gap:4px 18px}
+.steps li{counter-increment:s;display:grid;grid-template-rows:auto 1fr;align-content:start;grid-template-columns:auto 1fr;gap:4px 18px}
 .steps li:before{content:counter(s);grid-row:span 2;font-size:66px;font-weight:200;font-stretch:70%;line-height:.86;color:#3b5195}
 .steps h3{font-size:21px;font-weight:660;line-height:1.2}
 .steps p{font-size:17px;line-height:1.5}
@@ -156,6 +156,8 @@ details p+p{margin-top:12px}
 .contact-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px clamp(40px,7vw,120px);align-items:start}
 .contact h2{font-size:clamp(46px,6.6vw,106px);line-height:.94;margin-bottom:28px}
 .contact p{max-width:44ch}
+.visit{margin-top:14px}
+.visit a{text-underline-offset:.25em;text-decoration-thickness:1px}
 .direct{margin-top:26px;padding:0;list-style:none;font-size:21px;font-weight:560}
 .direct a{display:inline-block;padding:7px 0;text-decoration-thickness:1px;text-underline-offset:.25em;overflow-wrap:anywhere}
 form{display:grid;gap:26px;padding:clamp(24px,3vw,44px);border-radius:16px;background:var(--day);color:var(--ink);box-shadow:0 0 140px -20px rgba(255,190,110,.55)}
