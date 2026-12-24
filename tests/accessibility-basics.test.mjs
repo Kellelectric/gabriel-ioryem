@@ -48,6 +48,8 @@ for (const pagePath of pages) {
     for (const match of html.matchAll(/<img\b([^>]*)>/gi)) {
       // An empty alt is only right for the scene picture, which sits inside an aria-hidden stage.
       if (attr(match[1], "id") === "still") { assert.match(html, /class="stage" aria-hidden="true"/); continue; }
+      // It is also right for a picture inside a link that already carries the page's name in words.
+      if (/alt=""/.test(match[1]) && /<a\b[^>]*href="\/projects\/[^"]*"[^>]*>$/.test(html.slice(0, match.index)) && /^(<small>[^<]+<\/small>)?<span>[^<]{5,}/.test(html.slice(match.index + match[0].length))) continue;
       assert.ok(attr(match[1], "alt") !== "", "image has meaningful alt text: " + match[0].slice(0, 100));
     }
 

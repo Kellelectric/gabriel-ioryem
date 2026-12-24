@@ -1,6 +1,6 @@
 // Puts a live 3D scene over the picture in any element with data-scene="<name in scenes.js>".
 // The picture stays for visitors with data saver on, without 3D support, or without JavaScript.
-import { SHOTS, bench } from "/assets/scenes.js?v=1";
+import { SHOTS, bench } from "/assets/scenes.js?v=2";
 
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 export async function mount(host) {
@@ -9,7 +9,7 @@ export async function mount(host) {
   const canvas = document.createElement("canvas"); canvas.setAttribute("aria-hidden", "true");
   try {
     const small = innerWidth < 900 || matchMedia("(pointer: coarse)").matches || (navigator.deviceMemory || 8) < 4;
-    const { createNight } = await import("/assets/night.js?v=5");
+    const { createNight } = await import("/assets/night.js?v=6");
     await document.fonts?.load("600 40px Archivo").catch(() => {});
     const s = createNight(canvas, { lite: small, still: reduced.matches, shot }); s.setChapter(shot.chapter);
     let dpr = Math.min(devicePixelRatio || 1, small ? 1.5 : 1.75), width = 0, height = 0, alive = true, visible = true, running = false, prev = 0, slow = 0, frames = 0, onDemand = reduced.matches, until = 0;

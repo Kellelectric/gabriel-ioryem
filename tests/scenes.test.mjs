@@ -28,3 +28,12 @@ test("the bench counts whole panels and battery modules", () => {
 test("scenes respect reduced motion and data saver", async () => {
   const js = await read("assets/scene.js"); assert.match(js, /still: reduced\.matches/); assert.match(js, /saveData/);
 });
+
+test("every study has a closer picture, made from a camera defined beside its scene", async () => {
+  const { CLOSE } = await import("../assets/scenes.js");
+  assert.deepEqual(Object.keys(CLOSE).sort(), [...slugs].sort());
+  for (const s of slugs) {
+    assert.match(await read(`projects/${s}/index.html`), new RegExp(`<figure class="close"><img src="/assets/studies/${s}-close\\.webp"[^>]*alt="[^"]{20,}"`));
+    for (const end of ["-close.webp", "-close-900.webp"]) await access(new URL(`assets/studies/${s}${end}`, root));
+  }
+});

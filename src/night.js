@@ -2,10 +2,10 @@
 // Bundled to /assets/night.js (see README). Everything is generated here, there are no model files.
 import {
   ACESFilmicToneMapping, AdditiveBlending, BackSide, BoxGeometry, BufferAttribute, BufferGeometry, CanvasTexture, Color,
-  CylinderGeometry, DirectionalLight, DoubleSide, FogExp2, Group, HalfFloatType, HemisphereLight, IcosahedronGeometry,
+  CylinderGeometry, DirectionalLight, DoubleSide, ExtrudeGeometry, FogExp2, Group, HalfFloatType, HemisphereLight, IcosahedronGeometry,
   InstancedBufferAttribute, InstancedMesh, LineBasicMaterial, LineSegments, Matrix4, Mesh, MeshBasicMaterial,
   MeshStandardMaterial, PCFShadowMap, PerspectiveCamera, PlaneGeometry, PointLight, Points, PointsMaterial, Quaternion, SpotLight,
-  Euler, Scene, ShaderMaterial, SphereGeometry, Sprite, SpriteMaterial, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget
+  Euler, Scene, ShaderMaterial, Shape, SphereGeometry, Sprite, SpriteMaterial, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget
 } from "three";
 import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
@@ -165,6 +165,28 @@ function palm(k, x, z, h = 6) {
   for (let i = 0; i < 17; i++) { const a = i / 17 * Math.PI * 2 + rnd() * .25, up = i % 2 ? .75 : .2; let r = .1, y = h; for (let j = 0; j < 6; j++) { const tilt = -up + j * (.24 + up * .16), l = .56; r += Math.cos(tilt) * l * .5; y -= Math.sin(tilt) * l * .5; k.box(x + Math.sin(a) * r, y, z + Math.cos(a) * r, .5 - Math.abs(j - 2) * .1, .03, l * 1.06, i % 2 ? "#3f6640" : "#335536", a, tilt); r += Math.cos(tilt) * l * .5; y -= Math.sin(tilt) * l * .5; } }
 }
 
+// A small hatchback, nose towards +x. Its side view is drawn once and given a width.
+function vehicle(color) {
+  const g = new Group(), solid = (draw, depth, bevel, mat) => {
+    const shape = new Shape(); draw(shape);
+    const geo = new ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 4, curveSegments: 16 }); geo.translate(0, 0, -depth / 2);
+    const m = new Mesh(geo, mat); m.castShadow = m.receiveShadow = true; g.add(m); return m;
+  };
+  const paint = new MeshStandardMaterial({ color, roughness: .32, metalness: .3 }), glass = new MeshStandardMaterial({ color: "#0d131b", roughness: .12, metalness: .5 }), dark = new MeshStandardMaterial({ color: "#14171c", roughness: .8 }), rim = new MeshStandardMaterial({ color: "#c3c9cf", roughness: .35, metalness: .6 });
+  solid(q => { q.moveTo(-2.02, .36); q.quadraticCurveTo(-2.12, .7, -1.98, .93); q.quadraticCurveTo(-1.5, 1.0, .9, .95); q.quadraticCurveTo(1.7, .88, 1.98, .7); q.quadraticCurveTo(2.08, .55, 2.02, .36); q.lineTo(1.75, .3); q.absarc(1.32, .32, .4, 0, Math.PI, false); q.lineTo(-.9, .28); q.absarc(-1.32, .32, .4, 0, Math.PI, false); q.lineTo(-2.02, .36); }, 1.54, .1, paint);
+  solid(q => { q.moveTo(-1.8, .98); q.quadraticCurveTo(-1.62, 1.36, -1.2, 1.5); q.quadraticCurveTo(-.5, 1.58, .05, 1.5); q.quadraticCurveTo(.6, 1.32, 1.12, .98); q.lineTo(-1.8, .98); }, 1.32, .07, glass);
+  solid(q => { q.moveTo(-1.42, 1.47); q.quadraticCurveTo(-.6, 1.63, .1, 1.53); q.lineTo(.1, 1.57); q.quadraticCurveTo(-.6, 1.68, -1.42, 1.52); q.lineTo(-1.42, 1.47); }, 1.24, .05, paint);
+  const box = (w, h, d, x, y, z, mat, rz = 0) => { const m = new Mesh(new BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.rotation.z = rz; g.add(m); return m; };
+  for (const side of [-1, 1]) {
+    box(.07, .56, .03, -.42, 1.24, side * .735, paint); box(.16, .13, .2, .72, 1.06, side * .92, paint);
+    box(3.0, .05, .03, -.1, .36, side * .875, dark); for (const x of [-.05, -.95]) box(.2, .03, .03, x, .84, side * .88, rim);
+    for (const x of [-1.32, 1.32]) { const w = new Mesh(new CylinderGeometry(.335, .335, .22, 28), dark); w.rotation.x = Math.PI / 2; w.position.set(x, .335, side * .76); w.castShadow = true; g.add(w); const h = new Mesh(new CylinderGeometry(.21, .21, .235, 20), rim); h.rotation.x = Math.PI / 2; h.position.copy(w.position); g.add(h); for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; box(.05, .17, .245, x + Math.sin(a) * .1, .335 + Math.cos(a) * .1, side * .76, dark, -a); } }
+    box(.06, .1, .4, 2.09, .66, side * .56, new MeshBasicMaterial({ color: "#fff1d4" })); box(.06, .09, .38, -2.11, .8, side * .56, new MeshBasicMaterial({ color: "#c9281a" }));
+  }
+  box(.05, .13, 1.0, 2.115, .46, 0, dark);
+  return g;
+}
+
 function yourHouse(k) {
   const white = "#eee7da", dark = "#2a3038", wood = "#8a5a37", slab = "#f6f1e7";
   k.box(0, .1, 0, 27, .2, 24, "#a9a297");                       // paved compound
@@ -197,8 +219,9 @@ function yourHouse(k) {
   k.box(-10.4, 3.35, -1, 5.4, .24, 8, slab); k.box(-13, 1.7, -1, .24, 3.2, 8, white); k.box(-10.4, 1.7, -4.9, 5.4, 3.2, .24, white);
   for (const z of [2.8]) k.add("cyl", -7.95, 1.7, z, .18, 3.2, .18, dark);
   for (let i = 0; i < 3; i++) { k.box(-12.72, 1.65, -3.7 + i * 1.05, .34, 1.7, .86, "#f4f6f7"); k.box(-12.52, 2.2, -3.7 + i * 1.05, .04, .06, .4, "#5dffa9"); }
-  const car = "#7a1f24"; k.box(-10.3, .78, -.4, 1.85, .62, 4.3, car); k.box(-10.3, 1.3, -.7, 1.6, .52, 2.3, "#141a22"); k.box(-10.3, 1.6, -.75, 1.5, .1, 1.7, car);
-  for (const [a, b] of [[-.86, 1], [.86, 1], [-.86, -1.8], [.86, -1.8]]) k.box(-10.3 + a, .5, b, .22, .62, .62, "#101318");
+  // inverter and cable trunking beside the batteries
+  k.box(-12.74, 1.95, -.35, .28, 1.05, .72, "#f4f6f7"); k.box(-12.59, 2.2, -.35, .03, .24, .42, "#11151b"); k.box(-12.585, 2.2, -.44, .035, .05, .14, "#5dffa9"); for (let i = 0; i < 6; i++) k.box(-12.59, 1.52 + i * .05, -.35, .03, .02, .5, "#aeb6bd");
+  k.box(-12.82, 2.86, -2.02, .12, .14, 4.1, "#dfe3e4"); for (const z of [-3.7, -2.65, -1.6, -.35]) k.box(-12.82, z < -1 ? 2.66 : 2.64, z, .09, .34, .09, "#dfe3e4"); k.box(-12.6, 1.95, -1.02, .2, .5, .3, "#c9ced1"); k.box(-12.49, 1.98, -1.02, .04, .14, .1, "#b3261a");
   // generator yard on the right
   k.box(10.6, .3, -1.5, 3.4, .24, 5.6, "#8f8a80"); k.box(10.6, 1.35, -1.5, 1.9, 1.75, 4, "#e2b21c"); k.box(10.6, 2.27, -1.5, 2, .12, 4.1, "#23272d"); k.box(10.6, .52, -1.5, 2, .22, 4.1, "#23272d");
   for (let i = 0; i < 9; i++) k.box(11.57, 1.45, -2.9 + i * .2, .05, 1.05, .1, "#23272d"); k.box(11.57, 1.5, -.35, .05, .8, .9, "#30363e");
@@ -255,6 +278,7 @@ export function createNight(canvas, { lite = false, still = false, shot = null }
   const flat = (w, d, x, z, y, color) => { const m = new Mesh(new PlaneGeometry(w, d), new MeshStandardMaterial({ color, roughness: .95 })); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.receiveShadow = true; scene.add(m); return m; };
   flat(1600, 1600, 0, 0, 0, "#7d4a35"); flat(460, 7.4, 0, 17.4, .03, "#3a3c42"); flat(460, 7, 0, -31, .03, "#3a3c42"); flat(460, 7, 0, 62, .03, "#3a3c42"); flat(460, 7, 0, -80, .03, "#3a3c42"); flat(7, 420, -47, -60, .035, "#3a3c42");
   const k = new Kit(); yourHouse(k);
+  const parked = vehicle("#8c1f2b"); parked.position.set(-10.3, 0, -.4); parked.rotation.y = -Math.PI / 2; scene.add(parked);
   for (const z of [13.4, 21.4]) k.box(0, .1, z, 230, .2, .35, "#b9b3a6");
   for (let i = -22; i < 23; i++) k.box(i * 5, .05, 17.4, 1.8, .02, .13, "#d8d4c8");
   const xs = []; for (let i = -7; i <= 7; i++) xs.push(i * 19.2 + 5);
@@ -311,11 +335,9 @@ export function createNight(canvas, { lite = false, still = false, shot = null }
   /* two cars, so the dark street still has life in it */
   const beam = new SpotLight("#fff0d2", 0, 42, .5, .7, 1.3); scene.add(beam, beam.target);
   const cars = [[15.7, 1, 11.5, "#c9ccd1", 30], [19.2, -1, 10, "#33475f", 118]].map(([z, dir, speed, color, start]) => {
-    const g = new Group(), part = (w, h, d, x, y, c, basic) => { const m = new Mesh(new BoxGeometry(w, h, d), basic ? new MeshBasicMaterial({ color: c, fog: false }) : new MeshStandardMaterial({ color: c, roughness: .5 })); m.position.set(x * dir, y, 0); g.add(m); return m; };
-    part(4.3, .62, 1.8, 0, .74, color); part(2.4, .56, 1.6, -.25, 1.3, "#10151c"); part(1.8, .08, 1.5, -.3, 1.6, color);
-    for (const sx of [-1.35, 1.35]) for (const sz of [-.8, .8]) { const w = part(.62, .62, .22, sx, .42, "#0c0e12"); w.position.z = sz; }
+    const g = new Group(), body = vehicle(color); body.rotation.y = dir < 0 ? Math.PI : 0; g.add(body);
     const lights = [];
-    for (const sz of [-.62, .62]) for (const [x, c, size] of [[2.18, "#fff1d4", 2.1], [-2.18, "#ff3a26", 1.1]]) { const s = new Sprite(new SpriteMaterial({ map: tex, color: c, blending: AdditiveBlending, depthWrite: false, transparent: true, fog: false })); s.position.set(x * dir, .82, sz); s.scale.setScalar(size); g.add(s); lights.push(s); part(.06, .16, .34, x, .82, c, true).position.z = sz; }
+    for (const sz of [-.62, .62]) for (const [x, c, size] of [[2.18, "#fff1d4", 2.1], [-2.18, "#ff3a26", 1.1]]) { const s = new Sprite(new SpriteMaterial({ map: tex, color: c, blending: AdditiveBlending, depthWrite: false, transparent: true, fog: false })); s.position.set(x * dir, .74, sz); s.scale.setScalar(size); g.add(s); lights.push(s); }
     const throwM = new Mesh(new PlaneGeometry(17, 7), new MeshBasicMaterial({ map: tex, color: "#ffe2ae", blending: AdditiveBlending, depthWrite: false, transparent: true, fog: false })); throwM.rotation.x = -Math.PI / 2; throwM.position.set(9 * dir, .1, 0); g.add(throwM);
     g.position.z = z; g.visible = false; scene.add(g); return { g, dir, speed, start, lights, throwM };
   });
