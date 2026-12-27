@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0c1a40">
+  <meta name="theme-color" content="#0e2621">
   <title>Electrical Engineering Calculation Tools | Gabriel Ioryem</title>
   <meta name="description" content="Explore practical preliminary electrical engineering calculators for load current, resistive voltage drop, solar PV array estimates and battery energy capacity.">
   <meta property="og:site_name" content="Gabriel Ioryem">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Engineering Calculation Tools | Gabriel Ioryem">
   <meta name="twitter:description" content="Four transparent, preliminary engineering calculators with stated assumptions and limitations.">
-  <link rel="icon" type="image/svg+xml" href="/assets/gi-monogram.svg">
-  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/gi-monogram.svg?v=2">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
   <link rel="canonical" href="https://gabriel.kellelectricals.com/engineering-tools/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Engineering Calculation Tools | Gabriel Ioryem">
@@ -19,8 +19,8 @@
   <meta property="og:url" content="https://gabriel.kellelectricals.com/engineering-tools/">
   <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/fonts.css">
-  <link rel="stylesheet" href="/assets/site.css?v=3">
-  <link rel="stylesheet" href="/assets/tools.css?v=3">
+  <link rel="stylesheet" href="/assets/site.css?v=4">
+  <link rel="stylesheet" href="/assets/tools.css?v=4">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -47,7 +47,7 @@
   <main id="main-content">
     <div class="bench">
       <div class="bench-view">
-        <div class="scene" data-scene="bench"><img src="/assets/studies/bench.webp" srcset="/assets/studies/bench-900.webp 900w, /assets/studies/bench.webp 1600w" sizes="(max-width:900px) 100vw, 55vw" width="1600" height="1280" alt="A clamp meter around a cable between a supply board and a load, with the current on its screen" fetchpriority="high"></div>
+        <div class="scene" data-scene="bench"><img src="/assets/studies/bench.webp?v=2" srcset="/assets/studies/bench-900.webp?v=2 900w, /assets/studies/bench.webp?v=2 1600w" sizes="(max-width:900px) 100vw, 55vw" width="1600" height="1280" alt="A clamp meter around a cable between a supply board and a load, with the current on its screen" fetchpriority="high"></div>
         <p class="bench-note" id="bench-note">Change a number and watch it here.</p>
       </div>
       <div class="bench-side">
@@ -117,7 +117,7 @@
   <footer class="site-foot"><div class="wrap foot-row"><span>© 2026 Gabriel Ioryem, Abuja, Nigeria</span><nav aria-label="Footer navigation"><a href="/">Home</a><a href="/projects/">Studies</a><a href="/engineering-tools/">Calculators</a><a href="/cv/">CV</a><a href="https://kellelectricals.com" target="_blank" rel="noopener">Kell Electricals Ltd</a></nav></div></footer>
   <script type="module">
     import { estimateLoadCurrent, estimateVoltageDrop, estimatePvArrayKwp, estimateBatteryCapacityKwh } from "./calculations.mjs";
-    import { ready } from "/assets/scene.js?v=2";
+    import { ready } from "/assets/scene.js?v=3";
     (() => {
       const now = {}; // what the 3D bench shows
       const byId = id => document.getElementById(id);

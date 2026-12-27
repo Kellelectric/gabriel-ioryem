@@ -2,14 +2,14 @@
 name: Gabriel Ioryem
 description: One night without power on an Abuja street, then daylight. One light source, one typeface.
 colors:
-  night: "#0c1a40"
-  ink: "#0b1838"
-  dusk: "#2b3d7c"
-  lamp: "#ffc878"
-  lamp-ink: "#3a2304"
+  night: "#0e2621"
+  ink: "#0e1712"
+  dusk: "#184a40"
+  lamp: "#f5b700"
+  lamp-ink: "#0e1712"
   wall: "#9c998b"
-  day: "#eef3fa"
-  link: "#3b5195"
+  day: "#f5f5f2"
+  link: "#1c5f50"
 typography:
   display:
     fontFamily: Archivo
@@ -56,7 +56,7 @@ The site is built on one moment every client in Abuja knows: the light goes. The
 
 ## Colors
 
-Dusk blue is the ground at night and pale sky is the ground by day. Lamp yellow means power is on. It marks lit windows, chosen appliances, the main button and the clients' section.
+The palette is Kell Electricals' own, so this site and the company site read as one business. Deep green is the ground at night and off-white is the ground by day. The company yellow means power is on. It marks lit windows, chosen appliances, the main button and the clients' section.
 
 ## Typography
 
@@ -68,7 +68,7 @@ Text sits left, the scene sits right. On phones the scene is above and the text 
 
 ## Elevation & Depth
 
-Depth comes from light. The form glows on the dusk ground. There are no grey drop shadows on the homepage.
+Depth comes from light. The form glows on the green ground. There are no grey drop shadows on the homepage.
 
 ## Shapes
 
@@ -79,6 +79,7 @@ Controls have small corners. Photographs have none: the portrait blends into a s
 - Switch: the main button. The one that cuts the power shows a rocker that moves.
 - Problems: the open question lights its own picture across the whole section, under a night gradient that keeps the words readable.
 - Slices: ten narrow windows onto the studies. The one you point at opens. On phones they swipe.
+- Before and after: one photograph slides over another. It is a range input, so it also works from the keyboard.
 - Wire: one line runs through the steps and lights up as you scroll.
 - Closer look: every study has a second camera (CLOSE in `assets/scenes.js`) used for one full-width picture.
 - Words as switches: in the planner, appliance names light up when chosen.
@@ -87,6 +88,7 @@ Controls have small corners. Photographs have none: the portrait blends into a s
 
 - Do keep the scene labelled as an illustration.
 - Do keep "Since 2010" and "15+ years" as the only experience claims.
+- Do use only real job photographs in Work we've done, with the place and year, and never edit what they show.
 - Don't add small capital labels above headings, card grids or a second accent colour.
 - Don't retouch the portrait's face.
 

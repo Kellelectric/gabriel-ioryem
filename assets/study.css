@@ -4,7 +4,7 @@
 /* Opening picture, drawn from the homepage's 3D street */
 .study-top .back{margin-bottom:auto;color:#fff;font-size:16px;text-decoration:underline;text-underline-offset:5px}
 .study-top h1{margin:0 0 22px;max-width:11ch;color:#fff;font-size:clamp(2.7rem,6.4vw,5.9rem)}
-.study-top .lead{max-width:46ch;margin:0;color:#e6ecfa;font-size:clamp(17px,1.4vw,20px);line-height:1.6;text-wrap:pretty}
+.study-top .lead{max-width:46ch;margin:0;color:#edf0ec;font-size:clamp(17px,1.4vw,20px);line-height:1.6;text-wrap:pretty}
 
 /* A study reads as a run of parts: the heading on the left, what there is to say on the right */
 .part{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);grid-template-rows:auto 1fr;gap:18px clamp(32px,6vw,96px);padding:clamp(52px,6.4vw,100px) 0}
@@ -28,12 +28,12 @@
 .diagram{padding-top:clamp(52px,6.4vw,100px)}
 
 /* Interactive labs keep their own inline styling; give them the dark-surface line colour */
-:is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab){--line:rgba(223,231,251,.16);margin:0!important}
+:is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab){--line:rgba(232,237,233,.16);margin:0!important}
 :is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab) :is([aria-pressed=true],[aria-selected=true]){background:var(--copper-ink)!important;border-color:var(--copper)!important;color:#fff!important}
 :is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab) button{min-height:44px!important;padding:10px 16px!important;border-radius:999px;font-size:13px!important;cursor:pointer;transition:background .2s,border-color .2s}
 :is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab) :is(.lab-kicker,small,[class$=-note],[class$=-footnote],[class$=-disclaimer]){font-size:12.5px!important;line-height:1.6}
 :is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab) button:hover{border-color:var(--copper)!important}
-:is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab) :is(p,li){color:#cfdaf3}
+:is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab) :is(p,li){color:#d7e3dd}
 :is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab) :is(h2,h3){color:#fff}
 
 /* Static system diagrams */
@@ -41,7 +41,7 @@
 .system-diagram svg{display:block;width:100%;height:auto;overflow:visible}
 .system-diagram figcaption{margin-top:14px;color:var(--muted);font-size:15.5px;line-height:1.6}
 .system-diagram .diagram-node{fill:var(--ivory);stroke:var(--forest);stroke-width:2}
-.system-diagram .diagram-node.accent{fill:#ffeccb;stroke:var(--copper-ink)}
+.system-diagram .diagram-node.accent{fill:#faeab4;stroke:var(--copper-ink)}
 .system-diagram .diagram-label{fill:var(--forest);font:600 16px var(--sans);text-anchor:middle}
 .system-diagram .diagram-small{fill:var(--muted);font:12px var(--sans);text-anchor:middle}
 .system-diagram .diagram-line{stroke:var(--forest);stroke-width:2.5;fill:none}
@@ -61,16 +61,16 @@
 .cta p{max-width:52ch;margin:0 0 28px;font-size:18.5px;line-height:1.6}
 .cta a{display:inline-flex;align-items:center;min-height:56px;font-size:17px;font-weight:640;text-decoration:underline;text-underline-offset:5px}
 .cta .cta-ghost{margin-right:26px;padding:0 24px;border-radius:10px;background:var(--forest-deep);color:#fff;text-decoration:none}
-.cta .cta-ghost:hover{background:#1b2c62}
+.cta .cta-ghost:hover{background:#13312b}
 
 /* Previous and next, each on its own picture */
 .study-pager{display:grid;grid-template-columns:1fr 1fr;background:var(--forest-deep)}
 .study-pager a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(260px,34vw,560px);padding:clamp(20px,3.4vw,56px);color:#fff;overflow:hidden}
 .study-pager img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%;transition:transform .9s var(--ease)}
 .study-pager a:hover img{transform:scale(1.035)}
-.study-pager a:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(9,18,46,.9),rgba(9,18,46,.5) 38%,rgba(9,18,46,0) 72%)}
+.study-pager a:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,34,29,.9),rgba(12,34,29,.5) 38%,rgba(12,34,29,0) 72%)}
 .study-pager :is(small,span){position:relative;z-index:1}
-.study-pager small{margin-bottom:8px;color:#e6ecfa;font-size:16px}
+.study-pager small{margin-bottom:8px;color:#edf0ec;font-size:16px}
 .study-pager span{font-size:clamp(1.4rem,3.2vw,3.1rem);font-weight:640;font-stretch:110%;letter-spacing:-.03em;line-height:1.02;text-wrap:balance}
 .study-pager a:hover span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.14em}
 .study-pager a:focus-visible{outline-offset:-6px;outline-color:var(--copper);box-shadow:none}
@@ -90,16 +90,16 @@
   .system-diagram{padding:12px;overflow-x:auto;-webkit-overflow-scrolling:touch}
   .system-diagram svg{width:680px;max-width:none} /* scroll inside the frame instead of shrinking the text */
 }
-:is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab) [aria-pressed=true] span{color:#3a2304!important}
+:is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab) [aria-pressed=true] span{color:#0e1712!important}
 /* Labs: night ground, lamp yellow for the part that is live */
 main :is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab){padding:clamp(44px,6vw,92px) 0;background:none;border:0;border-radius:0;box-shadow:none}
 main :is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab) :is(h2,h3){color:#fff!important}
-main :is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab) :is([aria-pressed=true],[aria-selected=true]){background:var(--copper)!important;border-color:var(--copper)!important;color:#3a2304!important}
+main :is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab) :is([aria-pressed=true],[aria-selected=true]){background:var(--copper)!important;border-color:var(--copper)!important;color:#0e1712!important}
 main :is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab) button{border-radius:10px;font-size:15px!important}
 main :is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab) :is(p,li){font-size:15.5px;line-height:1.6}
-main :is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab) :is(small,[class$=-note],[class$=-footnote],[class$=-disclaimer]){color:#b4c2e4!important;font-size:14px!important;letter-spacing:0}
-main :is(.flow-canvas,.dist-svg,.security-visual,.motor-diagram){background:#081230;border-color:rgba(255,255,255,.12)}
-main :is(.dist-info,.security-detail,.motor-detail,.upgrade-detail,.auto-detail,.ats-status,.fault-detail,.lab-status div,.lab-explain){background:#15275a;border-color:transparent}
+main :is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab) :is(small,[class$=-note],[class$=-footnote],[class$=-disclaimer]){color:#bed4cc!important;font-size:14px!important;letter-spacing:0}
+main :is(.flow-canvas,.dist-svg,.security-visual,.motor-diagram){background:#0c221d;border-color:rgba(255,255,255,.12)}
+main :is(.dist-info,.security-detail,.motor-detail,.upgrade-detail,.auto-detail,.ats-status,.fault-detail,.lab-status div,.lab-explain){background:#112e28;border-color:transparent}
 
 /* Questions a client can take to any installer */
 .ask ul{margin:0;padding:0;list-style:none}

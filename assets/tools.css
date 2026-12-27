@@ -5,7 +5,7 @@
 .bench-view{position:sticky;top:72px;height:calc(100svh - 72px);background:var(--forest-deep)}
 .bench-view .scene{position:absolute;inset:0}
 .bench-view .scene img{object-position:50% 50%}
-.bench-note{position:absolute;left:0;right:0;bottom:0;margin:0;padding:54px clamp(20px,3vw,40px) 26px;background:linear-gradient(0deg,rgba(9,18,46,.9),rgba(9,18,46,0));color:#fff;font-size:clamp(17px,1.5vw,21px);line-height:1.4;pointer-events:none}
+.bench-note{position:absolute;left:0;right:0;bottom:0;margin:0;padding:54px clamp(20px,3vw,40px) 26px;background:linear-gradient(0deg,rgba(12,34,29,.9),rgba(12,34,29,0));color:#fff;font-size:clamp(17px,1.5vw,21px);line-height:1.4;pointer-events:none}
 .bench-side{padding:clamp(40px,5vw,76px) clamp(24px,4vw,64px) clamp(64px,8vw,112px)}
 .bench-side h1{margin:0 0 24px;font-size:clamp(2.5rem,4.4vw,4.4rem)}
 .hero-copy{max-width:56ch;margin:0 0 16px;color:var(--copy);font-size:17px;line-height:1.6}
@@ -17,9 +17,9 @@
 .tool-sub{margin:0;color:var(--copy);font-size:14.5px;line-height:1.6}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
 .field{display:flex;flex-direction:column;gap:7px;min-width:0}
-.field label{color:#26335a;font-size:13px;font-weight:600}
-.field input,.field select{width:100%;min-height:50px;padding:12px 15px;border:1px solid #93a2c6;border-radius:4px;background:#ffffff;color:var(--ink);font-size:16px;transition:border-color .2s,background .2s}
-.field input:focus,.field select:focus{border-color:var(--forest);background:#fff;outline:3px solid rgba(11,24,56,.12)}
+.field label{color:#13322c;font-size:13px;font-weight:600}
+.field input,.field select{width:100%;min-height:50px;padding:12px 15px;border:1px solid #94bbaf;border-radius:4px;background:#ffffff;color:var(--ink);font-size:16px;transition:border-color .2s,background .2s}
+.field input:focus,.field select:focus{border-color:var(--forest);background:#fff;outline:3px solid rgba(14,23,18,.12)}
 .field input[aria-invalid=true]{border-color:#a63a1b;background:#fff7f4}
 .field-error{color:#a63a1b;font-size:12.5px;line-height:1.4}
 

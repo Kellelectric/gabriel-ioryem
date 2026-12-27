@@ -38,7 +38,7 @@ const paint = () => {
   if (scene) scene.setChapter(reduced.matches ? Math.round(current) : current);
   else {
     const n = Math.round(current);
-    if (n !== lastStill && night.dataset.fallback) { lastStill = n; still.closest("picture").querySelector("source")?.remove(); still.src = "/assets/night/" + n + ".webp"; }
+    if (n !== lastStill && night.dataset.fallback) { lastStill = n; still.closest("picture").querySelector("source")?.remove(); still.src = "/assets/night/" + n + ".webp?v=2"; }
   }
 };
 addEventListener("scroll", paint, { passive: true });
@@ -62,7 +62,7 @@ take.addEventListener("click", () => {
   night.classList.toggle("is-cut", cut);
   $("answer").textContent = cut ? "The street went dark. You didn’t." : "";
   scene?.setCut(cut);
-  if (!scene) { still.closest("picture").querySelector("source")?.remove(); still.src = cut ? "/assets/night/1.webp" : "/assets/night/0.webp"; }
+  if (!scene) { still.closest("picture").querySelector("source")?.remove(); still.src = cut ? "/assets/night/1.webp?v=2" : "/assets/night/0.webp?v=2"; }
   paint();
 });
 paint();
@@ -71,7 +71,7 @@ async function startScene() {
   if (navigator.connection?.saveData) { night.dataset.fallback = "1"; return; }
   try {
     const small = innerWidth < 900 || matchMedia("(pointer: coarse)").matches || (navigator.deviceMemory || 8) < 4;
-    const { createNight } = await import("/assets/night.js?v=6");
+    const { createNight } = await import("/assets/night.js?v=7");
     const s = createNight(canvas, { lite: small, still: reduced.matches });
     let dpr = Math.min(devicePixelRatio || 1, small ? 1.5 : 1.75), width = 0, height = 0;
     const fit = () => { const r = stage.getBoundingClientRect(); if (!r.width || (r.width === width && Math.abs(r.height - height) < 1)) return; width = r.width; height = r.height; s.resize(width, height, dpr); };
@@ -130,6 +130,21 @@ document.querySelectorAll("[data-ask]").forEach(a => a.addEventListener("click",
   document.querySelector('[data-part="' + a.dataset.ask + '"]').checked = true;
   $("details").value = a.closest("details").querySelector("summary").textContent.replace(/[“”]/g, "");
 }));
+
+/* The factory room, before and after */
+const swap = $("swap"), slide = swap.querySelector("input");
+const showSwap = () => { swap.style.setProperty("--at", slide.value + "%"); slide.setAttribute("aria-valuetext", slide.value + "% before, " + (100 - slide.value) + "% after"); };
+const dragSwap = e => { const r = swap.getBoundingClientRect(); slide.value = Math.round((e.clientX - r.left) / r.width * 100); showSwap(); };
+slide.addEventListener("input", showSwap); showSwap();
+let from = null; // on a phone, wait for a sideways move so scrolling past leaves it alone
+swap.addEventListener("dragstart", e => e.preventDefault());
+swap.addEventListener("pointerdown", e => { if (e.button) return; swap.setPointerCapture(e.pointerId); from = e.pointerType === "mouse" ? null : [e.clientX, e.clientY]; if (!from) dragSwap(e); });
+swap.addEventListener("pointermove", e => {
+  if (!swap.hasPointerCapture(e.pointerId)) return;
+  if (from) { const x = Math.abs(e.clientX - from[0]); if (x < 6 || x < Math.abs(e.clientY - from[1])) return; from = null; }
+  dragSwap(e);
+});
+swap.addEventListener("click", dragSwap);
 
 /* Message form. Study pages link here as /?system=solar#contact. */
 const preset = new URLSearchParams(location.search).get("system");
