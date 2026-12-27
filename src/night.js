@@ -23,11 +23,11 @@ const pick = list => list[Math.floor(rnd() * list.length)];
 
 /* One entry per chapter: dusk, outage, late evening, small hours, storm, sunrise */
 const SKY = [
-  { top: "#2b3d7c", mid: "#8a6f9e", hor: "#ffab78", fog: "#a97f92", sun: "#ff9a5c", sunI: 1.5, dir: [-60, 9, -40], hemi: 1.0, stars: 0.12, exp: 1.0, cloud: .5 },
-  { top: "#0f1f52", mid: "#24346f", hor: "#5a5a92", fog: "#27325f", sun: "#9db8ff", sunI: .55, dir: [50, 60, 36], hemi: .62, stars: .7, exp: 1.02, cloud: .3 },
-  { top: "#0a1742", mid: "#16265a", hor: "#2f3f7a", fog: "#17244f", sun: "#9db8ff", sunI: .6, dir: [40, 70, 50], hemi: .5, stars: 1, exp: 1.05, cloud: .2 },
-  { top: "#08133a", mid: "#10204f", hor: "#263568", fog: "#121e44", sun: "#9db8ff", sunI: .6, dir: [60, 60, 20], hemi: .48, stars: 1, exp: 1.08, cloud: .3 },
-  { top: "#0b1430", mid: "#18223f", hor: "#2c3654", fog: "#1b2541", sun: "#a9bbe6", sunI: .4, dir: [30, 70, 50], hemi: .5, stars: 0, exp: 1.05, cloud: 1 },
+  { top: "#1d5a52", mid: "#a98a6c", hor: "#ffb25e", fog: "#957a62", sun: "#ff9a5c", sunI: 1.5, dir: [-60, 9, -40], hemi: 1.0, stars: 0.12, exp: 1.0, cloud: .5 },
+  { top: "#102b25", mid: "#184139", hor: "#327263", fog: "#153730", sun: "#b4e0cf", sunI: .55, dir: [50, 60, 36], hemi: .62, stars: .7, exp: 1.02, cloud: .3 },
+  { top: "#0e2621", mid: "#112e29", hor: "#1b4e43", fog: "#102c26", sun: "#b4e0cf", sunI: .6, dir: [40, 70, 50], hemi: .5, stars: 1, exp: 1.05, cloud: .2 },
+  { top: "#0d241f", mid: "#102a25", hor: "#173d35", fog: "#0f2823", sun: "#b4e0cf", sunI: .6, dir: [60, 60, 20], hemi: .48, stars: 1, exp: 1.08, cloud: .3 },
+  { top: "#0d231e", mid: "#0f2823", hor: "#13322c", fog: "#102a24", sun: "#b4d8c8", sunI: .4, dir: [30, 70, 50], hemi: .5, stars: 0, exp: 1.05, cloud: 1 },
   { top: "#5f9bd8", mid: "#b9cfe4", hor: "#ffc98a", fog: "#e6bf9c", sun: "#ffc27a", sunI: 4.2, dir: [-9, 11, -62], hemi: 1.75, stars: 0, exp: .9, cloud: .6 }
 ].map(s => ({ ...s, top: new Color(s.top), mid: new Color(s.mid), hor: new Color(s.hor), fog: new Color(s.fog), sun: new Color(s.sun), dir: new Vector3(...s.dir) }));
 

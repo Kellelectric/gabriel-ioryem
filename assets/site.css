@@ -2,11 +2,11 @@
    Visual language follows DESIGN.md and the homepage (assets/executive.css). */
 
 :root{
-  --forest:#0b1838;--forest-deep:#0c1a40;--forest-panel:#1b2c62;
-  --signal:#f2c230;--copper:#ffc878;--copper-ink:#3b5195;--copper-soft:#ffdca4;
-  --ivory:#eef3fa;--warm:#dfe8f6;--white:#fff;
-  --ink:#0b1838;--copy:#33405f;--muted:#4f5b7c;
-  --line:rgba(11,24,56,.12);--line-dark:rgba(255,255,255,.14);
+  --forest:#0e1712;--forest-deep:#0e2621;--forest-panel:#13312b;
+  --signal:#e6a900;--copper:#f5b700;--copper-ink:#1c5f50;--copper-soft:#f5d97b;
+  --ivory:#f5f5f2;--warm:#e4ebe6;--white:#fff;
+  --ink:#0e1712;--copy:#184138;--muted:#1c5c4e;
+  --line:rgba(14,23,18,.12);--line-dark:rgba(255,255,255,.14);
   --serif:Archivo,system-ui,sans-serif;--sans:Archivo,system-ui,sans-serif;
   --ease:cubic-bezier(.16,1,.3,1);
 }
@@ -17,8 +17,8 @@ body{margin:0;background:var(--ivory);color:var(--ink);font:400 16px/1.7 var(--s
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font:inherit}
 img,svg{max-width:100%}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #0b1838;outline-offset:2px;box-shadow:0 0 0 6px #ffc878}
-::selection{background:rgba(255,200,120,.35);color:var(--forest-deep)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #0e1712;outline-offset:2px;box-shadow:0 0 0 6px #f5b700}
+::selection{background:rgba(245,183,0,.35);color:var(--forest-deep)}
 
 .skip-link{position:fixed;z-index:1000;top:10px;left:10px;padding:12px 16px;background:var(--forest);color:#fff;transform:translateY(-160%);transition:transform .2s}
 .skip-link:focus{transform:translateY(0)}
@@ -30,10 +30,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .bar-row{height:72px;display:flex;align-items:center;gap:28px}
 .brand{margin-right:auto;padding:11px 0;color:#fff;font:660 20px/1 var(--sans);font-stretch:112%;letter-spacing:-.02em}
 .bar-nav{display:flex;gap:26px;font-size:15px;font-weight:500}
-.bar-nav a{padding:12px 0;color:#d3ddf3}
+.bar-nav a{padding:12px 0;color:#dae5df}
 .bar-nav a:hover{color:#fff}
 .bar-nav a[aria-current=page]{color:var(--copper)}
-.nav-cta{padding:12px 18px;border-radius:10px;background:var(--copper);color:#3a2304;font-size:15px;font-weight:640;transition:background .2s}
+.nav-cta{padding:12px 18px;border-radius:10px;background:var(--copper);color:#0e1712;font-size:15px;font-weight:640;transition:background .2s}
 .nav-cta:hover{background:var(--copper-soft)}
 
 /* Type helpers */
@@ -45,8 +45,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 /* Buttons */
 .btn,.btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:13px 24px;border-radius:999px;font-size:14px;font-weight:600;transition:transform .3s var(--ease),background .25s,color .25s,box-shadow .3s;cursor:pointer}
 .btn{border:1px solid var(--forest);background:var(--forest);color:#fff}
-.btn:hover{background:var(--forest-deep);transform:translateY(-2px);box-shadow:0 14px 28px -16px rgba(12,26,64,.6)}
-.btn-ghost{border:1px solid rgba(11,24,56,.4);background:transparent;color:var(--forest)}
+.btn:hover{background:var(--forest-deep);transform:translateY(-2px);box-shadow:0 14px 28px -16px rgba(14,38,33,.6)}
+.btn-ghost{border:1px solid rgba(14,23,18,.4);background:transparent;color:var(--forest)}
 .btn-ghost:hover{background:var(--forest);border-color:var(--forest);color:#fff}
 
 /* Live 3D: a canvas over the still picture, see assets/scene.js */
@@ -61,12 +61,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 /* A page that opens inside the scene, with its title over the dark side */
 .scene-top,.study-top{position:relative;display:grid;align-items:end;min-height:min(820px,calc(100svh - 72px));background:var(--forest-deep);color:#fff;overflow:hidden}
 :is(.scene-top,.study-top) .scene{position:absolute;inset:0}
-:is(.scene-top,.study-top):after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(9,18,46,.93),rgba(9,18,46,.72) 34%,rgba(9,18,46,0) 66%),linear-gradient(0deg,rgba(9,18,46,.6),rgba(9,18,46,0) 40%)}
+:is(.scene-top,.study-top):after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(12,34,29,.93),rgba(12,34,29,.72) 34%,rgba(12,34,29,0) 66%),linear-gradient(0deg,rgba(12,34,29,.6),rgba(12,34,29,0) 40%)}
 :is(.scene-top,.study-top) .wrap{position:relative;z-index:1;padding:40px 0 clamp(36px,5vw,64px);pointer-events:none}
 :is(.scene-top,.study-top) .wrap>*{pointer-events:auto;width:fit-content}
 .scene-top h1{margin:0 0 22px;max-width:12ch;color:#fff;font-size:clamp(2.7rem,6.4vw,5.9rem)}
-.scene-top p{max-width:48ch;margin:0;color:#e6ecfa;font-size:18px;line-height:1.6}
-:is(.scene-top,.study-top) .drawn{min-height:1.6em;margin:26px 0 0;color:#c3cfeb;font-size:14px}
+.scene-top p{max-width:48ch;margin:0;color:#edf0ec;font-size:18px;line-height:1.6}
+:is(.scene-top,.study-top) .drawn{min-height:1.6em;margin:26px 0 0;color:#cadcd5;font-size:14px}
 @media(max-width:760px){
   .scene-top,.study-top{display:block;min-height:0}
   :is(.scene-top,.study-top) .scene{position:relative;inset:auto;height:78vw}
@@ -75,7 +75,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 }
 
 /* Footer */
-.site-foot{background:var(--forest-deep);color:#b4c2e4;font-size:15px}
+.site-foot{background:var(--forest-deep);color:#bed4cc;font-size:15px}
 .foot-row{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:34px}
 .foot-row nav{display:flex;flex-wrap:wrap;gap:0 24px}
 .foot-row a{display:inline-block;padding:10px 0;color:#fff}
@@ -102,5 +102,5 @@ em,h1 em,h2 em{font-style:normal!important;color:inherit!important}
 .eyebrow{font-size:15px!important;font-weight:560!important}
 .eyebrow:before{display:none!important}
 .btn,.btn-ghost{border-radius:10px;font-size:16px}
-.btn{border-color:var(--copper);background:var(--copper);color:#3a2304}
+.btn{border-color:var(--copper);background:var(--copper);color:#0e1712}
 .btn:hover{background:var(--copper-soft);transform:none;box-shadow:none}

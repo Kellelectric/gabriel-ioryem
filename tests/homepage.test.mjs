@@ -32,7 +32,7 @@ test("the power switch is a real toggle and its answer is announced", () => {
 });
 
 test("pictures come first and the 3D scene is loaded after the page", async () => {
-  assert.match(html, /rel="preload" href="\/assets\/night\/0\.webp"/);
+  assert.match(html, /rel="preload" href="\/assets\/night\/0\.webp(\?v=\d+)?"/);
   assert.doesNotMatch(html, /night\.js/, "the scene never blocks the page");
   assert.match(js, /await import\("\/assets\/night\.js\?v=\d+"\)/);
   assert.match(js, /saveData/, "data saver keeps the pictures");
@@ -92,6 +92,13 @@ test("reviews are quoted with their author and source, and link to where they we
 test("every problem leads to a topic the form understands", () => {
   const topics = new Set([...html.matchAll(/data-part="([^"]+)"/g)].map(m => m[1])), asks = [...html.matchAll(/data-ask="([^"]+)"/g)].map(m => m[1]);
   assert.ok(asks.length >= 5); for (const a of asks) assert.ok(topics.has(a), a);
+});
+
+test("finished jobs are shown with described photos, and the before and after can be moved from the keyboard", async () => {
+  const work = html.slice(html.indexOf('id="work"'), html.indexOf('id="named"')), pictures = [...work.matchAll(/<img[^>]*src="([^"?]+)[^>]*alt="([^"]*)"/g)];
+  assert.equal(pictures.length, 6);
+  for (const [, src, alt] of pictures) { assert.ok(alt.length >= 20, src); assert.ok((await stat(new URL(".." + src, import.meta.url))).size < 150000, src); }
+  assert.match(work, /<input type="range"[^>]*aria-label="[^"]{20,}"/); assert.match(js, /aria-valuetext/);
 });
 
 test("visitors learn about the inspection fee and the area covered before they get in touch", async () => {
