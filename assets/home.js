@@ -123,13 +123,8 @@ const planText = () => `Keep on for ${plan.hours} hours: ${plan.names.join(", ")
 const showCarried = () => { $("carried").hidden = !sendPlan; $("carried").textContent = sendPlan ? "Your plan goes with the message. " + planText() : ""; };
 words.forEach(b => b.addEventListener("click", () => { b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true")); updatePlan(); }));
 hours.addEventListener("input", updatePlan);
-$("plan-send").addEventListener("click", () => { sendPlan = true; showCarried(); document.querySelector('[data-part="solar"]').checked = true; });
+$("plan-send").addEventListener("click", () => { sendPlan = true; showCarried(); choose("solar"); });
 updatePlan();
-
-document.querySelectorAll("[data-ask]").forEach(a => a.addEventListener("click", () => {
-  document.querySelector('[data-part="' + a.dataset.ask + '"]').checked = true;
-  $("details").value = a.closest("details").querySelector("summary").textContent.replace(/[“”]/g, "");
-}));
 
 /* The factory room, before and after */
 const swap = $("swap"), slide = swap.querySelector("input");
@@ -146,17 +141,43 @@ swap.addEventListener("pointermove", e => {
 });
 swap.addEventListener("click", dragSwap);
 
-/* Message form. Study pages link here as /?system=solar#contact. */
+/* Message form: four short steps with a summary beside them. Without JavaScript every step is simply visible. */
+const form = $("brief"), steps = [...form.querySelectorAll(".step")], marks = [...$("progress").children], chosen = n => form.querySelector('[name="' + n + '"]:checked')?.value || "";
+let step = 0;
+const showStep = (n, focus) => {
+  step = Math.max(0, Math.min(steps.length - 1, n)); const last = step === steps.length - 1;
+  steps.forEach((s, i) => s.hidden = i !== step);
+  marks.forEach((m, i) => { m.classList.toggle("done", i < step); i === step ? m.setAttribute("aria-current", "step") : m.removeAttribute("aria-current"); });
+  $("back").hidden = !step; $("next").hidden = last; $("send").hidden = !last; $("brief-error").textContent = "";
+  if (focus) { steps[step].querySelector("legend").focus({ preventScroll: true }); if (form.getBoundingClientRect().top < 60) form.scrollIntoView({ block: "start" }); }
+};
+const answers = () => [["About", chosen("need")], ["Place", chosen("place")], ["Where", $("area").value.trim()], ["What’s happening", $("details").value.trim()], ["When", chosen("when")]].filter(([, v]) => v);
+const summary = () => { const list = answers(); $("sum-empty").hidden = list.length > 0; $("sum").replaceChildren(...list.flatMap(([k, v]) => { const t = document.createElement("dt"), d = document.createElement("dd"); t.textContent = k; d.textContent = v; return [t, d]; })); };
+form.addEventListener("input", () => { summary(); if ($("brief-error").textContent) { $("brief-error").textContent = ""; $("full-name").removeAttribute("aria-invalid"); } }); $("back").addEventListener("click", () => showStep(step - 1, true)); $("next").addEventListener("click", () => showStep(step + 1, true));
+// A tap on a topic moves on by itself. Arrow keys only change the choice.
+form.querySelectorAll('[name="need"]').forEach(r => r.addEventListener("click", e => { if (e.detail > 0) setTimeout(() => step === 0 && showStep(1, true), 180); }));
+const choose = part => { const r = form.querySelector('[data-part="' + CSS.escape(part) + '"]'); if (r) { r.checked = true; showStep(1); summary(); } };
+document.querySelectorAll("[data-ask]").forEach(a => a.addEventListener("click", () => {
+  const said = a.closest("details")?.querySelector("summary").textContent.replace(/[“”]/g, ""); if (said) $("details").value = said;
+  choose(a.dataset.ask);
+}));
+showStep(0);
+// Study pages link here as /?system=solar#contact.
 const preset = new URLSearchParams(location.search).get("system");
-if (preset) { const r = document.querySelector('[data-part="' + CSS.escape(preset) + '"]'); if (r) r.checked = true; }
-$("brief").addEventListener("submit", e => {
+if (preset && document.querySelector('[data-part="' + CSS.escape(preset) + '"]')) choose(preset);
+summary();
+form.addEventListener("submit", e => {
   e.preventDefault();
-  const name = $("full-name").value.trim(), need = document.querySelector('[name="need"]:checked')?.value || "", details = $("details").value.trim(), area = $("area").value.trim(), error = $("brief-error");
+  if (step < steps.length - 1) return showStep(step + 1, true);
+  const name = $("full-name").value.trim(), need = chosen("need"), details = $("details").value.trim(), error = $("brief-error");
+  if (!need && !details && !sendPlan) { showStep(0, true); error.textContent = "Choose what it’s about first, so I know how to help."; return; }
   $("full-name").setAttribute("aria-invalid", String(!name));
   if (!name) { error.textContent = "Add your name so I know who I’m replying to."; $("full-name").focus(); return; }
-  if (!need && !details && !sendPlan) { error.textContent = "Choose what it’s about, or tell me what’s happening."; $("details").focus(); return; }
   error.textContent = "";
-  const text = [`Hello Gabriel, this is ${name}.`, need && "It's about: " + need, details, area && "Location: " + area, sendPlan && planText()].filter(Boolean).join("\n\n");
+  const place = [chosen("place"), $("area").value.trim()].filter(Boolean).join(", "), when = chosen("when");
+  const text = [`Hello Gabriel, this is ${name}.`, need && "It's about: " + need, details, place && "Place: " + place, when && "When: " + when, sendPlan && planText()].filter(Boolean).join("\n\n");
   if (e.submitter?.value === "email") location.href = "mailto:gabrielioryem@kellelectricals.com?subject=" + encodeURIComponent(need || "Message from your website") + "&body=" + encodeURIComponent(text);
   else open("https://wa.me/2348140205895?text=" + encodeURIComponent(text), "_blank", "noopener");
 });
+
+$("menu").addEventListener("click", e => { if (e.target.closest("a")) $("menu").open = false; });

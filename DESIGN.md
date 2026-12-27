@@ -1,6 +1,6 @@
 ---
 name: Gabriel Ioryem
-description: One night without power on an Abuja street, then daylight. One light source, one typeface.
+description: One night without power on an Abuja street, then daylight. One light source, in the company colours.
 colors:
   night: "#0e2621"
   ink: "#0e1712"
@@ -8,6 +8,10 @@ colors:
   lamp: "#f5b700"
   lamp-ink: "#0e1712"
   wall: "#9c998b"
+  petrol: "#13322c"
+  paper: "#ecece6"
+  mist: "#e3e6e4"
+  card: "#f9f9f6"
   day: "#f5f5f2"
   link: "#1c5f50"
 typography:
@@ -24,13 +28,13 @@ typography:
     lineHeight: 0.98
     letterSpacing: -0.025em
   body:
-    fontFamily: Archivo
+    fontFamily: Inter
     fontSize: 18px
     fontWeight: 400
     lineHeight: 1.6
 rounded:
-  control: 10px
-  form: 16px
+  control: 999px
+  panel: 24px
 spacing:
   gutter: 76px
   section: 180px
@@ -41,10 +45,10 @@ components:
     rounded: "{rounded.control}"
     height: 58px
   page:
-    backgroundColor: "{colors.day}"
+    backgroundColor: "{colors.paper}"
     textColor: "{colors.ink}"
   night-page:
-    backgroundColor: "{colors.night}"
+    backgroundColor: "{colors.petrol}"
     textColor: "{colors.day}"
 ---
 
@@ -56,23 +60,23 @@ The site is built on one moment every client in Abuja knows: the light goes. The
 
 ## Colors
 
-The palette is Kell Electricals' own, so this site and the company site read as one business. Deep green is the ground at night and off-white is the ground by day. The company yellow means power is on. It marks lit windows, chosen appliances, the main button and the clients' section.
+The palette is Kell Electricals' own, so this site and the company site read as one business. Sections take turns down every page: green, then paper or mist, then green again, in roughly equal amounts, as on the company website. The paper tones are #ecece6 and #e3e6e4, never plain white. White is kept for the choices inside the form. The company yellow means power is on. It marks lit windows, chosen appliances, the main button and the clients' section.
 
 ## Typography
 
-Archivo everywhere. Its width axis does the work a second typeface would: wide and firm for headings, narrow and light for places and the clock.
+Archivo, wide and firm, for headings, prices and the clock. Inter for reading, buttons and forms, as on the company website.
 
 ## Layout
 
-Text sits left, the scene sits right. On phones the scene is above and the text below. Sections are full width with no cards. In a study the heading sits left and its text right, and pictures, labs and the closing invitation run edge to edge between the parts.
+Text sits left, the scene sits right. On phones the scene is above and the text below. Backgrounds run full width and content sits in a 1240 px column. In a study the heading sits left and its text right, and pictures, labs and the closing invitation run edge to edge between the parts.
 
 ## Elevation & Depth
 
-Depth comes from light. The form glows on the green ground. There are no grey drop shadows on the homepage.
+Depth comes from light and from the change of ground between sections. Only the form has a soft shadow.
 
 ## Shapes
 
-Controls have small corners. Photographs have none: the portrait blends into a section painted in the studio wall's own colour.
+Buttons, navigation links and choices are pills. Photographs and panels have 24 px corners.
 
 ## Components
 
@@ -82,18 +86,21 @@ Controls have small corners. Photographs have none: the portrait blends into a s
 - Before and after: one photograph slides over another. It is a range input, so it also works from the keyboard.
 - Wire: one line runs through the steps and lights up as you scroll.
 - Closer look: every study has a second camera (CLOSE in `assets/scenes.js`) used for one full-width picture.
-- Words as switches: in the planner, appliance names light up when chosen.
+- Planner: each appliance is a pill that lights up yellow when chosen.
+- Fees: hairline rows with the price on the right, then one yellow panel for the solar packages. Prices always match the company website.
+- Form: four short steps with a progress line, and a green panel that builds the summary. All steps show when scripts are off.
+- Header, phone menu and footer live in `assets/shell.css` and are the same on every page.
 
 ## Do's and Don'ts
 
 - Do keep the scene labelled as an illustration.
 - Do keep "Since 2010" and "15+ years" as the only experience claims.
 - Do use only real job photographs in Work we've done, with the place and year, and never edit what they show.
-- Don't add small capital labels above headings, card grids or a second accent colour.
+- Don't add small capital labels above headings or a second accent colour.
 - Don't retouch the portrait's face.
 
 ## Inner pages
 
-Studies open with a full-width picture taken inside the same 3D street, with the title set over its dark side. On phones the picture sits above the title. The index is a run of pictures with two sizes taking turns, not a grid of equal cards. Pictures are always described as drawn. No small labels above headings and no numbered cards.
+Studies open with a full-width picture taken inside the same 3D street, with the title set over its dark side. On phones the picture sits above the title. The index is a run of pictures in rounded frames, with two sizes taking turns and the title on each picture. Pictures are always described as drawn. No small labels above headings and no numbered cards.
 
 Every page has a live scene, and each one shows something about its subject: a breaker that keeps tripping, a camera that sweeps the gate, a motor that turns, charge moving along a cable. On the calculators page the objects are the answer: the meter, the lamp, the panels and the batteries follow the numbers.

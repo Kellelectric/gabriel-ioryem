@@ -3,29 +3,29 @@
 .scene-top h1{max-width:11ch}
 .project-grid{padding-top:clamp(56px,7vw,104px)}
 
-/* A wide picture opens and closes the page. Between them, pairs take turns being the larger one. */
-.project-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(48px,6vw,88px) 20px}
-.project-card{grid-column:span 5;display:block}
+/* Each study is one rounded picture with its title on the dark foot of it */
+.project-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.4vw,20px);width:min(1240px,calc(100% - clamp(40px,9.2vw,152px)));margin:0 auto;padding:clamp(56px,6.4vw,96px) 0}
+.project-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;grid-column:span 5;min-height:clamp(330px,33vw,480px);padding:clamp(22px,2.4vw,38px);border-radius:24px;overflow:hidden;background:var(--forest-deep);color:#f5f5f2}
 .project-card:nth-child(4n+2),.project-card:nth-child(4n+5){grid-column:span 7}
-.project-card:first-child,.project-card:last-child{grid-column:1/-1}
-.shot{display:block;overflow:hidden;height:clamp(230px,31vw,520px);background:var(--forest-deep)}
-.project-card:first-child .shot,.project-card:last-child .shot{height:clamp(260px,46vw,760px)}
+.project-card:first-child,.project-card:last-child{grid-column:1/-1;min-height:clamp(360px,42vw,600px)}
+.shot{position:absolute;inset:0}
+.shot:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,38,33,.95),rgba(14,38,33,.72) 32%,rgba(14,38,33,0) 72%)}
 .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:72% 50%;transition:transform .9s var(--ease)}
 .project-card:hover .shot img{transform:scale(1.035)}
-.project-card h2{margin:22px clamp(20px,3vw,40px) 0;font-size:clamp(1.7rem,2.7vw,2.7rem);line-height:1.04}
-.project-card:first-child h2,.project-card:last-child h2{font-size:clamp(2.1rem,4.6vw,4.4rem)}
-.project-card:hover h2{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.14em}
-.project-card p{max-width:54ch;margin:10px clamp(20px,3vw,40px) 0;color:var(--copy);font-size:17px;line-height:1.6}
+.project-card :is(h2,p){position:relative}
+.project-card h2{margin:0;font-size:clamp(1.6rem,2.3vw,2.3rem);line-height:1.08}
+.project-card:first-child h2,.project-card:last-child h2{font-size:clamp(1.9rem,3.6vw,3.4rem)}
+.project-card:hover h2{color:var(--copper)}
+.project-card p{max-width:54ch;margin:10px 0 0;color:#dfe6e1;font-size:16.5px;line-height:1.55}
 
-.index-end{padding:clamp(96px,11vw,170px) 0 clamp(72px,8vw,120px)}
-.index-end h2{margin:0 0 26px;font-size:clamp(1.9rem,3vw,2.7rem);line-height:1.02}
-.places{margin:0 0 26px;padding:0;list-style:none}
-.places li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;padding:5px 0}
-.places strong{font-size:clamp(1.5rem,3.4vw,3rem);font-weight:400;font-stretch:88%;letter-spacing:-.03em;line-height:1.1}
-.places span{color:var(--muted);font-size:17px}
-.index-end p{max-width:62ch;margin:0 0 30px;color:var(--copy);font-size:17px}
+.index-end{padding:clamp(64px,7.6vw,118px) 0;background:#13322c;box-shadow:0 0 0 100vmax #13322c;clip-path:inset(0 -100vmax);color:#f5f5f2}
+.index-end h2{margin:0 0 26px;font-size:clamp(2.1rem,3.7vw,3.5rem);line-height:1.05}
+.places{margin:0 0 26px;padding:0;list-style:none;border-bottom:1px solid rgba(245,245,242,.18)}
+.places li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 30px;padding:16px 0;border-top:1px solid rgba(245,245,242,.18)}
+.places strong{font:600 clamp(1.5rem,3vw,2.8rem)/1.1 var(--serif);font-stretch:106%;letter-spacing:-.03em}
+.places span{color:var(--copper);font-weight:500;font-size:17px}
+.index-end p{max-width:62ch;margin:0 0 30px;color:#dfe6e1;font-size:17px}
 
 @media(max-width:760px){
-  .project-card,.project-card:nth-child(n){grid-column:1/-1}
-  .shot,.project-card:first-child .shot,.project-card:last-child .shot{height:62vw}
+  .project-card,.project-card:nth-child(n){grid-column:1/-1;min-height:92vw}
 }

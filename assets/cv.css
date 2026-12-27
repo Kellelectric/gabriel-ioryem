@@ -3,12 +3,12 @@
 
 :root{
   --forest:#0e1712;--forest-deep:#0e2621;--copper:#f5b700;--copper-ink:#1c5f50;--copper-soft:#f5d97b;
-  --ivory:#f5f5f2;--warm:#e4ebe6;--ink:#0e1712;--copy:#184138;--muted:#1c5c4e;--line:rgba(14,23,18,.12);
-  --serif:Archivo,system-ui,sans-serif;--sans:Archivo,system-ui,sans-serif;
+  --ivory:#ecece6;--warm:#ecece6;--ink:#0e1712;--copy:#2f3d36;--muted:#3d4c45;--line:rgba(14,23,18,.12);
+  --serif:Archivo,system-ui,sans-serif;--sans:Inter,system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:var(--ivory);color:var(--ink);font:400 15px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+body{margin:0;background:#13322c;color:var(--ink);font:400 15px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 button{font:inherit}
 a:focus-visible,button:focus-visible,.sheet:focus-visible{outline:3px solid #0e1712;outline-offset:2px;box-shadow:0 0 0 6px #f5b700}
@@ -17,7 +17,7 @@ a:focus-visible,button:focus-visible,.sheet:focus-visible{outline:3px solid #0e1
 .skip-link:focus{transform:translateY(0)}
 
 /* Action bar */
-.actions{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px max(24px,calc((100% - 960px)/2));background:rgba(14,38,33,.96);backdrop-filter:blur(12px)}
+.actions{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px max(24px,calc((100% - 960px)/2));background:rgba(19,50,44,.97);backdrop-filter:blur(12px)}
 .actions>a{display:inline-flex;align-items:center;min-height:44px;color:#f5d97b;font-size:14px;font-weight:600}
 .actions>a:hover{color:#fff}
 .actions .download-bio,.actions button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;font-size:13.5px;font-weight:600;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
@@ -27,7 +27,7 @@ a:focus-visible,button:focus-visible,.sheet:focus-visible{outline:3px solid #0e1
 .actions button:hover{border-color:#fff;background:rgba(255,255,255,.08)}
 
 /* Sheet */
-.sheet{position:relative;width:min(960px,calc(100% - 48px));margin:48px auto 72px;padding:clamp(32px,6vw,72px);background:#fff;border:1px solid var(--line);border-top:3px solid var(--copper);box-shadow:0 40px 80px -60px rgba(14,38,33,.5)}
+.sheet{position:relative;width:min(960px,calc(100% - 48px));margin:48px auto 72px;padding:clamp(32px,6vw,72px);background:#f9f9f6;border:0;border-radius:24px;box-shadow:0 40px 80px -60px rgba(14,38,33,.5)}
 .top{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;padding-bottom:32px;border-bottom:1px solid var(--line)}
 .eyebrow{display:inline-flex;align-items:center;gap:12px;margin:0;color:var(--copper-ink);font-size:11px;font-weight:600;text-transform:none}
 .eyebrow:before{content:"";width:28px;height:1px;background:currentColor;opacity:.7}
@@ -56,11 +56,11 @@ a:focus-visible,button:focus-visible,.sheet:focus-visible{outline:3px solid #0e1
 .item p{margin:0;color:var(--copy);font-size:14.5px;line-height:1.75}
 .skills,.principles{display:flex;flex-wrap:wrap;gap:8px}
 .skills span{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--ivory);color:var(--forest);font-size:12.5px;font-weight:500}
-.principles span{padding:6px 0;margin-right:14px;color:var(--forest);font:italic 500 18px/1.2 var(--serif)}
+.principles span{padding:6px 0;margin-right:14px;color:var(--forest);font:500 18px/1.2 var(--serif)}
 
-.note{margin-top:12px;padding:18px 20px;background:var(--warm);border-left:2px solid var(--copper);color:var(--copy);font-size:13px;line-height:1.7}
+.note{margin-top:12px;padding:18px 20px;background:var(--warm);border-left:0;border-radius:16px;color:var(--copy);font-size:13px;line-height:1.7}
 .footer{display:flex;justify-content:space-between;gap:16px;margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
-.footer span:last-child{font:italic 500 15px/1.2 var(--serif);color:var(--copper-ink)}
+.footer span:last-child{font:500 15px/1.2 var(--serif);color:var(--copper-ink)}
 
 @media (max-width: 650px){
   .sheet{width:calc(100% - 24px);margin:16px auto 40px;padding:28px 22px}
@@ -96,11 +96,11 @@ a:focus-visible,button:focus-visible,.sheet:focus-visible{outline:3px solid #0e1
 .eyebrow,.date,.stat span{font-family:var(--mono);font-weight:500;}
 .eyebrow:before{width:9px;height:9px;border:1.5px solid currentColor;border-radius:50%;background:radial-gradient(circle,currentColor 1.6px,transparent 2.2px);opacity:1}
 
-h1,h2,h3{font-stretch:110%;font-weight:640!important;letter-spacing:-.03em!important}
+h1,h2,h3{font-family:var(--serif);font-stretch:108%;font-weight:640!important;letter-spacing:-.03em!important}
 em{font-style:normal!important}
 .eyebrow{font-size:15px;font-weight:560;letter-spacing:0;text-transform:none}
 .eyebrow:before{display:none}
-.actions .download-bio,.actions button{border-radius:10px}
+.actions .download-bio,.actions button{border-radius:999px}
 .note a{color:#1c5f50;text-decoration:underline;text-underline-offset:3px}
 
 /* The street at dusk behind the top of the sheet. Never printed. */

@@ -84,7 +84,7 @@ test("sound is off until asked for, and no audio files are shipped", () => {
 });
 
 test("reviews are quoted with their author and source, and link to where they were posted", () => {
-  const section = html.slice(html.indexOf('id="reviews"'), html.indexOf('id="work"'));
+  const section = html.slice(html.indexOf('id="reviews"'), html.indexOf('id="contact"'));
   assert.equal((section.match(/<blockquote>/g) || []).length, (section.match(/<figcaption>[^<]+, on (Google|Trustpilot)/g) || []).length);
   assert.match(section, /kellelectricals\.com\/testimonials/); assert.match(section, /reviews of Kell Electricals/, "the rating is attributed to the company");
 });
@@ -101,7 +101,18 @@ test("finished jobs are shown with described photos, and the before and after ca
   assert.match(work, /<input type="range"[^>]*aria-label="[^"]{20,}"/); assert.match(js, /aria-valuetext/);
 });
 
+test("green and light sections take turns down the page", () => {
+  const dark = new Set(["night", "problems", "work", "plan", "reviews"]), order = [...html.matchAll(/<section class="([\w-]+)/g)].map(m => dark.has(m[1]));
+  assert.equal(order.length, 10); order.forEach((d, i) => assert.equal(d, i % 2 === 0, "section " + (i + 1)));
+});
+
+test("the form is four labelled steps that all show when scripts are off", () => {
+  const form = html.slice(html.indexOf('id="brief"'), html.indexOf("</form>"));
+  assert.equal((form.match(/<fieldset class="step"><legend/g) || []).length, 4); assert.doesNotMatch(form, /<fieldset[^>]*hidden/);
+  assert.match(form, /href="tel:\+2347240885271"/, "an emergency skips the form");
+});
+
 test("visitors learn about the inspection fee and the area covered before they get in touch", async () => {
-  const steps = html.slice(html.indexOf('id="approach"'), html.indexOf('id="plan"')), contact = html.slice(html.indexOf('id="contact"'));
-  for (const part of [steps, contact]) { assert.match(part, /Abuja/); assert.match(part, /fee/); assert.match(part, /₦10,000/); assert.match(part, /₦40,000/); }
+  const fees = html.slice(html.indexOf('id="fees"'), html.indexOf('id="work"')), contact = html.slice(html.indexOf('id="contact"'));
+  for (const part of [fees, contact]) { assert.match(part, /Abuja/); assert.match(part, /fee/); assert.match(part, /₦10,000/); assert.match(part, /₦40,000/); }
 });

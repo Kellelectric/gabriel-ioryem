@@ -16,7 +16,7 @@
 .part-body>ol{margin:0;padding:0;list-style:none;counter-reset:step}
 .part-body>ol>li{counter-increment:step;display:grid;grid-template-columns:64px 1fr;padding:18px 0;border-top:1px solid var(--line);color:var(--ink);font-size:18.5px;line-height:1.55}
 .part-body>ol>li:first-child{padding-top:0;border:0}
-.part-body>ol>li:before{content:counter(step);color:var(--copper-ink);font-size:46px;font-weight:200;font-stretch:70%;line-height:.8}
+.part-body>ol>li:before{content:counter(step,decimal-leading-zero);padding-top:2px;color:#1c4a3f;font:600 17px/1.5 var(--serif);font-variant-numeric:tabular-nums}
 .side{max-width:34ch}
 .side h3{margin:0 0 6px;font-size:16px}
 .side p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.55}
@@ -37,7 +37,7 @@
 :is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab) :is(h2,h3){color:#fff}
 
 /* Static system diagrams */
-.system-diagram{margin:0;padding:clamp(16px,3vw,44px);background:var(--white)}
+.system-diagram{margin:0;padding:clamp(16px,3vw,44px);border-radius:24px;background:#f9f9f6}
 .system-diagram svg{display:block;width:100%;height:auto;overflow:visible}
 .system-diagram figcaption{margin-top:14px;color:var(--muted);font-size:15.5px;line-height:1.6}
 .system-diagram .diagram-node{fill:var(--ivory);stroke:var(--forest);stroke-width:2}
@@ -54,14 +54,15 @@
 .engineering-checks li{padding:5px 0;color:var(--copy);font-size:16px;line-height:1.55}
 .engineering-checks .checks-note{margin-top:24px;color:var(--muted);font-size:15px;line-height:1.6}
 
-/* Closing invitation */
-.cta{background:var(--copper);color:var(--ink)}
-.cta .wrap{padding:clamp(48px,6.4vw,100px) 0}
-.cta h2{margin:0 0 16px;color:var(--ink);font-size:clamp(2.4rem,6vw,5.4rem);line-height:.96}
-.cta p{max-width:52ch;margin:0 0 28px;font-size:18.5px;line-height:1.6}
-.cta a{display:inline-flex;align-items:center;min-height:56px;font-size:17px;font-weight:640;text-decoration:underline;text-underline-offset:5px}
-.cta .cta-ghost{margin-right:26px;padding:0 24px;border-radius:10px;background:var(--forest-deep);color:#fff;text-decoration:none}
-.cta .cta-ghost:hover{background:#13312b}
+/* Closing invitation: the company's yellow panel, on paper */
+.cta{padding:0 0 clamp(64px,7.6vw,118px)}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:8px clamp(32px,6vw,100px);padding:clamp(30px,4.4vw,64px);border-radius:24px;background:var(--copper);color:var(--ink)}
+.cta h2{grid-row:span 3;margin:0;color:var(--ink);font-size:clamp(2.3rem,4.6vw,4.4rem);line-height:1}
+.cta p{max-width:52ch;margin:0 0 14px;font-size:17.5px;line-height:1.6}
+.cta a{display:inline-flex;align-items:center;width:max-content;max-width:100%;min-height:54px;font-size:16.5px;font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.cta .cta-ghost{padding:0 26px;border-radius:999px;background:var(--ink);color:#f5f5f2;text-decoration:none}
+.cta .cta-ghost:hover{color:var(--copper)}
+@media(max-width:900px){.cta .wrap{grid-template-columns:minmax(0,1fr)}.cta h2{margin-bottom:16px}}
 
 /* Previous and next, each on its own picture */
 .study-pager{display:grid;grid-template-columns:1fr 1fr;background:var(--forest-deep)}
@@ -85,7 +86,6 @@
   .study-top .back{margin-bottom:12px}
   .engineering-checks .checks-grid{grid-template-columns:1fr;gap:24px}
   .part-body>ol>li{grid-template-columns:44px 1fr}
-  .part-body>ol>li:before{font-size:38px}
   .close img{height:78vw}
   .system-diagram{padding:12px;overflow-x:auto;-webkit-overflow-scrolling:touch}
   .system-diagram svg{width:680px;max-width:none} /* scroll inside the frame instead of shrinking the text */
@@ -95,14 +95,17 @@
 main :is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab){padding:clamp(44px,6vw,92px) 0;background:none;border:0;border-radius:0;box-shadow:none}
 main :is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab) :is(h2,h3){color:#fff!important}
 main :is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab) :is([aria-pressed=true],[aria-selected=true]){background:var(--copper)!important;border-color:var(--copper)!important;color:#0e1712!important}
-main :is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab) button{border-radius:10px;font-size:15px!important}
+main :is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab) button{border-radius:14px;font-size:15px!important}
 main :is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab) :is(p,li){font-size:15.5px;line-height:1.6}
 main :is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab) :is(small,[class$=-note],[class$=-footnote],[class$=-disclaimer]){color:#bed4cc!important;font-size:14px!important;letter-spacing:0}
 main :is(.flow-canvas,.dist-svg,.security-visual,.motor-diagram){background:#0c221d;border-color:rgba(255,255,255,.12)}
 main :is(.dist-info,.security-detail,.motor-detail,.upgrade-detail,.auto-detail,.ats-status,.fault-detail,.lab-status div,.lab-explain){background:#112e28;border-color:transparent}
 
-/* Questions a client can take to any installer */
-.ask ul{margin:0;padding:0;list-style:none}
-.ask li{padding:0 0 .42em;color:var(--ink);font-size:clamp(1.5rem,2.9vw,2.7rem);font-weight:300;font-stretch:90%;letter-spacing:-.025em;line-height:1.14;text-wrap:balance}
-.ask .part-body>p{margin-top:12px;color:var(--copper-ink);font-weight:600}
+/* Questions a client can take to any installer: a green band between the light parts */
+.part.ask,.part+.part.ask{padding:clamp(56px,6.4vw,100px) 0;background:#13322c;box-shadow:0 0 0 100vmax #13322c;clip-path:inset(0 -100vmax);color:#f5f5f2}
+.ask>h2{color:#fff}
+.ask ul{margin:0;padding:0;list-style:none;border-bottom:1px solid rgba(245,245,242,.18)}
+.ask li{padding:20px 0;border-top:1px solid rgba(245,245,242,.18);font:500 clamp(1.3rem,2.1vw,1.95rem)/1.25 var(--serif);font-stretch:104%;letter-spacing:-.025em;text-wrap:balance}
+.ask .part-body>p{margin-top:20px;color:var(--copper);font-weight:600}
+.part.ask+.part{padding-top:clamp(52px,6.4vw,100px)}
 main :is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab) h2{margin:0 0 10px;font-size:clamp(1.9rem,3.6vw,3.4rem);line-height:1.04}

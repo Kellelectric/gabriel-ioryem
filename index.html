@@ -36,7 +36,8 @@
       if (location.hash && !fromSite) history.replaceState(null, "", location.pathname + location.search);
     })();
   </script>
-  <link rel="stylesheet" href="/assets/home.css?v=6">
+  <link rel="stylesheet" href="/assets/home.css?v=7">
+  <link rel="stylesheet" href="/assets/shell.css?v=1">
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -51,14 +52,15 @@
     "worksFor":{"@type":"Organization","name":"Kell Electricals Ltd","url":"https://kellelectricals.com"}
   }
   </script>
-  <script type="module" src="/assets/home.js?v=7"></script>
+  <script type="module" src="/assets/home.js?v=8"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="top" id="top">
     <a class="name" href="#home">Gabriel Ioryem</a>
-    <nav aria-label="Main navigation"><a href="#gabriel">About me</a><a href="#problems">What I fix</a><a href="#reviews">Reviews</a><a href="#work">Work</a><a href="#plan">Plan your backup</a></nav>
-    <a class="message" href="#contact">Message me</a>
+    <nav class="chips" aria-label="Main navigation"><a href="#gabriel">About me</a><a href="#problems">What I fix</a><a href="#fees">Fees</a><a href="#work">Work</a><a href="#plan">Plan your backup</a><a href="#reviews">Reviews</a></nav>
+    <details class="menu" id="menu"><summary>Menu</summary><nav aria-label="Phone menu"><a href="#gabriel">About me</a><a href="#problems">What I fix</a><a href="#fees">Fees</a><a href="#work">Work</a><a href="#plan">Plan your backup</a><a href="#reviews">Reviews</a><a href="/projects/">Studies</a><a href="/engineering-tools/">Calculators</a><a href="/cv/">CV</a></nav></details>
+    <a class="pill-light" href="#contact">Message me</a>
   </header>
 
   <main id="main-content">
@@ -121,7 +123,7 @@
     </section>
 
     <section class="me" id="gabriel" aria-labelledby="me-title">
-      <img src="/assets/gabriel-portrait.webp" srcset="/assets/gabriel-portrait-850.webp 850w, /assets/gabriel-portrait.webp 1700w" sizes="(max-width: 800px) 100vw, 56vw" alt="Gabriel Ioryem, smiling, in a rust-coloured shirt" width="1700" height="1760" loading="lazy">
+      <img src="/assets/gabriel-portrait.webp" srcset="/assets/gabriel-portrait-850.webp 850w, /assets/gabriel-portrait.webp 1700w" sizes="(max-width: 1000px) 100vw, 46vw" alt="Gabriel Ioryem, smiling, in a rust-coloured shirt" width="1700" height="1760" loading="lazy">
       <div class="copy">
         <h2 id="me-title">I’ve been keeping the light on since 2010.</h2>
         <p>I’m a COREN-registered electrical engineer and the founder of Kell Electricals Ltd. We work on homes, offices and industrial sites, from a single fault to a complete power system.</p>
@@ -129,6 +131,12 @@
         <p>My degree is a B.Eng. in Electrical and Electronics Engineering from Madonna University Nigeria, with 15+ years of practice behind it.</p>
         <p class="links"><a class="text-link" href="/cv/">Read my CV</a><a class="text-link" href="https://kellelectricals.com" target="_blank" rel="noopener noreferrer">Visit Kell Electricals</a></p>
       </div>
+      <dl class="facts">
+        <div><dt>4.8 ★ on Google</dt><dd>from more than 190 reviews of Kell Electricals</dd></div>
+        <div><dt>1000+ projects</dt><dd>completed by the company across Abuja</dd></div>
+        <div><dt>COREN</dt><dd>registered engineers lead the work</dd></div>
+        <div><dt>RC 1852579</dt><dd>Kell Electricals Limited, registered with the CAC</dd></div>
+      </dl>
     </section>
 
     <section class="problems" id="problems" aria-labelledby="problems-title">
@@ -144,16 +152,18 @@
       <p class="fine">The pictures are drawn for this site. They aren’t photos of clients’ sites.</p>
     </section>
 
-    <section class="reviews" id="reviews" aria-labelledby="reviews-title">
-      <h2 id="reviews-title">What clients say about our work</h2>
-      <figure class="lead"><blockquote><p>“Didn’t have light for a whole day and I called this people in less than two hours he came to my house, very polite guy fixed it in less than an hour. Their prices are quite on the high side but it was worth it”</p></blockquote><figcaption>Nr. Deborah Omeni, on Google</figcaption></figure>
-      <div class="more">
-        <figure><blockquote><p>“They helped me install my inverter system and the finishing was very clean. No messy wires everywhere.”</p></blockquote><figcaption>Edith Essien, on Google</figcaption></figure>
-        <figure><blockquote><p>“And they did an excellent job with my generator. Now it’s so easy to start. I don’t even have to pull twice.”</p></blockquote><figcaption>Peace Eze, on Google</figcaption></figure>
-        <figure><blockquote><p>“There were no hidden charges and the finishing was very neat.”</p></blockquote><figcaption>Edith Essien, on Trustpilot, after a full rewire</figcaption></figure>
+    <section class="fees" id="fees" aria-labelledby="fees-title">
+      <div class="fees-in">
+        <div class="fees-say"><h2 id="fees-title">What do you need, and what does it cost?</h2><p>We cover all of Abuja. You see the fee before you book, and you approve the quotation before any work starts.</p><p class="hazard">Sparks, a burning smell or bare live wires? Keep clear and <a href="tel:+2347240885271">call +234 724 088 5271</a> now.</p></div>
+        <ul class="prices">
+          <li><h3>Something is wrong</h3><strong class="price">₦10,000</strong><p>An engineer comes out and finds the fault. The fee comes off the repair if you go ahead.</p><a class="text-link" href="#contact" data-ask="inspection">Tell me about the fault</a></li>
+          <li><h3>I want an engineer to look first</h3><strong class="price">from ₦40,000</strong><p>A home inspection, priced by home size. It comes off the work if you accept our quote within 30 days of the visit. Conditions apply.</p><a class="text-link" href="https://kellelectricals.com/book-appointment" target="_blank" rel="noopener noreferrer">See the price for your home</a></li>
+          <li><h3>I know what I want built</h3><strong class="price">Quoted</strong><p>Tell me about the job. You approve the quotation before any work starts.</p><a class="text-link" href="#contact" data-ask="installation">Describe the job</a></li>
+          <li><h3>It’s a small job or a quick question</h3><strong class="price">Free</strong><p>Ask first. I’ll tell you whether it needs a visit.</p><a class="btn-dark" href="https://wa.me/2348140205895" target="_blank" rel="noopener noreferrer">Send a photo on WhatsApp</a></li>
+        </ul>
       </div>
-      <p class="score"><strong>4.8 out of 5</strong> from more than 190 Google reviews of Kell Electricals, as shown on the company website.</p>
-      <p class="links"><a class="text-link" href="https://kellelectricals.com/testimonials" target="_blank" rel="noopener noreferrer">Read them all</a><a class="text-link" href="https://maps.app.goo.gl/CUDxCDE74MvUX3HRA?g_st=ic" target="_blank" rel="noopener noreferrer">See us on Google</a><a class="text-link" href="https://www.trustpilot.com/review/kellelectricals.com" target="_blank" rel="noopener noreferrer">See us on Trustpilot</a></p>
+      <div class="packs"><div><h3>Solar and inverter packages from</h3><p class="big">₦3,950,000</p></div><div><p>Kell Electricals has five complete packages, installed and commissioned, with the panels, inverter, lithium battery and cables included. Prices are for installations in Abuja and exclude VAT.</p><a class="btn-ink" href="https://kellelectricals.com/solar-energy-systems#packages" target="_blank" rel="noopener noreferrer">See the solar packages</a></div></div>
+      <p class="fine">These are the fees shown on the Kell Electricals website. Travel to outer districts may add a surcharge, shown before you pay.</p>
     </section>
 
     <section class="work" id="work" aria-labelledby="work-title">
@@ -177,6 +187,9 @@
         <li><img src="/assets/work/kuje-board.webp" width="800" height="1067" alt="An electrician fixing a dark mounting board to a wall, with four coloured cables coming through it" loading="lazy"><h3>A new building, wired</h3><p class="where">Kuje, Abuja, 2025</p><p>Wiring, fittings and a 200 amp changeover board.</p></li>
       </ul>
       <p class="aside">These are photos from Kell Electricals jobs. <a class="text-link" href="https://kellelectricals.com/projects" target="_blank" rel="noopener noreferrer">See more on the company website</a></p>
+    </section>
+
+    <section class="named" aria-labelledby="named">
       <h2 id="named">Projects I can name</h2>
       <ul class="places">
         <li><strong>Paradise Phase 1</strong> <span>Life Camp, Abuja</span></li>
@@ -187,7 +200,7 @@
       <h2 id="approach">What happens after you message me</h2>
       <ol class="steps">
         <li><h3>Tell me what’s happening</h3><p>Say what’s wrong and where you are. A photo from a safe distance helps, but please don’t open the board to take it. If it’s urgent, call.</p></li>
-        <li><h3>We agree a visit</h3><p>We come to you anywhere in Abuja. Finding a fault costs ₦10,000, and that comes off the repair if you go ahead. A home inspection starts from ₦40,000, and that comes off the work if you accept our quote within 30 days of the visit. Conditions apply. You’ll know the exact fee before you book.</p></li>
+        <li><h3>We agree a visit</h3><p>We come to you anywhere in Abuja. You’ll know the exact <a href="#fees">fee</a> before you book.</p></li>
         <li><h3>We inspect and measure</h3><p>The wiring, the earthing, the equipment you have and the load it really carries.</p></li>
         <li><h3>You see it in writing</h3><p>What needs doing and what equipment it takes. No work starts until you’ve agreed to it.</p></li>
         <li><h3>We do the work and test it</h3><p>Everything is checked and run properly before we call it finished.</p></li>
@@ -224,45 +237,60 @@
       <p class="links"><a class="text-link" href="/projects/">See all the studies</a><a class="text-link" href="/engineering-tools/">Use the load and cable calculators</a></p>
     </section>
 
-    <section class="contact" id="contact" aria-labelledby="contact-title">
-      <div class="contact-in">
-        <div>
-          <h2 id="contact-title">It will go again. Be ready.</h2>
-          <p>Tell me what’s happening and I’ll come back to you. If it’s urgent, call.</p>
-          <p class="visit">We cover all of Abuja. Visits are paid: ₦10,000 to find a fault, or from ₦40,000 for a home inspection. I’ll tell you the exact fee before you book. <a href="#approach">See what happens next</a>.</p>
-          <ul class="direct">
-            <li><a href="tel:+2348140205895">+234 814 020 5895</a></li>
-            <li><a href="https://wa.me/2348140205895" target="_blank" rel="noopener noreferrer">Open WhatsApp</a></li>
-            <li><a href="mailto:gabrielioryem@kellelectricals.com">gabrielioryem@kellelectricals.com</a></li>
-            <li><a href="https://kellelectricals.com/book-appointment" target="_blank" rel="noopener noreferrer">Book an appointment</a></li>
-          </ul>
-        </div>
-        <form id="brief" novalidate>
-          <fieldset><legend>What is it about?</legend>
-            <label for="need-1"><input type="radio" id="need-1" name="need" value="Solar, inverter and battery" data-part="solar"><span>Solar, inverter and battery</span></label>
-            <label for="need-2"><input type="radio" id="need-2" name="need" value="Wiring or an upgrade" data-part="installation"><span>Wiring or an upgrade</span></label>
-            <label for="need-3"><input type="radio" id="need-3" name="need" value="Generator and changeover" data-part="generator"><span>Generator and changeover</span></label>
-            <label for="need-4"><input type="radio" id="need-4" name="need" value="A fault or an inspection" data-part="inspection"><span>A fault or an inspection</span></label>
-            <label for="need-5"><input type="radio" id="need-5" name="need" value="CCTV and access control" data-part="security"><span>CCTV and access control</span></label>
-            <label for="need-6"><input type="radio" id="need-6" name="need" value="Automation" data-part="automation"><span>Automation</span></label>
-            <label for="need-7"><input type="radio" id="need-7" name="need" value="Something else" data-part="other"><span>Something else</span></label>
-          </fieldset>
-          <label class="field" for="details">What’s happening?<textarea id="details" rows="4" placeholder="The inverter trips when the pump starts"></textarea></label>
-          <div class="pair">
-            <label class="field" for="full-name">Your name<input id="full-name" autocomplete="name" required aria-describedby="brief-error"></label>
-            <label class="field" for="area">Where is it?<input id="area" autocomplete="address-level2" placeholder="Gwarinpa"></label>
-          </div>
-          <p class="carried" id="carried" hidden></p>
-          <p class="error" id="brief-error" role="alert"></p>
-          <div class="actions"><button class="switch" type="submit" value="whatsapp"><span>Write it in WhatsApp</span></button><button class="plain" type="submit" value="email">Write it as an email</button></div>
-          <p class="fine">This opens your own WhatsApp or email with the message filled in. Nothing is sent until you press send there.</p>
-        </form>
+    <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+      <h2 id="reviews-title">What clients say about our work</h2>
+      <figure class="lead"><blockquote><p>“Didn’t have light for a whole day and I called this people in less than two hours he came to my house, very polite guy fixed it in less than an hour. Their prices are quite on the high side but it was worth it”</p></blockquote><figcaption>Nr. Deborah Omeni, on Google</figcaption></figure>
+      <div class="more">
+        <div class="score"><p class="big">4.8</p><p class="stars" aria-hidden="true">★★★★★</p><p>out of 5 from more than 190 Google reviews of Kell Electricals, as shown on the company website.</p><p class="links"><a class="text-link" href="https://kellelectricals.com/testimonials" target="_blank" rel="noopener noreferrer">Read them all</a><a class="text-link" href="https://maps.app.goo.gl/CUDxCDE74MvUX3HRA?g_st=ic" target="_blank" rel="noopener noreferrer">See us on Google</a><a class="text-link" href="https://www.trustpilot.com/review/kellelectricals.com" target="_blank" rel="noopener noreferrer">See us on Trustpilot</a></p></div>
+        <figure><blockquote><p>“They helped me install my inverter system and the finishing was very clean. No messy wires everywhere.”</p></blockquote><figcaption>Edith Essien, on Google</figcaption></figure>
+        <figure><blockquote><p>“And they did an excellent job with my generator. Now it’s so easy to start. I don’t even have to pull twice.”</p></blockquote><figcaption>Peace Eze, on Google</figcaption></figure>
+        <figure><blockquote><p>“There were no hidden charges and the finishing was very neat.”</p></blockquote><figcaption>Edith Essien, on Trustpilot, after a full rewire</figcaption></figure>
       </div>
-      <footer>
-        <p>© 2026 Gabriel Ioryem, Abuja, Nigeria</p>
-        <nav aria-label="Footer"><a href="/cv/">CV</a><a href="/projects/">Studies</a><a href="/engineering-tools/">Calculators</a><a href="https://kellelectricals.com" target="_blank" rel="noopener noreferrer">Kell Electricals Ltd</a></nav>
-      </footer>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact-say"><h2 id="contact-title">It will go again. Be ready.</h2><div><p>Tell me what’s happening. Plain language is fine.</p><p class="visit">We cover all of Abuja. Visits are paid: ₦10,000 to find a fault, or from ₦40,000 for a home inspection. I’ll tell you the exact fee before you book. <a href="#approach">See what happens next</a>.</p></div></div>
+      <div class="desk">
+        <form id="brief" novalidate>
+          <ol class="progress" id="progress" aria-label="Progress"><li aria-current="step"><span>01</span> Problem</li><li><span>02</span> Place</li><li><span>03</span> Details</li><li><span>04</span> Send</li></ol>
+          <fieldset class="step"><legend tabindex="-1">What do you need help with?</legend><p class="hint">Pick the closest match. You can describe it in your own words later.</p>
+            <div class="picks"><label class="pick" for="need-1"><input type="radio" id="need-1" name="need" value="Solar, inverter and battery" data-part="solar"><span><b>Solar and batteries</b><small>Backup, panels, inverters</small></span></label><label class="pick" for="need-2"><input type="radio" id="need-2" name="need" value="Wiring or an upgrade" data-part="installation"><span><b>Wiring</b><small>New wiring, rewiring, upgrades</small></span></label><label class="pick" for="need-3"><input type="radio" id="need-3" name="need" value="Generator and changeover" data-part="generator"><span><b>Generator</b><small>Installation, changeover, servicing</small></span></label><label class="pick" for="need-4"><input type="radio" id="need-4" name="need" value="A fault or an inspection" data-part="inspection"><span><b>Fault or inspection</b><small>Tripping, no power, safety checks</small></span></label><label class="pick" for="need-5"><input type="radio" id="need-5" name="need" value="CCTV and access control" data-part="security"><span><b>CCTV and access</b><small>Cameras, gates, door locks</small></span></label><label class="pick" for="need-6"><input type="radio" id="need-6" name="need" value="Automation" data-part="automation"><span><b>Automation</b><small>Smart home and building control</small></span></label><label class="pick" for="need-7"><input type="radio" id="need-7" name="need" value="Something else" data-part="other"><span><b>I’m not sure</b><small>Describe it and I’ll advise</small></span></label><a class="pick danger" href="tel:+2347240885271"><span><b>Emergency</b><small>Sparks, smoke or bare wires: call now</small></span></a></div>
+          </fieldset>
+          <fieldset class="step"><legend tabindex="-1">What kind of place is it?</legend>
+            <div class="tags"><label class="tag-pick" for="place-1"><input type="radio" id="place-1" name="place" value="Flat"><span>Flat</span></label><label class="tag-pick" for="place-2"><input type="radio" id="place-2" name="place" value="Duplex"><span>Duplex</span></label><label class="tag-pick" for="place-3"><input type="radio" id="place-3" name="place" value="Detached house"><span>Detached house</span></label><label class="tag-pick" for="place-4"><input type="radio" id="place-4" name="place" value="Estate"><span>Estate</span></label><label class="tag-pick" for="place-5"><input type="radio" id="place-5" name="place" value="Office"><span>Office</span></label><label class="tag-pick" for="place-6"><input type="radio" id="place-6" name="place" value="Shop"><span>Shop</span></label><label class="tag-pick" for="place-7"><input type="radio" id="place-7" name="place" value="Hotel"><span>Hotel</span></label><label class="tag-pick" for="place-8"><input type="radio" id="place-8" name="place" value="Hospital or clinic"><span>Hospital or clinic</span></label><label class="tag-pick" for="place-9"><input type="radio" id="place-9" name="place" value="School"><span>School</span></label><label class="tag-pick" for="place-10"><input type="radio" id="place-10" name="place" value="Factory"><span>Factory</span></label><label class="tag-pick" for="place-11"><input type="radio" id="place-11" name="place" value="Warehouse"><span>Warehouse</span></label><label class="tag-pick" for="place-12"><input type="radio" id="place-12" name="place" value="Other"><span>Other</span></label></div>
+            <label class="field" for="area">Where is it?<input id="area" autocomplete="address-level2" placeholder="Gwarinpa"></label>
+          </fieldset>
+          <fieldset class="step"><legend tabindex="-1">Tell me a bit more</legend>
+            <label class="field" for="details">What’s happening?<textarea id="details" rows="4" placeholder="The inverter trips when the pump starts"></textarea></label>
+            <p class="ask-when" id="when-label">How soon do you need it?</p><div class="tags" role="group" aria-labelledby="when-label"><label class="tag-pick" for="when-1"><input type="radio" id="when-1" name="when" value="As soon as possible"><span>As soon as possible</span></label><label class="tag-pick" for="when-2"><input type="radio" id="when-2" name="when" value="This month"><span>This month</span></label><label class="tag-pick" for="when-3"><input type="radio" id="when-3" name="when" value="I’m only planning"><span>I’m only planning</span></label></div>
+          </fieldset>
+          <fieldset class="step"><legend tabindex="-1">Who should I reply to?</legend>
+            <label class="field" for="full-name">Your name<input id="full-name" autocomplete="name" required aria-describedby="brief-error"></label>
+            <p class="fine">This opens your own WhatsApp or email with the message filled in. Nothing is sent until you press send there.</p>
+          </fieldset>
+          <p class="error" id="brief-error" role="alert"></p>
+          <div class="move"><button type="button" class="plain" id="back" hidden>Back</button><button type="button" class="btn-dark" id="next" hidden>Continue</button><span class="send" id="send"><button class="plain" type="submit" value="email">Write it as an email</button><button class="switch" type="submit" value="whatsapp"><span>Write it in WhatsApp</span></button></span></div>
+        </form>
+        <aside class="sum" aria-label="Your message so far">
+          <h3>Your message</h3>
+          <p id="sum-empty">Your answers build a summary here as you go.</p>
+          <dl id="sum"></dl>
+          <p class="carried" id="carried" hidden></p>
+          <div class="talk"><h3>Prefer to talk?</h3><ul class="direct"><li><a href="tel:+2348140205895">+234 814 020 5895</a></li><li><a href="https://wa.me/2348140205895" target="_blank" rel="noopener noreferrer">Open WhatsApp</a></li><li><a href="mailto:gabrielioryem@kellelectricals.com">Send an email</a></li><li><a href="https://kellelectricals.com/book-appointment" target="_blank" rel="noopener noreferrer">Book an appointment</a></li></ul></div>
+        </aside>
+      </div>
     </section>
   </main>
+  <footer class="foot">
+  <div class="foot-ask"><div class="foot-in"><p style="margin:0"><strong>Need an electrical engineer in Abuja?</strong>Tell me what you need. We reply by the next business day.</p><div class="foot-do"><a href="tel:+2348140205895">Call +234 814 020 5895</a><a href="https://wa.me/2348140205895" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://kellelectricals.com/book-appointment" target="_blank" rel="noopener noreferrer">Book an inspection</a></div></div></div>
+  <div class="foot-in foot-cols">
+    <div><p class="foot-name">Gabriel Ioryem</p><p>COREN-registered electrical engineer and founder of Kell Electricals Ltd. Homes, offices and industrial sites, since 2010.</p></div>
+    <nav aria-label="This site"><h2>This site</h2><ul><li><a href="/">Home</a></li><li><a href="/projects/">Studies</a></li><li><a href="/engineering-tools/">Calculators</a></li><li><a href="/cv/">CV</a></li><li><a href="/#contact">Message me</a></li></ul></nav>
+    <nav aria-label="Popular studies"><h2>Popular studies</h2><ul><li><a href="/projects/hybrid-solar-battery-storage/">Solar with battery storage</a></li><li><a href="/projects/electrical-fault-power-quality/">Tracing faults</a></li><li><a href="/projects/generator-automatic-transfer/">Generators and changeover</a></li><li><a href="/projects/residential-electrical-installation/">Wiring a home</a></li><li><a href="/projects/cctv-access-control/">CCTV and access control</a></li></ul></nav>
+    <nav aria-label="Kell Electricals"><h2>Kell Electricals</h2><ul><li><a href="https://kellelectricals.com" target="_blank" rel="noopener noreferrer">Company website</a></li><li><a href="https://kellelectricals.com/services" target="_blank" rel="noopener noreferrer">All services</a></li><li><a href="https://kellelectricals.com/projects" target="_blank" rel="noopener noreferrer">Projects</a></li><li><a href="https://kellelectricals.com/solar-energy-systems" target="_blank" rel="noopener noreferrer">Solar packages</a></li><li><a href="https://kellelectricals.com/testimonials" target="_blank" rel="noopener noreferrer">Reviews</a></li></ul></nav>
+    <div><h2>Contact</h2><p>90 1st Avenue, Gwarinpa Estate, Abuja 900288<br><span class="warm">Visits by appointment only.</span></p><ul><li><a href="tel:+2348140205895">+234 814 020 5895</a></li><li><a href="mailto:gabrielioryem@kellelectricals.com">gabrielioryem@kellelectricals.com</a></li></ul><p style="margin-top:12px">Monday to Friday, 8 am to 5 pm<br>Saturday, 10 am to 3 pm</p></div>
+  </div>
+  <div class="foot-end"><div class="foot-in"><span>© 2026 Gabriel Ioryem, Abuja, Nigeria</span><span>Kell Electricals Limited, RC 1852579</span></div></div>
+</footer>
 </body>
 </html>
