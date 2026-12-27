@@ -1,0 +1,44 @@
+/* Shared with the company website's look: body type, pill navigation, phone menu and footer. Loads last on every page. */
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url("/assets/fonts/inter.woff2") format("woff2")}
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url("/assets/fonts/inter-signs.woff2") format("woff2");unicode-range:U+20A6,U+2192,U+2605}
+:root{--petrol:#13322c;--petrol-deep:#0e2621;--paper:#ecece6;--mist:#e3e6e4;--card:#f9f9f6;--yellow:#f5b700;--on-dark:#f5f5f2;--soft-dark:rgba(245,245,242,.82);--rule-dark:rgba(245,245,242,.18);--rule:rgba(14,23,18,.16)}
+.chips{display:flex;gap:6px}
+.chips a,.menu summary{display:inline-flex;align-items:center;min-height:42px;padding:0 15px;border:1px solid rgba(245,245,242,.2);border-radius:999px;background:rgba(14,38,33,.55);color:var(--on-dark);font:500 14.5px/1 Inter,system-ui,sans-serif;letter-spacing:0;white-space:nowrap;text-decoration:none;transition:border-color .2s,color .2s}
+.chips a:hover,.menu summary:hover{border-color:var(--yellow);color:var(--yellow);text-decoration:none}
+.chips a[aria-current=page]{border-color:var(--yellow);color:var(--yellow)}
+.pill-light{display:inline-flex;align-items:center;min-height:42px;padding:0 20px;border-radius:999px;background:var(--on-dark);color:#0e1712;font:600 14.5px/1 Inter,system-ui,sans-serif;white-space:nowrap;text-decoration:none;transition:background .2s}
+.pill-light:hover{background:var(--yellow);text-decoration:none}
+.menu{display:none;margin:0}
+.menu summary{list-style:none;cursor:pointer}
+.menu summary::-webkit-details-marker{display:none}
+.menu nav{position:absolute;top:calc(100% + 8px);right:clamp(20px,4.6vw,76px);display:grid;width:min(300px,calc(100vw - 40px));padding:10px;border:1px solid rgba(245,245,242,.18);border-radius:20px;background:var(--petrol);box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.menu nav a{display:block;padding:13px 16px;border-radius:12px;color:var(--on-dark);font:500 16.5px/1.2 Inter,system-ui,sans-serif;text-decoration:none}
+.menu nav a:hover{background:rgba(245,245,242,.08);color:var(--yellow)}
+@media(max-width:1060px){.chips{display:none}.menu{display:block}}
+
+@media(max-width:480px){:is(.brand,.name)[href]{font-size:18px}.menu summary,.pill-light{padding:0 14px;font-size:14px}}
+
+.foot{background:var(--petrol-deep);color:var(--soft-dark);font:400 15px/1.6 Inter,system-ui,sans-serif}
+.foot-in{width:min(1240px,calc(100% - clamp(40px,9.2vw,152px)));margin-inline:auto}
+.foot a{color:inherit;text-decoration:none}
+.foot a:hover{color:var(--yellow)}
+.foot-ask{border-bottom:1px solid var(--rule-dark)}
+.foot-ask .foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;padding:34px 0}
+.foot-ask strong{display:block;color:var(--on-dark);font:600 20px/1.3 Archivo,system-ui,sans-serif;font-stretch:108%}
+.foot-do{display:flex;flex-wrap:wrap;gap:10px}
+.foot-do a{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border:1px solid rgba(245,245,242,.3);border-radius:999px;color:var(--on-dark);font-weight:600}
+.foot-do a:hover{border-color:var(--yellow)}
+.foot-do a:first-child{border-color:var(--yellow);background:var(--yellow);color:#0e1712}
+.foot-do a:first-child:hover{background:var(--on-dark);border-color:var(--on-dark)}
+.foot-cols{display:grid;grid-template-columns:1.5fr 1fr 1.25fr 1.15fr 1.35fr;gap:40px clamp(24px,3vw,52px);padding:clamp(48px,5vw,76px) 0}
+.foot-cols h2{margin:0 0 14px;color:var(--on-dark);font:600 15px/1.4 Inter,system-ui,sans-serif!important;font-stretch:100%;letter-spacing:0!important}
+.foot-cols p{margin:0 0 12px}
+.foot-cols ul{margin:0;padding:0;list-style:none}
+.foot-cols li a{display:inline-block;padding:6px 0}
+.foot-name{color:var(--on-dark);font:650 24px/1.1 Archivo,system-ui,sans-serif;font-stretch:112%;letter-spacing:-.02em}
+.foot-cols .warm{color:var(--yellow)}
+.foot-end{border-top:1px solid var(--rule-dark)}
+.foot-end .foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 30px;padding:22px 0;font-size:14px}
+@media(max-width:1000px){.foot-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-cols>:first-child{grid-column:1/-1}}
+@media(max-width:480px){.foot-cols{gap:34px 20px}.foot-cols>:last-child{grid-column:1/-1}.foot-do,.foot-do a{width:100%}.foot-do a{justify-content:center}}
+@media print{.foot{display:none!important}}
