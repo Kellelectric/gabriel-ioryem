@@ -17,6 +17,14 @@ export function momentAt(position, cut = false) {
 
 const upToHalf = x => Math.max(0, Math.ceil(x * 2 - 1e-9) / 2);
 
+/** Office hours in Abuja (UTC+1 all year): Monday to Friday 8 am to 5 pm, Saturday 10 am to 3 pm. */
+export function officeAt(date) {
+  const t = new Date(date.getTime() + 3600000), day = t.getUTCDay(), h = t.getUTCHours() + t.getUTCMinutes() / 60, [from, to] = day === 0 ? [0, 0] : day === 6 ? [10, 15] : [8, 17], clock = x => (x > 12 ? x - 12 : x) + (x >= 12 ? " pm" : " am");
+  if (h >= from && h < to) return { open: true, text: `Office hours today run until ${clock(to)}` };
+  if (h < from) return { open: false, text: `Office hours start at ${clock(from)} today. Leave a message now.` };
+  return { open: false, text: "The office is closed now. Leave a message and we’ll reply on the next business day." };
+}
+
 // watts: running load. duty: share of the time it actually runs. fixedHours: used instead of duty for short jobs.
 export function planFor(items, hours) {
   const watts = items.reduce((sum, i) => sum + i.watts, 0);

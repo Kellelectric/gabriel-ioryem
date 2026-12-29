@@ -1,5 +1,5 @@
 // Homepage behaviour: the night scene, the backup planner and the message form.
-import { MOMENTS, momentAt, planFor } from "/assets/home-model.mjs";
+import { MOMENTS, momentAt, planFor } from "/assets/home-model.mjs?v=2";
 
 const $ = id => document.getElementById(id);
 document.documentElement.classList.add("js");
@@ -176,7 +176,8 @@ form.addEventListener("submit", e => {
   error.textContent = "";
   const place = [chosen("place"), $("area").value.trim()].filter(Boolean).join(", "), when = chosen("when");
   const text = [`Hello Gabriel, this is ${name}.`, need && "It's about: " + need, details, place && "Place: " + place, when && "When: " + when, sendPlan && planText()].filter(Boolean).join("\n\n");
-  if (e.submitter?.value === "email") location.href = "mailto:gabrielioryem@kellelectricals.com?subject=" + encodeURIComponent(need || "Message from your website") + "&body=" + encodeURIComponent(text);
+  const mail = e.submitter?.value === "email"; $("sent").hidden = false; $("sent").textContent = `Thank you, ${name}. Your message is written. Press send in ${mail ? "your email" : "WhatsApp"} to deliver it.`;
+  if (mail) location.href = "mailto:gabrielioryem@kellelectricals.com?subject=" + encodeURIComponent(need || "Message from your website") + "&body=" + encodeURIComponent(text);
   else open("https://wa.me/2348140205895?text=" + encodeURIComponent(text), "_blank", "noopener");
 });
 
