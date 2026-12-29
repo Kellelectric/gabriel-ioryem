@@ -99,6 +99,11 @@ One idea: the power coming on. `assets/motion.css` and `assets/motion.js` hold a
 - Lamps: pictures start dark and come on with a single flicker. Never repeat the flicker.
 - Lists: the problems and the studies move on by themselves. They wait while pointed at or focused, stop on a choice, and always have a Pause button.
 - Opening: if the visitor does nothing for a few seconds the grid goes off once and comes back.
+- Between pages: the picture you tap grows into the study it opens (`assets/cross.js`). Browsers without support simply open the page.
+- Green sections on the homepage and the bands in studies open like a shutter as they come up.
+- Studies (`assets/inner.js`): the steps light one by one, drawings assemble and carry current, and the interactive drawing plays itself with a Pause button. The yellow panel switches on at the end.
+- Calculators: the answer moves when it changes, and "Ask me about these numbers" takes them to the form. They stay in the visitor's browser until they send the message.
+- Shared helpers live in `assets/motion-kit.js`. Nothing is hidden on paper.
 - With reduced motion none of this runs.
 
 ## Do's and Don'ts
