@@ -40,7 +40,7 @@ test("pictures come first and the 3D scene is loaded after the page", async () =
 });
 
 test("download budgets", () => {
-  assert.ok(gz(html) < 11000, "html"); assert.ok(gz(css) < 8000, "css"); assert.ok(gz(js) < 6000, "js"); assert.ok(gz(scene) < 180000, "scene");
+  assert.ok(gz(html) < 12000, "html"); assert.ok(gz(css) < 8000, "css"); assert.ok(gz(js) < 6000, "js"); assert.ok(gz(scene) < 180000, "scene");
 });
 
 test("reduced motion is respected by the styles and the scene", () => {
@@ -96,7 +96,7 @@ test("every problem leads to a topic the form understands", () => {
 
 test("finished jobs are shown with described photos, and the before and after can be moved from the keyboard", async () => {
   const work = html.slice(html.indexOf('id="work"'), html.indexOf('id="named"')), pictures = [...work.matchAll(/<img[^>]*src="([^"?]+)[^>]*alt="([^"]*)"/g)];
-  assert.equal(pictures.length, 6);
+  assert.equal(pictures.length, 11);
   for (const [, src, alt] of pictures) { assert.ok(alt.length >= 20, src); assert.ok((await stat(new URL(".." + src, import.meta.url))).size < 150000, src); }
   assert.match(work, /<input type="range"[^>]*aria-label="[^"]{20,}"/); assert.match(js, /aria-valuetext/);
 });

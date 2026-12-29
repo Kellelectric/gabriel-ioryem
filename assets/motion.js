@@ -17,8 +17,8 @@ parts.forEach(p => where.observe(p));
 
 if (!still) {
   const heads = headings($$("main section:not(.night) h2"));
-  lamps($$(".me img,.swap,.second>img,.also img,.slices")); $$(".also li").forEach((li, i) => $("img", li).style.setProperty("--i", i));
-  rows($$(".facts,.prices,.places,.more,.picks"));
+  lamps($$(".me img,.swap,.second>img,.also img,.shots img,.slices")); for (const list of [".also", ".shots"]) $$(list + ">li").forEach((li, i) => $("img", li).style.setProperty("--i", i));
+  rows($$(".facts,.prices,.jobs,.places,.more,.picks"));
   once([...$$(".facts dt").slice(0, 2), $(".packs .big"), $(".score .big")], count);
 
   /* The before and after picture shows that it moves */
