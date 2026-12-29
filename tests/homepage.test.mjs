@@ -17,7 +17,7 @@ test("the headline, the name and the facts are plain text in the page", () => {
 
 test("project references name places without claiming scope", () => {
   for (const name of ["Paradise Phase 1", "Drol Apartments", "CBN Multipurpose Cooperative"]) assert.ok(html.includes(name));
-  assert.match(html, /I only list names here/);
+  assert.equal((html.slice(html.indexOf('id="named"'), html.indexOf('id="approach"')).match(/<li><strong>[^<]+<\/strong> <span>[^<]+<\/span><p>[^<]{40,}<\/p><\/li>/g) || []).length, 3);
   assert.match(html, /An illustrated night in a model building/, "the scene is labelled as an illustration");
 });
 
