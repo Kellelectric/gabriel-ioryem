@@ -36,8 +36,9 @@
       if (location.hash && !fromSite) history.replaceState(null, "", location.pathname + location.search);
     })();
   </script>
-  <link rel="stylesheet" href="/assets/home.css?v=7">
+  <link rel="stylesheet" href="/assets/home.css?v=8">
   <link rel="stylesheet" href="/assets/shell.css?v=1">
+  <link rel="stylesheet" href="/assets/motion.css?v=1">
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -45,14 +46,15 @@
     "name":"Gabriel Ioryem",
     "jobTitle":"Electrical Engineer and Founder & CEO",
     "url":"https://gabriel.kellelectricals.com/",
-    "image":"https://gabriel.kellelectricals.com/assets/share/gabriel-ioryem-portrait.jpg?v=2",
+    "image":"https://gabriel.kellelectricals.com/assets/share/gabriel-ioryem-portrait.jpg?v=3",
     "email":"mailto:gabrielioryem@kellelectricals.com",
     "address":{"@type":"PostalAddress","addressLocality":"Abuja","addressCountry":"NG"},
     "alumniOf":{"@type":"CollegeOrUniversity","name":"Madonna University Nigeria"},
     "worksFor":{"@type":"Organization","name":"Kell Electricals Ltd","url":"https://kellelectricals.com"}
   }
   </script>
-  <script type="module" src="/assets/home.js?v=8"></script>
+  <script type="module" src="/assets/home.js?v=9"></script>
+  <script type="module" src="/assets/motion.js?v=1"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -123,7 +125,7 @@
     </section>
 
     <section class="me" id="gabriel" aria-labelledby="me-title">
-      <img src="/assets/gabriel-portrait.webp" srcset="/assets/gabriel-portrait-850.webp 850w, /assets/gabriel-portrait.webp 1700w" sizes="(max-width: 1000px) 100vw, 46vw" alt="Gabriel Ioryem, smiling, in a rust-coloured shirt" width="1700" height="1760" loading="lazy">
+      <img src="/assets/gabriel-business.webp" srcset="/assets/gabriel-business-800.webp 800w, /assets/gabriel-business.webp 1400w" sizes="(max-width: 900px) 100vw, 46vw" alt="Gabriel Ioryem with his arms folded, in a dark top with a white collar, against a deep green background" width="1400" height="1456" loading="lazy">
       <div class="copy">
         <h2 id="me-title">I’ve been keeping the light on since 2010.</h2>
         <p>I’m a COREN-registered electrical engineer and the founder of Kell Electricals Ltd. We work on homes, offices and industrial sites, from a single fault to a complete power system.</p>
@@ -249,7 +251,7 @@
     </section>
 
     <section class="contact" id="contact" aria-labelledby="contact-title">
-      <div class="contact-say"><h2 id="contact-title">It will go again. Be ready.</h2><div><p>Tell me what’s happening. Plain language is fine.</p><p class="visit">We cover all of Abuja. Visits are paid: ₦10,000 to find a fault, or from ₦40,000 for a home inspection. I’ll tell you the exact fee before you book. <a href="#approach">See what happens next</a>.</p></div></div>
+      <div class="contact-say"><h2 id="contact-title">It will go again. Be ready.</h2><div><p>Tell me what’s happening. Plain language is fine.</p><p class="visit">We cover all of Abuja. Visits are paid: ₦10,000 to find a fault, or from ₦40,000 for a home inspection. I’ll tell you the exact fee before you book. <a href="#approach">See what happens next</a>.</p><p class="office" id="office" hidden></p></div></div>
       <div class="desk">
         <form id="brief" novalidate>
           <ol class="progress" id="progress" aria-label="Progress"><li aria-current="step"><span>01</span> Problem</li><li><span>02</span> Place</li><li><span>03</span> Details</li><li><span>04</span> Send</li></ol>
@@ -269,6 +271,7 @@
             <p class="fine">This opens your own WhatsApp or email with the message filled in. Nothing is sent until you press send there.</p>
           </fieldset>
           <p class="error" id="brief-error" role="alert"></p>
+          <p class="sent" id="sent" role="status" hidden></p>
           <div class="move"><button type="button" class="plain" id="back" hidden>Back</button><button type="button" class="btn-dark" id="next" hidden>Continue</button><span class="send" id="send"><button class="plain" type="submit" value="email">Write it as an email</button><button class="switch" type="submit" value="whatsapp"><span>Write it in WhatsApp</span></button></span></div>
         </form>
         <aside class="sum" aria-label="Your message so far">
@@ -292,5 +295,6 @@
   </div>
   <div class="foot-end"><div class="foot-in"><span>© 2026 Gabriel Ioryem, Abuja, Nigeria</span><span>Kell Electricals Limited, RC 1852579</span></div></div>
 </footer>
+  <nav class="dock" id="dock" aria-label="Quick contact"><a href="tel:+2348140205895">Call</a><a href="https://wa.me/2348140205895" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="#contact">Message me</a></nav>
 </body>
 </html>

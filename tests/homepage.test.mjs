@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile, stat } from "node:fs/promises";
 import { gzipSync } from "node:zlib";
-import { momentAt, planFor } from "../assets/home-model.mjs";
+import { momentAt, officeAt, planFor } from "../assets/home-model.mjs";
 
 const read = path => readFile(new URL("../" + path, import.meta.url), "utf8");
 const html = await read("index.html"), css = await read("assets/home.css"), js = await read("assets/home.js"), scene = await read("assets/night.js");
@@ -115,4 +115,24 @@ test("the form is four labelled steps that all show when scripts are off", () =>
 test("visitors learn about the inspection fee and the area covered before they get in touch", async () => {
   const fees = html.slice(html.indexOf('id="fees"'), html.indexOf('id="work"')), contact = html.slice(html.indexOf('id="contact"'));
   for (const part of [fees, contact]) { assert.match(part, /Abuja/); assert.match(part, /fee/); assert.match(part, /₦10,000/); assert.match(part, /₦40,000/); }
+});
+
+test("office hours follow Abuja time, whatever the visitor's clock says", () => {
+  const at = iso => officeAt(new Date(iso));
+  assert.deepEqual(at("2027-01-04T07:00:00Z"), { open: true, text: "Office hours today run until 5 pm" });
+  assert.equal(at("2027-01-04T15:59:00Z").open, true);
+  assert.equal(at("2027-01-04T16:00:00Z").open, false);
+  assert.match(at("2027-01-04T06:59:00Z").text, /start at 8 am today/);
+  assert.match(at("2027-01-09T13:59:00Z").text, /until 3 pm/);
+  assert.match(at("2027-01-09T08:00:00Z").text, /start at 10 am today/);
+  assert.match(at("2027-01-10T11:00:00Z").text, /closed now/);
+});
+
+test("motion is optional: it needs no script to read the page and respects reduced motion", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const [css, js, html] = await Promise.all(["assets/motion.css", "assets/motion.js", "index.html"].map(f => readFile(new URL("../" + f, import.meta.url), "utf8")));
+  assert.ok(css.indexOf("prefers-reduced-motion:no-preference") < css.indexOf(".row-in{opacity:0"), "hidden starting states only exist where motion is allowed");
+  assert.match(js, /if \(!still\)/);
+  assert.doesNotMatch(html, /row-in|lamp-in|words-in/);
+  assert.match(js, /"Pause"/);
 });

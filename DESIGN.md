@@ -91,13 +91,23 @@ Buttons, navigation links and choices are pills. Photographs and panels have 24 
 - Form: four short steps with a progress line, and a green panel that builds the summary. All steps show when scripts are off.
 - Header, phone menu and footer live in `assets/shell.css` and are the same on every page.
 
+## Motion
+
+One idea: the power coming on. `assets/motion.css` and `assets/motion.js` hold all of it, and the page is complete without them.
+
+- Cable: on wide screens one line runs down the left edge with the reader, lights a point at every heading and powers the message form at the end.
+- Lamps: pictures start dark and come on with a single flicker. Never repeat the flicker.
+- Lists: the problems and the studies move on by themselves. They wait while pointed at or focused, stop on a choice, and always have a Pause button.
+- Opening: if the visitor does nothing for a few seconds the grid goes off once and comes back.
+- With reduced motion none of this runs.
+
 ## Do's and Don'ts
 
 - Do keep the scene labelled as an illustration.
 - Do keep "Since 2010" and "15+ years" as the only experience claims.
 - Do use only real job photographs in Work we've done, with the place and year, and never edit what they show.
 - Don't add small capital labels above headings or a second accent colour.
-- Don't retouch the portrait's face.
+- Don't retouch the portrait's face, body or pose. Only the backdrop and the colour of the top were changed.
 
 ## Inner pages
 
