@@ -134,5 +134,5 @@ test("motion is optional: it needs no script to read the page and respects reduc
   assert.ok(css.indexOf("prefers-reduced-motion:no-preference") < css.indexOf(".row-in{opacity:0"), "hidden starting states only exist where motion is allowed");
   assert.match(js, /if \(!still\)/);
   assert.doesNotMatch(html, /row-in|lamp-in|words-in/);
-  assert.match(js, /"Pause"/);
+  assert.match(await readFile(new URL("../assets/motion-kit.js", import.meta.url), "utf8"), /"Pause"/);
 });

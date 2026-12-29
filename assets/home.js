@@ -165,6 +165,8 @@ showStep(0);
 // Study pages link here as /?system=solar#contact.
 const preset = new URLSearchParams(location.search).get("system");
 if (preset && document.querySelector('[data-part="' + CSS.escape(preset) + '"]')) choose(preset);
+// The calculators leave their numbers here. They stay in this browser until the visitor sends the message.
+try { const note = sessionStorage.getItem("note"); if (note) { sessionStorage.removeItem("note"); $("details").value = note.slice(0, 1200); if (!preset) choose("other"); } } catch { /* storage is off */ }
 summary();
 form.addEventListener("submit", e => {
   e.preventDefault();
