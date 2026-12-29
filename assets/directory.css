@@ -24,6 +24,7 @@
 .places li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 30px;padding:16px 0;border-top:1px solid rgba(245,245,242,.18)}
 .places strong{font:600 clamp(1.5rem,3vw,2.8rem)/1.1 var(--serif);font-stretch:106%;letter-spacing:-.03em}
 .places span{color:var(--copper);font-weight:500;font-size:17px}
+.index-end .places p{flex-basis:100%;max-width:68ch;margin:6px 0 4px}
 .index-end p{max-width:62ch;margin:0 0 30px;color:#dfe6e1;font-size:17px}
 
 @media(max-width:760px){
