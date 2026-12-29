@@ -1,7 +1,7 @@
 // Homepage motion and small automations. The page is complete without this file.
 import { officeAt } from "/assets/home-model.mjs?v=2";
 
-import { $, $$, auto, cable, count, dock, headings, hover, lamps, once, rows, split, still, torch, tween, clamp } from "/assets/motion-kit.js?v=1";
+import { $, $$, auto, cable, count, dock, headings, hover, lamps, on, once, rows, sign, split, still, torch, tween, clamp } from "/assets/motion-kit.js?v=2";
 
 /* Is the office open right now, in Abuja? */
 const office = $("#office"), sayOffice = () => { const o = officeAt(new Date()); office.textContent = o.text; office.classList.toggle("open", o.open); office.hidden = false; };
@@ -48,6 +48,10 @@ if (!still) {
   if (hover) {
     const me = $(".me"), face = $("img", me); me.addEventListener("pointermove", e => { const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5; face.style.transform = `perspective(1100px) rotateY(${(x * 5).toFixed(2)}deg) rotateX(${(-y * 4).toFixed(2)}deg)`; }); me.addEventListener("pointerleave", () => { face.style.transform = ""; });
   }
+
+  /* The stars come on one by one, and the page ends on the name in lights */
+  const stars = $(".stars"); stars.innerHTML = [...stars.textContent].map((c, i) => `<span style="--i:${i}">${c}</span>`).join(""); once(stars, on);
+  sign($(".foot"));
 
   /* The review lights up word by word, and the cable follows the reader down to the form */
   const quote = $(".reviews .lead p"), said = split(quote); quote.classList.add("read");

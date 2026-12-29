@@ -44,3 +44,12 @@ export const cable = ({ from, end, heads, also }) => {
 
 /** Phones: call, WhatsApp and message stay within reach, except where the page already offers them. */
 export const dock = (bar, awayFrom) => { const hide = new Set(awayFrom), watch = new IntersectionObserver(list => { list.forEach(e => e.isIntersecting ? hide.add(e.target) : hide.delete(e.target)); bar.classList.toggle("up", !hide.size); }); awayFrom.forEach(e => watch.observe(e)); };
+
+/** The end of every page: the name is a sign, and its letters come on one by one. */
+export const sign = foot => {
+  const last = foot && $(".foot-end", foot); if (!last) return;
+  const p = document.createElement("p"); p.className = "sign"; p.setAttribute("aria-hidden", "true");
+  const order = [4, 0, 9, 2, 12, 6, 1, 10, 3, 8, 5, 11, 13];
+  p.innerHTML = [..."Gabriel Ioryem"].map((c, i) => c === " " ? " " : `<span style="--n:${Math.max(0, order.indexOf(i))}">${c}</span>`).join("");
+  last.before(p); once(p, on, "0px 0px -6% 0px");
+};
