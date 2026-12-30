@@ -33,6 +33,7 @@ npx esbuild src/night.js --banner:js="/* Includes three.js r188, MIT License, Co
 - `assets/scene.js`: puts a live 3D scene over the picture in any element with `data-scene`. Visitors can drag to look around. The picture stays with data saver on or without 3D support, and nothing moves by itself for visitors who prefer reduced motion.
 - `assets/scenes.js`: the scenes themselves (camera, extra objects, moving parts, how far a visitor may turn), including the calculators' bench. It needs no build step.
 - `assets/cards/`: the photographic pictures on the study cards, `-tall` (900 by 1300) for phones and `-wide` (1600 by 1000). Rendered in Blender with `src/house/cards.py` and `render.py`, then cut by `crop.py`.
+- `assets/calls/`: the pictures beside “What people call me about”, 1800 by 1130 and 1100 by 691 for phones. Rendered with `src/house/calls.py` and cut by `crop-calls.py`.
 - `assets/studies/`: the still picture for each scene (`<name>.webp` 2000 wide, `<name>-900.webp`) and, for studies, `<name>-close.webp` (1800 by 860, the camera is in `CLOSE` in `scenes.js`) and `<name>-share.jpg` (1200 by 630, shown when the link is shared). Retake them if a scene changes: draw it with `createNight(canvas, { still: true, shot })` and save the canvas.
 - After changing `night.js`, `scenes.js`, `scene.js` or a stylesheet, raise its `?v=` number wherever it is linked.
 - `assets/fonts/archivo.woff2`: self-hosted, SIL Open Font License. three.js is MIT licensed.

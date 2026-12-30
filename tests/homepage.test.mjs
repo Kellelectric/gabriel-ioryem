@@ -141,3 +141,11 @@ test("motion is optional: it needs no script to read the page and respects reduc
   assert.doesNotMatch(html, /row-in|lamp-in|words-in/);
   assert.match(await readFile(new URL("../assets/motion-kit.js", import.meta.url), "utf8"), /"Pause"/);
 });
+
+test("every problem people call about has its own photographic picture, labelled as a model", async () => {
+  const part = html.slice(html.indexOf('id="problems-title"'), html.indexOf('id="fees"'));
+  assert.match(part, /The pictures are computer models, not photos of clients’ sites/);
+  const names = [...part.matchAll(/src="\/assets\/calls\/(\w+)-1100\.webp"/g)].map(m => m[1]);
+  assert.equal(names.length, 6); assert.equal(new Set(names).size, 6);
+  for (const n of names) for (const end of [".webp", "-1100.webp"]) assert.ok((await stat(new URL("../assets/calls/" + n + end, import.meta.url))).size < 190000, n + end);
+});
