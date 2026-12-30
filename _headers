@@ -21,3 +21,6 @@
 /assets/cards/*
   ! Cache-Control
   Cache-Control: public, max-age=2592000
+/assets/calls/*
+  ! Cache-Control
+  Cache-Control: public, max-age=2592000
