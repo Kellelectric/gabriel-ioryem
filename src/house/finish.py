@@ -1,0 +1,21 @@
+# finish.py <chapter> <tall|wide> <outdir>: the finished pictures and the depth map for the page
+import sys,cv2; from dev import *
+n=int(sys.argv[1]); f=sys.argv[2]; O=sys.argv[3]; c,g=groups(f'out/{n}-{f}.exr'); z=zed(c); H,W=z.shape
+L={0:dict(a=dict(sky=1,own=5,rooms=5,street=2.6),b=dict(sky=.42,own=5,rooms=5,street=0),hz=900,ex=2.1,tint=(1.1,.95,.86),tb=(.72,.92,1.15)),
+   1:dict(a=dict(sky=1.15,own=2.6,rooms=2.6,street=0),hz=420,hc=(.006,.0105,.0165),ex=6),
+   2:dict(a=dict(sky=1,own=.8,rooms=.8,street=0),b=dict(sky=1,own=.8,rooms=.03,street=0),hz=600,ex=6),
+   3:dict(a=dict(sky=1.1,own=.9,rooms=.03,street=0,gen=0),b=dict(sky=1.1,own=.9,rooms=.03,street=0,gen=2.2),hz=600,ex=7),
+   4:dict(a=dict(sky=.8,own=1,rooms=.03,street=0,gen=0,flash=0),b=dict(sky=.8,own=1,rooms=.03,street=0,gen=0,flash=.06),hz=600,ex=5.5),
+   5:dict(a=dict(sky=1,own=.25,rooms=0,street=0),hz=1100,hc=(.36,.30,.27),ex=2.2)}[n]
+def make(k,tint):
+  x=sum(v*(np.array(tint,np.float32) if q=='sky' else 1)*k.get(q,0) for q,v in g.items()); s=z>2500
+  col=np.array(L['hc']) if 'hc' in L else np.median(x[int(H*.02):][s[int(H*.02):]].reshape(-1,3),0) if s.mean()>.01 else np.array([.004,.007,.011])
+  y=agx(bloom(haze(x,z,col,L['hz'],.9)*L['ex'],.05)); m=y.mean(-1,keepdims=True); y=np.clip(m+(y-m)*1.1,0,1)
+  b=cv2.GaussianBlur(y,(0,0),1.0); return np.clip(y+(y-b)*.35,0,1)
+s={'tall':'t','wide':'w'}[f]
+def save(y,p,q): Image.fromarray((y*255+.5).astype(np.uint8)).save(p,quality=q,method=6)
+save(make(L['a'],L.get('tint',(1,1,1))),f'{O}/{s}{n}.webp',74)
+if 'b' in L: save(make(L['b'],L.get('tb',L.get('tint',(1,1,1)))),f'{O}/{s}{n}b.webp',74)
+i=np.where(z>2500,0,1/np.maximum(z,.1)); hi=np.percentile(i,96); d=np.clip(i/hi,0,1)**.8; d=cv2.dilate(d.astype(np.float32),np.ones((5,5))); d=cv2.GaussianBlur(cv2.medianBlur((d*255).astype(np.uint8),5),(0,0),2.2)
+k=next(q for q in c if 'Index' in q); leaf=cv2.GaussianBlur((c[k]>.5).astype(np.float32),(0,0),2.5)
+m=np.stack([d/255.,leaf,d/255.],-1); m=cv2.resize(m.astype(np.float32),(W//2,H//2),interpolation=cv2.INTER_AREA); save(np.clip(m,0,1),f'{O}/{s}{n}d.webp',80)
