@@ -103,6 +103,8 @@ One idea: the power coming on. `assets/motion.css` and `assets/motion.js` hold a
 - Green sections on the homepage and the bands in studies open like a shutter as they come up.
 - Studies (`assets/inner.js`): the steps light one by one, drawings assemble and carry current, and the interactive drawing plays itself with a Pause button. The yellow panel switches on at the end.
 - Calculators: the answer moves when it changes, and "Ask me about these numbers" takes them to the form. They stay in the visitor's browser until they send the message.
+- Night map (`assets/map.js`): a cable runs from the office in Gwarinpa and lights each place worked in. Positions are the districts, never a client's address, and every job on it must also be in the page. New jobs need a line in `PLACES`.
+- Sign: every page except the CV ends on the name in lights, once.
 - Shared helpers live in `assets/motion-kit.js`. Nothing is hidden on paper.
 - With reduced motion none of this runs.
 

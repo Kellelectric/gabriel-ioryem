@@ -7,7 +7,7 @@ const slugs = (await readdir(new URL("../projects/", import.meta.url), { withFil
 const inner = ["404.html", "cv/index.html", "engineering-tools/index.html", "projects/index.html", ...slugs.map(s => `projects/${s}/index.html`)];
 
 test("every page loads the same motion files at the same version", async () => {
-  const pages = await Promise.all(["index.html", ...inner].map(read)), kit = await Promise.all(["assets/motion.js", "assets/inner.js"].map(read));
+  const pages = await Promise.all(["index.html", ...inner].map(read)), kit = await Promise.all(["assets/motion.js", "assets/inner.js", "assets/map.js"].map(read));
   for (const file of ["motion.css", "cross.js"]) { const v = new Set(pages.map(p => p.match(new RegExp(`/assets/${file.replace(".", "\\.")}\\?v=\\d+`))?.[0])); assert.equal(v.size, 1, file); assert.ok(![...v].includes(undefined), file); }
   assert.equal(new Set(kit.map(k => k.match(/motion-kit\.js\?v=\d+/)[0])).size, 1);
   for (const p of pages.slice(1)) assert.match(p, /<script type="module" src="\/assets\/inner\.js\?v=\d+"><\/script>/);
@@ -25,4 +25,14 @@ test("calculator numbers stay in the browser until the visitor sends them", asyn
   assert.match(js, /sessionStorage\.setItem\("note"/); assert.match(js, /link\.href = "\/#contact"/);
   assert.match(home, /sessionStorage\.removeItem\("note"\)/);
   assert.match(page, /Nothing you type leaves your device unless you send it to me\./);
+});
+
+test("the night map only shows jobs that are written on the page, with photos that exist", async () => {
+  const [js, html] = await Promise.all(["assets/map.js", "index.html"].map(read));
+  const places = [...js.matchAll(/\{ name: "([^"]+)", x: (\d+), y: (\d+)[^\n]*?job: "([^"]+)"[^\n]*/g)];
+  assert.equal(places.length, 9);
+  for (const [line, name, x, y] of places) {
+    assert.ok(html.includes(name), name); assert.ok(x > 0 && x < 760 && y > 0 && y < 640, name);
+    const img = line.match(/img: "([^"]+)", alt: "([^"]{20,})"/); if (line.includes("img:")) assert.ok(img, name); if (img) assert.ok(html.includes(`/assets/work/${img[1]}.webp`), img[1]);
+  }
 });

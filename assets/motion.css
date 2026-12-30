@@ -84,6 +84,18 @@ main{position:relative}
   /* a line of current runs under the job you point at */
   .jobs li:after{content:"";position:absolute;left:0;bottom:-1px;width:100%;height:2px;background:var(--lamp);transform:scaleX(0);transform-origin:0 50%;transition:transform .7s var(--ease)}
   .jobs li:hover:after{transform:none}
+  /* the solar packages: a sun crosses the panel as it passes */
+  .packs{position:relative;overflow:hidden;isolation:isolate}
+  @supports(animation-timeline:view()){
+    .packs:before{content:"";position:absolute;z-index:-1;left:0;top:0;width:340px;height:340px;margin:-170px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.62),rgba(255,255,255,.26) 34%,rgba(255,255,255,0) 70%);animation:sun linear both;animation-timeline:view();animation-range:cover 8% cover 92%}
+    @keyframes sun{0%{left:-6%;top:120%}50%{left:50%;top:6%}100%{left:106%;top:120%}}
+  }
+  .stars span{display:inline-block;opacity:.18;transform:scale(.5)}
+  .stars.on span{opacity:1;transform:none;transition:opacity .25s calc(var(--i)*190ms),transform .6s calc(var(--i)*190ms) cubic-bezier(.3,1.7,.5,1)}
+  /* the sign at the foot of every page */
+  .sign{margin:0;padding:clamp(20px,3vw,48px) 0;overflow:hidden;text-align:center;font:650 min(12.4vw,190px)/1 Archivo,sans-serif;font-stretch:112%;letter-spacing:-.045em;white-space:nowrap;user-select:none;color:#1d4239}
+  .sign.on span{color:var(--yellow);animation:tube .9s calc(300ms + var(--n)*110ms) both}
+  @keyframes tube{0%{color:#1d4239;text-shadow:none}20%{color:var(--yellow)}32%{color:#4a5526}100%{color:var(--yellow);text-shadow:0 0 .32em rgba(245,183,0,.4)}}
   /* the form: each step slides in as you answer */
   .step:not([hidden]){animation:step .55s var(--ease)}
   @keyframes step{from{opacity:0;transform:translateX(28px)}}
@@ -92,7 +104,7 @@ main{position:relative}
 /* Paper never waits for an animation */
 @media print{
   .row-in,.lamp-in,.words-in .w>span,.read .w{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}
-  .cable,.dock,.pause{display:none!important}
+  .cable,.dock,.pause,.sign,.map{display:none!important}
 }
 
 /* Moving between pages. The picture you tap grows into the page it opens (names are set in cross.js). */
