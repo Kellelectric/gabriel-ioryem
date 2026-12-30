@@ -56,7 +56,7 @@ components:
 
 ## Overview
 
-The site is built on one moment every client in Abuja knows: the light goes. The homepage opens on a street at dusk. The visitor can cut the power and see one house stay on. Scrolling then runs through a single night, and each problem that night is one of Gabriel's disciplines at work. After sunrise the page is about the person, the work and the visitor's own backup.
+The site is built on one moment every client in Abuja knows: the light goes. The homepage opens on a street at dusk. The street is a computer model rendered to look like a photograph, and the page says it is a model. The visitor can cut the power and see one house stay on. Scrolling then runs through a single night, and each problem that night is one of Gabriel's disciplines at work. After sunrise the page is about the person, the work and the visitor's own backup.
 
 ## Colors
 
