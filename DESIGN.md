@@ -96,7 +96,7 @@ Buttons, navigation links and choices are pills. Photographs and panels have 24 
 One idea: the power coming on. `assets/motion.css` and `assets/motion.js` hold all of it, and the page is complete without them.
 
 - Cable: on wide screens one line runs down the left edge with the reader, lights a point at every heading and powers the message form at the end.
-- Lamps: pictures start dark and come on with a single flicker. Never repeat the flicker.
+- Lamps: pictures start slightly dim and brighten once, smoothly. Nothing on the site flashes or flickers: on a phone it reads as a fault.
 - Lists: the problems and the studies move on by themselves. They wait while pointed at or focused, stop on a choice, and always have a Pause button.
 - Opening: if the visitor does nothing for a few seconds the grid goes off once and comes back.
 - Between pages: the picture you tap grows into the study it opens (`assets/cross.js`). Browsers without support simply open the page.

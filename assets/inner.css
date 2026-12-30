@@ -10,9 +10,9 @@
 @media(prefers-reduced-motion:no-preference){
   :is(.study-top,.scene-top:not(.lost)) h1{animation:up 1.1s .1s var(--ease) both}
   :is(.study-top,.scene-top) h1+p{animation:in .9s .45s var(--ease) both}
-  /* 404: the title loses power once, then holds */
+  /* 404: the title dims once, gently, then holds */
   .lost h1{animation:brownout 2.4s .5s both}
-  @keyframes brownout{0%,100%{opacity:1}18%{opacity:.22}34%{opacity:.8}62%{opacity:.3}84%{opacity:1}}
+  @keyframes brownout{0%,100%{opacity:1}50%{opacity:.45}}
 
   /* how I'd go about it: the wire reaches one step after another */
   .wired>li{position:relative}
