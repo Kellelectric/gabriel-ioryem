@@ -9,6 +9,7 @@ env/bin/python get.py                        # about 750 MB of models and materi
 env/bin/python build.py                      # writes scene.blend
 env/bin/python render.py 0 tall 1 96         # chapter 0 to 5, tall or wide, scale, samples
 env/bin/python finish.py 0 tall ../../assets/house
+env/bin/python render.py 0 tall 1.4 72       # the sharp phone pictures: finish.py then writes r0.avif
 ```
 
 Every light belongs to a group (sky, street, own, rooms, gen, flash), so one render gives every state of a chapter: `finish.py` sets how bright each group is and saves the pictures and the depth map.

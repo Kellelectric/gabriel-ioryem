@@ -9,7 +9,8 @@ const night = document.querySelector(".night"), stage = night.querySelector(".st
 const chapters = [...night.querySelectorAll(".chapter")], copies = chapters.map(c => c.querySelector(".copy"));
 
 const times = [...document.querySelectorAll("[data-go]")];
-const shape = innerWidth / innerHeight < .9 ? "t" : "w";
+// r: phone pictures at full screen sharpness, t: lighter ones for browsers without AVIF and for small phones, w: wide screens
+const shape = innerWidth / innerHeight >= .9 ? "w" : still.currentSrc.endsWith(".avif") && (navigator.deviceMemory || 8) >= 4 ? "r" : "t";
 let sound = null;
 let scene = null, cut = false, current = 0, visible = true, lastStill = 0;
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -24,7 +25,7 @@ const position = () => {
   return 0;
 };
 
-const picture = src => { still.closest("picture").querySelector("source")?.remove(); still.src = src; };
+const picture = src => { still.closest("picture").querySelectorAll("source").forEach(s => s.remove()); still.src = src; };
 const paint = () => {
   current = position();
   chapters.forEach((c, i) => {
@@ -74,7 +75,7 @@ async function startScene() {
   if (navigator.connection?.saveData) { night.dataset.fallback = "1"; return; }
   try {
     const s = createHouse(canvas, { shape, still: reduced.matches }); await s.ready;
-    let dpr = Math.min(devicePixelRatio || 1, 2), width = 0, height = 0;
+    let dpr = Math.min(devicePixelRatio || 1, shape === "r" ? 3 : 2), width = 0, height = 0;
     const fit = () => { const r = stage.getBoundingClientRect(); if (!r.width || (r.width === width && Math.abs(r.height - height) < 1)) return; width = r.width; height = r.height; s.resize(width, height, dpr); };
     fit(); scene = s; s.onStrike = () => sound?.thunder(); s.setCut(cut); paint(); s.render(performance.now() / 1000);
     canvas.classList.add("on");

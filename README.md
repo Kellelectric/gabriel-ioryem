@@ -12,7 +12,7 @@ See `DESIGN.md`. In short: one night without power on an Abuja street, then dayl
 
 - `index.html`, `assets/home.css`, `assets/home.js`: the page, its styles and its behaviour
 - `assets/home-model.mjs`: the night's timeline and the backup planner arithmetic, kept separate so they can be tested
-- `assets/house.js` and `assets/house/`: the opening night on the homepage. The pictures are rendered in Blender (`src/house/`) and moved by one small shader, using a depth map for each. `w` is for wide screens and `t` for tall ones; `b` is the second state (power cut, rooms off, generator on, lightning) and `d` the depth map.
+- `assets/house.js` and `assets/house/`: the opening night on the homepage. The pictures are rendered in Blender (`src/house/`) and moved by one small shader, using a depth map for each. `w` is for wide screens, `r` for phones (AVIF, 1400 by 2660, enough for a 3x screen) and `t` for phones without AVIF; `b` is the second state (power cut, rooms off, generator on, lightning) and `d` the depth map.
 - `src/night.js`: the 3D street behind the studies and calculators, drawn with three.js. It is bundled to `assets/night.js`. Edit the source, then rebuild:
 
 ```bash
@@ -20,7 +20,7 @@ npm install --no-save three@0.188.0 esbuild
 npx esbuild src/night.js --banner:js="/* Includes three.js r188, MIT License, Copyright 2010-2026 three.js authors */" --bundle --minify --format=esm --legal-comments=none --outfile=assets/night.js
 ```
 
-- `assets/home-sound.js`: the optional sound, made in the browser. Off until the visitor taps "Turn sound on".
+- `assets/home-sound.js`: the optional sound, made in the browser. Off until the visitor taps "Turn sound on". The sound and skip buttons are only shown on wide screens.
 - Reviews are quoted word for word from Google and Trustpilot, as shown on kellelectricals.com/testimonials. Keep the name and source with each one.
 - After changing `home.css`, `home.js`, `house.js` or `night.js`, raise the `?v=` number where it is linked, so returning visitors get the new file.
 - The first picture shows at once and the others load behind it. With data saver on or without WebGL, the pictures change as still pictures.
@@ -32,7 +32,7 @@ npx esbuild src/night.js --banner:js="/* Includes three.js r188, MIT License, Co
 - `assets/study.css`, `assets/directory.css`, `assets/tools.css`, `assets/notfound.css`, `assets/cv.css`: page types
 - `assets/scene.js`: puts a live 3D scene over the picture in any element with `data-scene`. Visitors can drag to look around. The picture stays with data saver on or without 3D support, and nothing moves by itself for visitors who prefer reduced motion.
 - `assets/scenes.js`: the scenes themselves (camera, extra objects, moving parts, how far a visitor may turn), including the calculators' bench. It needs no build step.
-- `assets/studies/`: the still picture for each scene (`<name>.webp` 2000 wide, `<name>-900.webp`) and, for studies, `<name>-close.webp` (1800 by 860, the camera is in `CLOSE` in `scenes.js`) and `<name>-share.jpg` (1200 by 630, shown when the link is shared). Retake them if a scene changes: draw it with `createNight(canvas, { still: true, shot })` and save the canvas.
+- `assets/studies/`: the still picture for each scene (`<name>.webp` 2000 wide, `<name>-900.webp`) and, for studies, `<name>-tall.webp` (900 by 1300, the cards on phones), `<name>-close.webp` (1800 by 860, the camera is in `CLOSE` in `scenes.js`) and `<name>-share.jpg` (1200 by 630, shown when the link is shared). Retake them if a scene changes: draw it with `createNight(canvas, { still: true, shot })` and save the canvas.
 - After changing `night.js`, `scenes.js`, `scene.js` or a stylesheet, raise its `?v=` number wherever it is linked.
 - `assets/fonts/archivo.woff2`: self-hosted, SIL Open Font License. three.js is MIT licensed.
 

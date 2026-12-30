@@ -12,10 +12,13 @@ def make(k,tint):
   col=np.array(L['hc']) if 'hc' in L else np.median(x[int(H*.02):][s[int(H*.02):]].reshape(-1,3),0) if s.mean()>.01 else np.array([.004,.007,.011])
   y=agx(bloom(haze(x,z,col,L['hz'],.9)*L['ex'],.05)); m=y.mean(-1,keepdims=True); y=np.clip(m+(y-m)*1.1,0,1)
   b=cv2.GaussianBlur(y,(0,0),1.0); return np.clip(y+(y-b)*.35,0,1)
-s={'tall':'t','wide':'w'}[f]
-def save(y,p,q): Image.fromarray((y*255+.5).astype(np.uint8)).save(p,quality=q,method=6)
+s={'tall':'t','wide':'w'}[f]; e='.webp'
+if W>1100 and f=='tall': s='r'; e='.avif' # the full sharpness pictures for phones; their depth maps are the t ones
+def save(y,p,q):
+  i=Image.fromarray((y*255+.5).astype(np.uint8)); p=p.replace('.webp',e); i.save(p,quality=62,speed=3,subsampling='4:2:0') if e=='.avif' else i.save(p,quality=q,method=6)
 save(make(L['a'],L.get('tint',(1,1,1))),f'{O}/{s}{n}.webp',71 if n==5 else 74)
 if 'b' in L: save(make(L['b'],L.get('tb',L.get('tint',(1,1,1)))),f'{O}/{s}{n}b.webp',74)
+if s=='r': sys.exit()
 i=np.where(z>2500,0,1/np.maximum(z,.1)); hi=np.percentile(i,96); d=np.clip(i/hi,0,1)**.8; d=cv2.dilate(d.astype(np.float32),np.ones((5,5))); d=cv2.GaussianBlur(cv2.medianBlur((d*255).astype(np.uint8),5),(0,0),2.2)
 k=next(q for q in c if 'Index' in q); leaf=cv2.GaussianBlur((c[k]>.5).astype(np.float32),(0,0),2.5)
 m=np.stack([d/255.,leaf,d/255.],-1); m=cv2.resize(m.astype(np.float32),(W//2,H//2),interpolation=cv2.INTER_AREA); save(np.clip(m,0,1),f'{O}/{s}{n}d.webp',80)

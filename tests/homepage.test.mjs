@@ -32,14 +32,15 @@ test("the power switch is a real toggle and its answer is announced", () => {
 });
 
 test("the first picture comes first and the moving scene starts after the page", async () => {
-  for (const shape of ["w", "t"]) assert.match(html, new RegExp(`rel="preload" href="/assets/house/${shape}0\\.webp"`));
+  for (const file of ["w0.webp", "r0.avif"]) assert.ok(html.includes(`rel="preload" href="/assets/house/${file}"`), file);
+  assert.match(html, /type="image\/avif" srcset="\/assets\/house\/r0\.avif"><source media="[^"]+" srcset="\/assets\/house\/t0\.webp">/, "phones without AVIF still get a tall picture");
   assert.match(js, /addEventListener\("load", startScene\)/, "the scene never blocks the page");
   assert.match(js, /saveData/, "data saver keeps the pictures");
   const { files } = await import("../assets/house.js");
-  for (const shape of ["w", "t"]) {
+  for (const shape of ["w", "t", "r"]) {
     let total = 0;
     for (let n = 0; n < 6; n++) for (const f of new Set(files(shape, n))) { const { size } = await stat(new URL(".." + f, import.meta.url)); total += size; assert.ok(size < 190000, f); }
-    assert.ok(total < 1500000, `one visitor downloads one shape: ${shape} is ${total}`);
+    assert.ok(total < 1700000, `one visitor downloads one shape: ${shape} is ${total}`);
   }
 });
 

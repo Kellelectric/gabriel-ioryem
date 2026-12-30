@@ -1,7 +1,7 @@
 // The opening night, shown from pictures rendered in Blender. Each picture comes with a depth map, so the view shifts as the
 // reader moves, leaves stir and rain falls. No library: one rectangle and one shader. See README for how the pictures are made.
 const VARIANT = { 0: "b", 2: "b", 3: "b", 4: "b" }; // 0 power cut, 2 empty rooms off, 3 generator running, 4 lightning
-export const files = (shape, n) => [`/assets/house/${shape}${n}.webp`, `/assets/house/${shape}${n}${VARIANT[n] || ""}.webp`, `/assets/house/${shape}${n}d.webp`];
+export const files = (shape, n) => { const p = "/assets/house/" + shape + n, e = shape === "r" ? ".avif" : ".webp"; return [p + e, p + (VARIANT[n] || "") + e, `/assets/house/${shape === "r" ? "t" : shape}${n}d.webp`]; };
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 
@@ -52,7 +52,7 @@ export function createHouse(canvas, { shape = "w", still = false } = {}) {
     render(now) {
       if (!sets[0]) return; const dt = Math.min(.05, now - last || .016); last = now;
       const c = Math.min(4, Math.floor(chapter)), from = nearest(c), to = nearest(c + 1), u = from === to ? 0 : chapter - c;
-      const goal = cut || chapter > .3 ? 1 : 0; power = still ? goal : goal ? Math.min(1, power + dt / 1.1) : Math.max(0, power - dt / .7);
+      const goal = cut || chapter > .3 ? 1 : 0; power = still ? goal : goal ? Math.min(1, power + dt / 1.5) : Math.max(0, power - dt / 1.3);
       const wet = smooth(3.55, 3.95, chapter) * (1 - smooth(4.15, 4.5, chapter)); let flash = 0;
       if (wet > .5 && !still) { storm += dt; const t = storm % 8, turn = Math.floor(storm / 8) + 1; flash = t < 1 ? 0 : smooth(1, 1.09, t) * Math.exp(-Math.max(0, t - 1.09) * 1.9); if (t > 1.05 && struck !== turn) { struck = turn; onStrike(); } } else { storm = struck = 0; flash = still ? wet * .8 : 0; }
       const variant = n => n === 0 ? power : n === 2 ? smooth(1.75, 2.12, chapter) : n === 3 ? smooth(2.82, 3.05, chapter) : n === 4 ? -1 : 0;
