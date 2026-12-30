@@ -1,5 +1,5 @@
 // Homepage behaviour: the night scene, the backup planner and the message form.
-import { createHouse, files } from "/assets/house.js?v=1";
+import { createHouse, files } from "/assets/house.js?v=2";
 import { MOMENTS, momentAt, planFor } from "/assets/home-model.mjs?v=2";
 
 const $ = id => document.getElementById(id);
@@ -74,7 +74,7 @@ paint();
 async function startScene() {
   if (navigator.connection?.saveData) { night.dataset.fallback = "1"; return; }
   try {
-    const s = createHouse(canvas, { shape, still: reduced.matches }); await s.ready;
+    const s = createHouse(canvas, { shape, still: reduced.matches, flights: !/2g|3g/.test(navigator.connection?.effectiveType || "") }); await s.ready;
     let dpr = Math.min(devicePixelRatio || 1, shape === "r" ? 3 : 2), width = 0, height = 0;
     const fit = () => { const r = stage.getBoundingClientRect(); if (!r.width || (r.width === width && Math.abs(r.height - height) < 1)) return; width = r.width; height = r.height; s.resize(width, height, dpr); };
     fit(); scene = s; s.onStrike = () => sound?.thunder(); s.setCut(cut); paint(); s.render(performance.now() / 1000);

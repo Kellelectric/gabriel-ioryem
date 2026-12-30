@@ -12,7 +12,7 @@ See `DESIGN.md`. In short: one night without power on an Abuja street, then dayl
 
 - `index.html`, `assets/home.css`, `assets/home.js`: the page, its styles and its behaviour
 - `assets/home-model.mjs`: the night's timeline and the backup planner arithmetic, kept separate so they can be tested
-- `assets/house.js` and `assets/house/`: the opening night on the homepage. The pictures are rendered in Blender (`src/house/`) and moved by one small shader, using a depth map for each. `w` is for wide screens, `r` for phones (AVIF, 1400 by 2660, enough for a 3x screen) and `t` for phones without AVIF; `b` is the second state (power cut, rooms off, generator on, lightning) and `d` the depth map.
+- `assets/house.js` and `assets/house/`: the opening night on the homepage. The pictures are rendered in Blender (`src/house/`) and moved by one small shader, using a depth map for each. `w` is for wide screens, `r` for phones (AVIF, 1400 by 2660, enough for a 3x screen) and `t` for phones without AVIF; `b` is the second state (power cut, rooms off, generator on, lightning) and `d` the depth map. `fly-*.bin` holds the frames the camera flies through between two stops (`t` for phones, `w` for wide screens). Cars, rain, exhaust and the path of the lightning are drawn by the shader.
 - `src/night.js`: the 3D street behind the studies and calculators, drawn with three.js. It is bundled to `assets/night.js`. Edit the source, then rebuild:
 
 ```bash
