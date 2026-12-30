@@ -10,6 +10,7 @@ def end(ch):  # every chapter as it stands when the reader is there: rooms alrea
 def small(c, W):
     c = {k: v for k, v in c.items() if any(q in k for q in ('Combined_', 'Denoising Normal', 'Denoising Albedo', 'Depth'))}; H0, W0 = next(iter(c.values())).shape
     if W0 == W: return c
+    assert W0 > W*1.05, f'finish at the rendered width, {W0}: stretching the noise stops the denoiser'
     H = round(H0*W/W0); return {k: cv2.resize(v, (W, H), interpolation=cv2.INTER_NEAREST if 'Depth' in k else cv2.INTER_AREA) for k, v in c.items()}
 import dev
 def save_depth(d, y, al, path):

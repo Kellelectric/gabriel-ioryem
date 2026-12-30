@@ -41,7 +41,7 @@ vec4 find(sampler2D d,float k,mat4 M,vec4 l,vec3 D){ float top=min(sqrt(k)*1.02,
   for(int i=0;i<=STEPS;i++){ w=mix(top,low,float(i)/float(STEPS)); s=seen(M,l,C[3].xyz+D/(w*w)); float m=texture2D(d,s.xy).r*sqrt(k); e=m-sqrt(1./s.z);
     if(abs(e)<miss){ miss=abs(e); best=w; } if(e>=0.&&e<(top-low)/float(STEPS)*1.6+.004){ best=w; break; } }
   float z=1./(best*best); for(int i=0;i<4;i++){ s=seen(M,l,C[3].xyz+D*z); z=clamp(z*mix(1.,far(d,s.xy,k)/s.z,.85),.3,1700.); }
-  s=seen(M,l,C[3].xyz+D*z); e=abs(far(d,s.xy,k)/s.z-1.); vec2 o=max(-s.xy,s.xy-1.); return vec4(s.xy,z,exp(-e*24.)*(1.-smoothstep(0.,.012,max(o.x,o.y)))); }
+  s=seen(M,l,C[3].xyz+D*z); e=abs(far(d,s.xy,k)/s.z-1.); vec2 o=max(-s.xy,s.xy-1.); return vec4(s.xy,z,exp(-e*24.)*(1.-smoothstep(-.1,0.,max(o.x,o.y))*.985)*(1.-smoothstep(0.,.02,max(o.x,o.y)))); }
 float drops(vec2 p,float k,float speed){ p.x+=p.y*.07; p*=vec2(k,k*.055); p.y+=time*speed; vec2 i=floor(p); float r=h(i); p.y+=r*7.; i=floor(p); r=h(i+3.1); vec2 f=fract(p); return step(.72,r)*smoothstep(.07,.0,abs(f.x-.5-(r-.86)*2.))*smoothstep(0.,.5,f.y)*smoothstep(1.,.7,f.y); }
 // one car: its beams light what they fall on, then the body, then the lamps themselves
 void drive(inout vec3 c,vec3 D,vec3 X,float z,vec2 q,float x,float way,float lane,vec3 paint){
@@ -77,7 +77,10 @@ export function createHouse(canvas, { shape = "w", still = false, flights = true
   const part = (type, text) => { const s = gl.createShader(type); gl.shaderSource(s, text); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
   const program = gl.createProgram(); gl.attachShader(program, part(gl.VERTEX_SHADER, "attribute vec2 p; varying vec2 v; void main(){ v=vec2(p.x*.5+.5,.5-p.y*.5); gl_Position=vec4(p,0.,1.); }")); gl.attachShader(program, part(gl.FRAGMENT_SHADER, FRAGMENT));
   gl.linkProgram(program); if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error("shader link"); gl.useProgram(program);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); const at = gl.getAttribLocation(program, "p"); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
+  // moving views are drawn at the size of the flight frames and then enlarged, so a phone with a dense screen keeps up
+  const enlarge = gl.createProgram(); gl.attachShader(enlarge, part(gl.VERTEX_SHADER, "attribute vec2 p; varying vec2 v; void main(){ v=p*.5+.5; gl_Position=vec4(p,0.,1.); }")); gl.attachShader(enlarge, part(gl.FRAGMENT_SHADER, "precision mediump float; uniform sampler2D t; varying vec2 v; void main(){ gl_FragColor=vec4(texture2D(t,v).rgb,1.); }"));
+  gl.bindAttribLocation(enlarge, 0, "p"); gl.bindAttribLocation(program, 0, "p"); gl.linkProgram(enlarge); gl.linkProgram(program); gl.useProgram(program);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   const where = {}, U = n => where[n] ??= gl.getUniformLocation(program, n), one = (n, x) => gl.uniform1f(U(n), x);
   ["a", "a2", "ad", "fa", "da", "fb", "db", "car"].forEach((n, i) => gl.uniform1i(U(n), i));
 
@@ -118,17 +121,19 @@ export function createHouse(canvas, { shape = "w", still = false, flights = true
     for (let n = 1; n < 6; n++) { await load(n).catch(() => {}); if (moving && n < 5) await loadTrip(n).catch(() => {}); }
   };
 
+  const buffer = gl.createFramebuffer(), page = gl.createTexture(); let bw = 0, bh = 0;
   let W = 1, H = 1, chapter = 0, cut = false, power = 0, last = 0, storm = 0, struck = 0, dimmed = -9, mx = 0, my = 0, px = 0, py = 0, onStrike = () => {};
   const bind = (slot, t) => { gl.activeTexture(gl.TEXTURE0 + slot); gl.bindTexture(gl.TEXTURE_2D, t || blank); };
   const place = (name, c) => { gl.uniformMatrix4fv(U(name), false, [...c.r, 0, ...c.u, 0, ...c.f, 0, ...c.p, 1]); gl.uniform4f(U(name + "l"), ...c.l); };
   const nearest = n => { while (n > 0 && !sets[n]) n--; return n; };
-  return {
+  const self = {
     ready, rest, get trips() { return trips; },
-    resize(w, h, dpr) { W = Math.round(w * dpr); H = Math.round(h * dpr); canvas.width = W; canvas.height = H; gl.viewport(0, 0, W, H); },
+    resize(w, h, dpr) { W = Math.round(w * dpr); H = Math.round(h * dpr); canvas.width = W; canvas.height = H; gl.viewport(0, 0, W, H); if (last) self.render(last); }, // a new size clears the canvas: fill it again before anyone sees it
     setChapter(x) { const was = chapter > .55; chapter = clamp(x, 0, 5); if (!was && chapter > .55 && chapter < 2 && !cut) dimmed = last; }, setCut(on) { if (on && !cut && chapter <= .55) dimmed = last; cut = on; }, point(x, y) { mx = x; my = y; },
     set onStrike(f) { onStrike = f; }, set onChange(f) { onChange = f; },
     get busy() { return power !== (cut ? 1 : 0); },
     render(now) {
+      now = Math.max(now, last);
       if (!sets[0]) return; const dt = clamp(now - last || .016, 0, .05); last = now;
       const c = Math.min(4, Math.floor(chapter)), u = chapter - c, stop = u < .5 ? c : c + 1, near = nearest(stop);
       power = still ? +cut : cut ? Math.min(1, power + dt / 1.5) : Math.max(0, power - dt / 1.3);
@@ -159,11 +164,20 @@ export function createHouse(canvas, { shape = "w", still = false, flights = true
       one("stars", still ? 0 : smooth(.86, 1, chapter) * (1 - smooth(3.5, 3.8, chapter))); one("gen", still ? 0 : smooth(2.6, 2.95, chapter) * (1 - smooth(4.1, 4.5, chapter))); one("lamps", 1 - .93 * smooth(4.3, 4.9, chapter));
       const drive = (speed, start, way) => carTexture === blank || still ? 999 : ((now * speed + start) % 230 - 115) * way; gl.uniform4f(U("cars"), drive(11, 62, 1), drive(9.5, 150, -1), 0, 0);
       gl.uniform3fv(U("rod"), [[-7.45, 13.6, 5.5], [-7.5, 7.7, 5.5], [-7.62, 6.9, 4.62], [-7.6, .3, 4.62], [-8.6, .3, 6.4]].flatMap(x => project(cam, x)));
-      const other = !pair && u > 0 && u < 1 && !still ? nearest(stop === c ? c + 1 : c) : near; gl.drawArrays(gl.TRIANGLES, 0, 3);
+      const other = !pair && u > 0 && u < 1 && !still ? nearest(stop === c ? c + 1 : c) : near; 
+      const light = pair && Math.min(u, 1 - u) > .02 ? Math.min(1, (shape === "w" ? 1280 : 860) / W) : 1;
+      if (light < .95) {
+        const w = Math.round(W * light), h = Math.round(H * light); gl.activeTexture(gl.TEXTURE7);
+        if (w !== bw || h !== bh) { upload(new ImageData(1, 1), { into: page, clear: true }); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); bw = w; bh = h; gl.bindFramebuffer(gl.FRAMEBUFFER, buffer); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, page, 0); }
+        bind(7, carTexture); gl.bindFramebuffer(gl.FRAMEBUFFER, buffer); gl.viewport(0, 0, w, h); gl.uniform2f(U("size"), w, h); gl.drawArrays(gl.TRIANGLES, 0, 3);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.useProgram(enlarge); bind(0, page); gl.uniform1i(gl.getUniformLocation(enlarge, "t"), 0); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.useProgram(program); return;
+      }
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
       if (other !== near) { // this flight has not arrived yet: fade between the two stops instead
         const next = sets[other]; bind(0, next[0]); bind(1, next[1]); bind(2, next[2]); one("va", other === 0 ? power : other === 4 ? flash : 0);
         gl.enable(gl.BLEND); gl.blendColor(0, 0, 0, stop === c ? smooth(.2, .8, u) : 1 - smooth(.2, .8, u)); gl.blendFunc(gl.CONSTANT_ALPHA, gl.ONE_MINUS_CONSTANT_ALPHA); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disable(gl.BLEND);
       }
     }
   };
+  return self;
 }

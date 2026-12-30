@@ -15,8 +15,8 @@ env/bin/python render.py 0 tall 1.4 72       # the sharp phone pictures: finish.
 ## The flight between the stops
 
 ```bash
-env/bin/python fly.py tall 800 20 fr 0:16:2-14-2 1:16:2-14-2 2:16:2-14-2 3:20:2-18-2 4:16:2-14-2   # wide: 1280, into frw
-env/bin/python ffly.py tall fr fo 800 60          # finishes one frame per run; repeat until none is left
+env/bin/python fly.py tall 800 20 fr 0:16:2-14-2 1:16:2-14-2 2:16:2-14-2 3:20:2-18-2 4:16:2-14-2 2:16:7-15-2 3:20:1-5-2 4:16:1-15-2   # odd frames where the camera moves fastest; wide: 1280, into frw
+env/bin/python ffly.py tall fr fo 800 60          # finishes one frame per run; repeat until none is left (wide: 1272, the size actually rendered)
 env/bin/python ffly.py tall fr fo 800 60 0-0      # the two ends of each flight (0-0, 0-1 ... 4-1), from the chapter pictures
 env/bin/python pack.py tall fo ../../assets/house 40   # fly-t0.bin to fly-t4.bin
 env/bin/python carshot.py && env/bin/python carfin.py  # the passing car
