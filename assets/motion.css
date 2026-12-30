@@ -30,10 +30,10 @@ main{position:relative}
   .words-in .w>span{display:inline-block;transition:transform .85s calc(var(--i)*55ms) var(--ease)}
   .words-in:not(.on) .w{overflow:hidden}
   .words-in:not(.on) .w>span{transform:translateY(108%)}
-  /* pictures: dark until you arrive, then the light comes on with one flicker */
-  .lamp-in{filter:brightness(.12) saturate(.5)}
-  .lamp-in.on{filter:none;animation:strike 1.25s calc(var(--i,0)*150ms) both}
-  @keyframes strike{0%{filter:brightness(.12) saturate(.5)}14%{filter:brightness(1.12)}22%{filter:brightness(.3) saturate(.6)}36%{filter:brightness(.42) saturate(.7)}100%{filter:none}}
+  /* pictures: slightly dim until you arrive, then they brighten once, smoothly, with no flicker */
+  .lamp-in{filter:brightness(.55)}
+  .lamp-in.on{filter:none;animation:strike .9s calc(var(--i,0)*120ms) ease-out both}
+  @keyframes strike{from{filter:brightness(.55)}to{filter:brightness(1)}}
   /* rows arrive one after the other */
   .row-in{opacity:0;transform:translateY(26px)}
   .row-in.on{opacity:1;transform:none;transition:opacity .7s calc(var(--i)*90ms),transform .8s calc(var(--i)*90ms) var(--ease)}
@@ -95,7 +95,7 @@ main{position:relative}
   /* the sign at the foot of every page */
   .sign{margin:0;padding:clamp(20px,3vw,48px) 0;overflow:hidden;text-align:center;font:650 min(12.4vw,190px)/1 Archivo,sans-serif;font-stretch:112%;letter-spacing:-.045em;white-space:nowrap;user-select:none;color:#1d4239}
   .sign.on span{color:var(--yellow);animation:tube .9s calc(300ms + var(--n)*110ms) both}
-  @keyframes tube{0%{color:#1d4239;text-shadow:none}20%{color:var(--yellow)}32%{color:#4a5526}100%{color:var(--yellow);text-shadow:0 0 .32em rgba(245,183,0,.4)}}
+  @keyframes tube{0%{color:#1d4239;text-shadow:none}100%{color:var(--yellow);text-shadow:0 0 .32em rgba(245,183,0,.4)}}
   /* the form: each step slides in as you answer */
   .step:not([hidden]){animation:step .55s var(--ease)}
   @keyframes step{from{opacity:0;transform:translateX(28px)}}

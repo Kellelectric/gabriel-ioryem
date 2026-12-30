@@ -1,6 +1,6 @@
 // The night map in "Work we've done". A cable leaves the office in Gwarinpa and lights each place Kell Electricals has worked.
 // Everything it says is also written elsewhere on the page, so the page is complete without it.
-import { $, $$, auto, once, still } from "/assets/motion-kit.js?v=2";
+import { $, $$, auto, once, still } from "/assets/motion-kit.js?v=3";
 
 // x and y are the real positions (OpenStreetMap), north up, on a 760 by 640 drawing. "wire" runs from the place before it.
 export const PLACES = [
@@ -33,14 +33,16 @@ if (host) {
     now = i; const p = PLACES[i]; light(i);
     pins.forEach((b, n) => b.setAttribute("aria-pressed", String(n === i)));
     $$(".spark", box).forEach(s => s.classList.toggle("run", +s.dataset.i === i));
-    card.innerHTML = `<div class="map-job${p.img ? "" : " wordy"}">${p.img ? `<img src="/assets/work/${p.img}.webp" alt="${p.alt}">` : ""}<div><p class="where">${p.name}, ${p.year}</p><h4>${p.job}</h4><p>${p.text}</p></div><b class="tick"></b></div>`;
+    card.innerHTML = `<div class="map-job${p.img ? "" : " wordy"}">${p.img ? `<img src="/assets/work/${p.img}.webp" alt="${p.alt}" loading="lazy">` : ""}<div><p class="where">${p.name}, ${p.year}</p><h4>${p.job}</h4><p>${p.text}</p></div><b class="tick"></b></div>`;
   };
   pins.forEach((b, i) => b.addEventListener("click", () => show(i)));
   card.setAttribute("aria-live", "polite");
   if (still) { PLACES.forEach((_, i) => light(i)); show(0); }
   else {
     show(0); box.classList.add("asleep");
-    once(box, () => box.classList.remove("asleep"), "0px 0px -30% 0px");
+    // the photos are fetched before the map is reached, and the whole cable lights in about two seconds
+    once(box, () => PLACES.forEach(p => { if (p.img) new Image().src = `/assets/work/${p.img}.webp`; }), "0px 0px 300% 0px");
+    once(box, () => { box.classList.remove("asleep"); PLACES.forEach((_, i) => setTimeout(light, i * 200, i)); }, "0px 0px -20% 0px");
     auto(box, box, "map", () => show((now + 1) % PLACES.length), off => card.setAttribute("aria-live", off ? "polite" : "off"));
   }
 }

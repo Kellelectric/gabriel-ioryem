@@ -6,3 +6,15 @@
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 /engineering-tools/calculations.mjs
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/assets/fonts/*
+  ! Cache-Control
+  Cache-Control: public, max-age=2592000
+/assets/work/*
+  ! Cache-Control
+  Cache-Control: public, max-age=2592000
+/assets/studies/*
+  ! Cache-Control
+  Cache-Control: public, max-age=2592000
+/assets/night/*
+  ! Cache-Control
+  Cache-Control: public, max-age=2592000

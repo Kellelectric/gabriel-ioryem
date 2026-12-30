@@ -1,5 +1,5 @@
 // Motion and small automations for every page except the homepage. The pages are complete without this file.
-import { $, $$, auto, cable, count, dock, headings, hover, lamps, on, once, rows, sign, still, torch } from "/assets/motion-kit.js?v=2";
+import { $, $$, ahead, auto, cable, count, dock, headings, hover, lamps, on, once, rows, sign, still, torch } from "/assets/motion-kit.js?v=3";
 
 const study = $(".study"), tools = $$(".tool"), index = $(".project-grid"), sheet = $(".sheet");
 
@@ -20,6 +20,7 @@ tools.forEach(tool => {
   });
 });
 
+ahead();
 if (!still) {
   if (!sheet) { torch($$(".foot")); sign($(".foot")); }
 

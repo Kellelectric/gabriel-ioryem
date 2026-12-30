@@ -36,3 +36,20 @@ test("the night map only shows jobs that are written on the page, with photos th
     const img = line.match(/img: "([^"]+)", alt: "([^"]{20,})"/); if (line.includes("img:")) assert.ok(img, name); if (img) assert.ok(html.includes(`/assets/work/${img[1]}.webp`), img[1]);
   }
 });
+
+test("pictures and the name sign brighten once and never flicker", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const css = await readFile(new URL("../assets/motion.css", import.meta.url), "utf8");
+  for (const name of ["strike", "tube"]) {
+    const line = css.split("\n").find(l => l.includes(`@keyframes ${name}{`));
+    assert.equal(line.match(/(from|to|\d+%)\{/g).length, 2, `${name} must go straight from dim to lit`);
+  }
+});
+
+test("the map lights quickly and pictures are fetched ahead", async () => {
+  const [map, home, page, kit] = await Promise.all(["assets/map.js", "assets/motion.js", "assets/inner.js", "assets/motion-kit.js"].map(read));
+  const step = +map.match(/setTimeout\(light, i \* (\d+), i\)/)[1];
+  assert.ok(step * 9 <= 2000, "all places lit within about two seconds");
+  for (const js of [home, page]) assert.match(js, /^ahead\(\);$/m);
+  assert.match(kit, /img\[loading=lazy\]/);
+});
