@@ -1,4 +1,5 @@
 // Homepage behaviour: the night scene, the backup planner and the message form.
+import { createHouse, files } from "/assets/house.js?v=1";
 import { MOMENTS, momentAt, planFor } from "/assets/home-model.mjs?v=2";
 
 const $ = id => document.getElementById(id);
@@ -8,6 +9,7 @@ const night = document.querySelector(".night"), stage = night.querySelector(".st
 const chapters = [...night.querySelectorAll(".chapter")], copies = chapters.map(c => c.querySelector(".copy"));
 
 const times = [...document.querySelectorAll("[data-go]")];
+const shape = innerWidth / innerHeight < .9 ? "t" : "w";
 let sound = null;
 let scene = null, cut = false, current = 0, visible = true, lastStill = 0;
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -22,23 +24,24 @@ const position = () => {
   return 0;
 };
 
+const picture = src => { still.closest("picture").querySelector("source")?.remove(); still.src = src; };
 const paint = () => {
   current = position();
   chapters.forEach((c, i) => {
-    const o = Math.min(1, Math.max(0, 1.9 - Math.abs(current - i) * 4.4));
+    // words fade as they leave, before they can slide under the buttons at the top
+    const o = Math.min(1, Math.max(0, 1.9 - Math.abs(current - i) * 4.4)) * (1 - smooth(0, innerHeight * .2, -copies[i].getBoundingClientRect().top));
     copies[i].style.setProperty("--o", o.toFixed(3)); copies[i].classList.toggle("gone", o < .02 && !copies[i].contains(document.activeElement));
   });
   const m = momentAt(current, cut);
   $("clock").textContent = m.clock; $("source").textContent = m.source;
-  night.classList.toggle("dawn", current > 4.55);
   const end = night.getBoundingClientRect().bottom;
-  $("top").classList.toggle("solid", end < 70); $("top").classList.toggle("sunlit", current > 4.55); night.classList.toggle("past", end < innerHeight * .9);
+  $("top").classList.toggle("solid", end < 70); night.classList.toggle("past", end < innerHeight * .9);
   times.forEach((b, i) => i === Math.round(current) ? b.setAttribute("aria-current", "time") : b.removeAttribute("aria-current"));
   sound?.present(end > innerHeight * .35 && !document.hidden); sound?.update(current, cut || current > .55);
   if (scene) scene.setChapter(reduced.matches ? Math.round(current) : current);
   else {
     const n = Math.round(current);
-    if (n !== lastStill && night.dataset.fallback) { lastStill = n; still.closest("picture").querySelector("source")?.remove(); still.src = "/assets/night/" + n + ".webp?v=2"; }
+    if (n !== lastStill && night.dataset.fallback) { lastStill = n; picture(files(shape, n)[n === 3 ? 1 : 0]); }
   }
 };
 addEventListener("scroll", paint, { passive: true });
@@ -62,7 +65,7 @@ take.addEventListener("click", () => {
   night.classList.toggle("is-cut", cut);
   $("answer").textContent = cut ? "The street went dark. You didn’t." : "";
   scene?.setCut(cut);
-  if (!scene) { still.closest("picture").querySelector("source")?.remove(); still.src = cut ? "/assets/night/1.webp?v=2" : "/assets/night/0.webp?v=2"; }
+  if (!scene) picture(files(shape, 0)[cut ? 1 : 0]);
   paint();
 });
 paint();
@@ -70,10 +73,8 @@ paint();
 async function startScene() {
   if (navigator.connection?.saveData) { night.dataset.fallback = "1"; return; }
   try {
-    const small = innerWidth < 900 || matchMedia("(pointer: coarse)").matches || (navigator.deviceMemory || 8) < 4;
-    const { createNight } = await import("/assets/night.js?v=7");
-    const s = createNight(canvas, { lite: small, still: reduced.matches });
-    let dpr = Math.min(devicePixelRatio || 1, small ? 1.5 : 1.75), width = 0, height = 0;
+    const s = createHouse(canvas, { shape, still: reduced.matches }); await s.ready;
+    let dpr = Math.min(devicePixelRatio || 1, 2), width = 0, height = 0;
     const fit = () => { const r = stage.getBoundingClientRect(); if (!r.width || (r.width === width && Math.abs(r.height - height) < 1)) return; width = r.width; height = r.height; s.resize(width, height, dpr); };
     fit(); scene = s; s.onStrike = () => sound?.thunder(); s.setCut(cut); paint(); s.render(performance.now() / 1000);
     canvas.classList.add("on");
@@ -98,8 +99,9 @@ async function startScene() {
     };
     const wake = () => { until = performance.now() + (reduced.matches ? 60 : 900); if (!running) { running = true; prev = 0; requestAnimationFrame(loop); } };
     addEventListener("scroll", wake, { passive: true }); take.addEventListener("click", wake); document.addEventListener("visibilitychange", wake); wake();
+    s.onChange = () => { paint(); wake(); }; s.rest();
   } catch (error) {
-    console.info("3D scene unavailable, using pictures instead.", error.message);
+    console.info("Moving scene unavailable, using still pictures instead.", error.message);
     canvas.classList.remove("on"); scene = null; night.dataset.fallback = "1"; paint();
   }
 }

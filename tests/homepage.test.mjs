@@ -5,7 +5,7 @@ import { gzipSync } from "node:zlib";
 import { momentAt, officeAt, planFor } from "../assets/home-model.mjs";
 
 const read = path => readFile(new URL("../" + path, import.meta.url), "utf8");
-const html = await read("index.html"), css = await read("assets/home.css"), js = await read("assets/home.js"), scene = await read("assets/night.js");
+const html = await read("index.html"), css = await read("assets/home.css"), js = await read("assets/home.js"), scene = await read("assets/house.js");
 const gz = text => gzipSync(text, { level: 9 }).length;
 
 test("the headline, the name and the facts are plain text in the page", () => {
@@ -18,7 +18,7 @@ test("the headline, the name and the facts are plain text in the page", () => {
 test("project references name places without claiming scope", () => {
   for (const name of ["Paradise Phase 1", "Drol Apartments", "CBN Multipurpose Cooperative"]) assert.ok(html.includes(name));
   assert.equal((html.slice(html.indexOf('id="named"'), html.indexOf('id="approach"')).match(/<li><strong>[^<]+<\/strong> <span>[^<]+<\/span><p>[^<]{40,}<\/p><\/li>/g) || []).length, 3);
-  assert.match(html, /An illustrated night in a model building/, "the scene is labelled as an illustration");
+  assert.match(html, /The house is a computer model, not a client’s home/, "a picture this real must say what it is");
 });
 
 test("every in-page link has a target", () => {
@@ -31,16 +31,20 @@ test("the power switch is a real toggle and its answer is announced", () => {
   assert.match(js, /setAttribute\("aria-pressed", String\(cut\)\)/);
 });
 
-test("pictures come first and the 3D scene is loaded after the page", async () => {
-  assert.match(html, /rel="preload" href="\/assets\/night\/0\.webp(\?v=\d+)?"/);
-  assert.doesNotMatch(html, /night\.js/, "the scene never blocks the page");
-  assert.match(js, /await import\("\/assets\/night\.js\?v=\d+"\)/);
+test("the first picture comes first and the moving scene starts after the page", async () => {
+  for (const shape of ["w", "t"]) assert.match(html, new RegExp(`rel="preload" href="/assets/house/${shape}0\\.webp"`));
+  assert.match(js, /addEventListener\("load", startScene\)/, "the scene never blocks the page");
   assert.match(js, /saveData/, "data saver keeps the pictures");
-  for (const name of ["0", "0-tall", "1", "2", "3", "4", "5"]) assert.ok((await stat(new URL("../assets/night/" + name + ".webp", import.meta.url))).size < 80000, name);
+  const { files } = await import("../assets/house.js");
+  for (const shape of ["w", "t"]) {
+    let total = 0;
+    for (let n = 0; n < 6; n++) for (const f of new Set(files(shape, n))) { const { size } = await stat(new URL(".." + f, import.meta.url)); total += size; assert.ok(size < 190000, f); }
+    assert.ok(total < 1500000, `one visitor downloads one shape: ${shape} is ${total}`);
+  }
 });
 
 test("download budgets", () => {
-  assert.ok(gz(html) < 12000, "html"); assert.ok(gz(css) < 8000, "css"); assert.ok(gz(js) < 6000, "js"); assert.ok(gz(scene) < 180000, "scene");
+  assert.ok(gz(html) < 12000, "html"); assert.ok(gz(css) < 8000, "css"); assert.ok(gz(js) < 6000, "js"); assert.ok(gz(scene) < 5000, "scene");
 });
 
 test("reduced motion is respected by the styles and the scene", () => {

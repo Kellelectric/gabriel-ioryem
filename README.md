@@ -12,7 +12,8 @@ See `DESIGN.md`. In short: one night without power on an Abuja street, then dayl
 
 - `index.html`, `assets/home.css`, `assets/home.js`: the page, its styles and its behaviour
 - `assets/home-model.mjs`: the night's timeline and the backup planner arithmetic, kept separate so they can be tested
-- `src/night.js`: the 3D street, drawn with three.js. It is bundled to `assets/night.js`. Edit the source, then rebuild:
+- `assets/house.js` and `assets/house/`: the opening night on the homepage. The pictures are rendered in Blender (`src/house/`) and moved by one small shader, using a depth map for each. `w` is for wide screens and `t` for tall ones; `b` is the second state (power cut, rooms off, generator on, lightning) and `d` the depth map.
+- `src/night.js`: the 3D street behind the studies and calculators, drawn with three.js. It is bundled to `assets/night.js`. Edit the source, then rebuild:
 
 ```bash
 npm install --no-save three@0.188.0 esbuild
@@ -21,8 +22,8 @@ npx esbuild src/night.js --banner:js="/* Includes three.js r188, MIT License, Co
 
 - `assets/home-sound.js`: the optional sound, made in the browser. Off until the visitor taps "Turn sound on".
 - Reviews are quoted word for word from Google and Trustpilot, as shown on kellelectricals.com/testimonials. Keep the name and source with each one.
-- After changing `home.css`, `home.js` or `night.js`, raise the `?v=` number where it is linked, so returning visitors get the new file.
-- `assets/night/`: still pictures of each scene. They show first, and they stay for visitors with data saver on or without 3D support. Retake them if the scene changes.
+- After changing `home.css`, `home.js`, `house.js` or `night.js`, raise the `?v=` number where it is linked, so returning visitors get the new file.
+- The first picture shows at once and the others load behind it. With data saver on or without WebGL, the pictures change as still pictures.
 - The message form has no backend. It opens the visitor's own WhatsApp or email with the message filled in.
 
 ## Other pages
