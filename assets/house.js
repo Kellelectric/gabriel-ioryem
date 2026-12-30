@@ -24,8 +24,8 @@ const project = (c, x) => { const d = x.map((v, i) => v - c.p[i]), dot = v => v[
 
 const FRAGMENT = `precision highp float;
 #define STEPS 28
-uniform sampler2D a,a2,ad,fa,da,fb,db,car; uniform vec2 size; uniform vec4 fit; uniform vec2 shift; uniform float va,time,rain,wind,flash,fly,blend,gen,strike,stars,lamps; varying vec2 v;
-uniform mat4 C,A,B; uniform vec4 Cl,Al,Bl; uniform vec3 hi; uniform vec2 sharp; uniform vec4 cars; uniform vec3 rod[5];
+uniform sampler2D a,a2,ad,fa,da,fb,db,car; uniform vec2 size; uniform vec4 fit; uniform vec2 shift; uniform float va,time,rain,wind,flash,fly,blend,gen,strike,stars,lamps,dip,spark; varying vec2 v;
+uniform mat4 C,A,B; uniform vec4 Cl,Al,Bl; uniform vec3 hi; uniform vec2 sharp; uniform vec4 cars; uniform vec3 rod[5]; uniform vec4 arc;
 const vec2 MID=vec2(.5,.38);
 float h(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
 float n2(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }
@@ -60,6 +60,9 @@ void main(){
   vec3 X=C[3].xyz+D*z;
   if(stars>0.&&z>140.){ float l=dot(c,vec3(.33)), s=smoothstep(.58,.9,l); c*=1.+s*stars*.45*sin(time*(1.3+2.*h(floor(q*190.)))+40.*h(floor(q*190.)+7.)); }
   if(hi.z>.5){
+    // the moment the supply changes over: the house's own light, and what it throws outside, sags and comes back
+    if(dip>0.){ float warm=smoothstep(.03,.24,c.r-c.b)*(1.-smoothstep(12.,34.,length(X.xz-vec2(0.,3.))))*(1.-smoothstep(11.,15.,X.y)); float lit=smoothstep(.34,.6,dot(c,vec3(.33)))*step(max(abs(X.x),abs(X.z-1.)),12.); c*=1.-dip*max(warm,lit); }
+    if(spark>0.){ vec3 s=seen(C,Cl,arc.xyz); if(dot(arc.xyz-C[3].xyz,C[2].xyz)>1.){ vec2 g=(q-s.xy)*vec2(Cl.y,1.)*s.z*2.*Cl.x; float d=dot(g,g)*arc.w; c+=vec3(.75,.88,1.)*spark*(exp(-d*7.)*1.6+exp(-d*.22)*.45); } }
     if(cars.x<900.) drive(c,D,X,z,q,cars.x,1.,19.3,vec3(.8,.82,.86)); if(cars.y<900.) drive(c,D,X,z,q,cars.y,-1.,15.6,vec3(.32,.42,.6));
     if(gen>0.){ vec3 e=vec3(10.2,3.32,-3.28); float ez=dot(e-C[3].xyz,C[2].xyz); if(ez>1.&&ez<z+.4){ vec3 P=C[3].xyz+D*ez-e; vec2 g=vec2(dot(P,C[0].xyz),P.y); g.x-=g.y*.22; if(g.y>-.1&&g.y<4.5){ float w=.09+g.y*.3, f=n2(vec2(g.x*2.6,g.y*1.5-time*1.5))*.6+n2(vec2(g.x*6.,g.y*3.4-time*2.6)+4.)*.4; c=mix(c,vec3(.52,.50,.48)*(.5+.5*exp(-g.y*1.1)),gen*.8*exp(-g.x*g.x/(w*w))*smoothstep(-.1,.1,g.y)*exp(-g.y*.42)*smoothstep(.08,.55,f)); } } }
     if(strike>0.){ float s=0.,run=strike*6.9; vec2 k=vec2(Cl.y,1.); for(int i=0;i<4;i++){ vec3 m=rod[i],n=rod[i+1]; vec2 o=(q-m.xy)*k,l=(n.xy-m.xy)*k; float u=clamp(dot(o,l)/dot(l,l),0.,1.),d=length(o-l*u)*mix(m.z,n.z,u)*2.*Cl.x,at=run-float(i)-u; if(mix(m.z,n.z,u)<z+1.) s+=(exp(-d*d*90.)*1.2+exp(-d*d*4.)*.28)*smoothstep(0.,.12,at)*exp(-max(0.,at)*.55); }
@@ -115,14 +118,14 @@ export function createHouse(canvas, { shape = "w", still = false, flights = true
     for (let n = 1; n < 6; n++) { await load(n).catch(() => {}); if (moving && n < 5) await loadTrip(n).catch(() => {}); }
   };
 
-  let W = 1, H = 1, chapter = 0, cut = false, power = 0, last = 0, storm = 0, struck = 0, mx = 0, my = 0, px = 0, py = 0, onStrike = () => {};
+  let W = 1, H = 1, chapter = 0, cut = false, power = 0, last = 0, storm = 0, struck = 0, dimmed = -9, mx = 0, my = 0, px = 0, py = 0, onStrike = () => {};
   const bind = (slot, t) => { gl.activeTexture(gl.TEXTURE0 + slot); gl.bindTexture(gl.TEXTURE_2D, t || blank); };
   const place = (name, c) => { gl.uniformMatrix4fv(U(name), false, [...c.r, 0, ...c.u, 0, ...c.f, 0, ...c.p, 1]); gl.uniform4f(U(name + "l"), ...c.l); };
   const nearest = n => { while (n > 0 && !sets[n]) n--; return n; };
   return {
     ready, rest, get trips() { return trips; },
     resize(w, h, dpr) { W = Math.round(w * dpr); H = Math.round(h * dpr); canvas.width = W; canvas.height = H; gl.viewport(0, 0, W, H); },
-    setChapter(x) { chapter = clamp(x, 0, 5); }, setCut(on) { cut = on; }, point(x, y) { mx = x; my = y; },
+    setChapter(x) { const was = chapter > .55; chapter = clamp(x, 0, 5); if (!was && chapter > .55 && chapter < 2 && !cut) dimmed = last; }, setCut(on) { if (on && !cut && chapter <= .55) dimmed = last; cut = on; }, point(x, y) { mx = x; my = y; },
     set onStrike(f) { onStrike = f; }, set onChange(f) { onChange = f; },
     get busy() { return power !== (cut ? 1 : 0); },
     render(now) {
@@ -150,6 +153,9 @@ export function createHouse(canvas, { shape = "w", still = false, flights = true
       one("va", near === 0 ? power : near === 4 ? flash : 0); gl.uniform2f(U("size"), W, H); wide ? gl.uniform4f(U("fit"), 1, 1 - spare, 0, spare * .3) : gl.uniform4f(U("fit"), 1 - spare, 1, spare * .5, 0);
       gl.uniform2f(U("shift"), (sway * .0045 + px * .006) * calm, (py * .0035 + (still ? 0 : Math.sin(now * .17) * .0015)) * calm);
       one("time", still ? 1 : now % 1000); one("wind", still ? 0 : 1 + wet * 1.3); one("rain", still ? 0 : wet); one("flash", flash); one("strike", strike);
+      const since = now - dimmed, k = still || since > .5 ? 0 : [[0, 0], [.04, .74], [.12, .2], [.19, .55], [.42, 0], [.6, 0]].reduce((v, [t, d], i, all) => since >= t && all[i + 1] ? mix(d, all[i + 1][1], clamp((since - t) / (all[i + 1][0] - t))) : v, 0);
+      one("dip", k); shape === "w" ? gl.uniform4f(U("arc"), -31, 6.4, 23.4, 1) : gl.uniform4f(U("arc"), 9.5, 7.75, 22.6, 14); // the transformer, or on phones the line in front of the house
+       one("spark", still ? 0 : Math.max(0, 1 - since * 2.2) * (.7 + .3 * Math.sin(since * 70)));
       one("stars", still ? 0 : smooth(.86, 1, chapter) * (1 - smooth(3.5, 3.8, chapter))); one("gen", still ? 0 : smooth(2.6, 2.95, chapter) * (1 - smooth(4.1, 4.5, chapter))); one("lamps", 1 - .93 * smooth(4.3, 4.9, chapter));
       const drive = (speed, start, way) => carTexture === blank || still ? 999 : ((now * speed + start) % 230 - 115) * way; gl.uniform4f(U("cars"), drive(11, 62, 1), drive(9.5, 150, -1), 0, 0);
       gl.uniform3fv(U("rod"), [[-7.45, 13.6, 5.5], [-7.5, 7.7, 5.5], [-7.62, 6.9, 4.62], [-7.6, .3, 4.62], [-8.6, .3, 6.4]].flatMap(x => project(cam, x)));
