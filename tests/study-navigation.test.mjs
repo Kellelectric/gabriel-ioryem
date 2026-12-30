@@ -50,3 +50,12 @@ test("every study opens with its own picture and says it is drawn, not photograp
     for (const end of [".webp", "-900.webp", "-share.jpg"]) await access(new URL("../assets/studies/" + slug + end, import.meta.url));
   }
 });
+
+test("every study card has its photographic pictures, and both pages say they are models", async () => {
+  const { stat } = await import("node:fs/promises"), home = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(home, /These pictures are computer models/); assert.match(directory, /The pictures are computer models, not photos of clients’ sites/);
+  for (const slug of order) for (const end of ["-tall.webp", "-wide.webp"]) {
+    for (const page of [home, directory]) assert.ok(page.includes("/assets/cards/" + slug + end), slug);
+    assert.ok((await stat(new URL("../assets/cards/" + slug + end, import.meta.url))).size < 190000, slug + end);
+  }
+});

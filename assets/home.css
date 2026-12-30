@@ -214,7 +214,7 @@ details p+p{margin-top:12px}
 .slices li:is(:hover,:focus-within){flex:5!important}
 .slices a{position:relative;display:block;height:100%;overflow:hidden;border-radius:18px;background:var(--night);color:#fff;text-decoration:none}
 .slices picture{display:contents}
-.slices img{width:100%;height:100%;object-fit:cover;object-position:72% 50%}
+.slices img{width:100%;height:100%;object-fit:cover}
 .slices a:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,38,33,.92),rgba(14,38,33,.58) 55%,rgba(14,38,33,.12) 85%)}
 .slices li:first-child a:after{background:linear-gradient(0deg,rgba(14,38,33,.88),rgba(14,38,33,.1) 60%)}
 .slices span{position:absolute;z-index:1;left:50%;bottom:22px;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);font-size:16.5px;font-weight:600;line-height:1.1;white-space:nowrap}
@@ -319,7 +319,7 @@ form .fine{margin-top:18px;color:#46534c}
   .list img{position:static;height:56vw;margin:0 0 10px;border-radius:18px}
   .plan{padding-bottom:60vw!important}
   .plan-house{width:100%;-webkit-mask:linear-gradient(transparent,#000 34%);mask:linear-gradient(transparent,#000 34%)}
-  .slices img{object-position:50% 50%}
+  .slices img{object-position:50% 50%!important}
   .slices{overflow-x:auto;height:104vw;margin-inline:calc(var(--gut)*-1);padding:0 var(--gut);scroll-snap-type:x mandatory;scroll-padding:var(--gut);-webkit-overflow-scrolling:touch}
   .slices li,.slices li:first-child,.slices li:is(:hover,:focus-within){flex:0 0 72vw!important;scroll-snap-align:start}
   .slices span,.slices li:first-child span{left:20px;right:20px;bottom:20px;writing-mode:horizontal-tb;transform:none;font-size:23px;white-space:normal}
