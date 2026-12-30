@@ -10,7 +10,10 @@ export const tween = (ms, draw, done) => { let t0 = 0; const f = t => { t0 ||= t
 export const split = el => { const words = el.textContent.trim().split(/\s+/); el.replaceChildren(...words.flatMap((t, i) => { const w = document.createElement("span"), s = document.createElement("span"); w.className = "w"; s.textContent = t; w.style.setProperty("--i", i); w.append(s); return i ? [" ", w] : [w]; })); return $$(".w", el); };
 export const headings = els => { els.forEach(h => { split(h); h.classList.add("words-in"); }); once(els, on); return els; };
 export const rows = groups => { groups.forEach(g => [...g.children].forEach((e, i) => { e.classList.add("row-in"); e.style.setProperty("--i", i); })); once(groups, g => [...g.children].forEach(on)); };
-export const lamps = els => { els.forEach(e => e.classList.add("lamp-in")); once(els, on, "0px 0px -22% 0px"); };
+export const lamps = els => { els.forEach(e => e.classList.add("lamp-in")); once(els, on, "0px 0px -6% 0px"); };
+
+/** Fetches pictures about three screens before the reader reaches them, once the page itself has loaded. Browsers wait until much later on their own, and for a closed question until it opens. */
+export const ahead = () => { const go = () => $$("img[loading=lazy]").forEach(i => once(i.closest("details:not([open])") || i, () => { i.loading = "eager"; }, "0px 0px 300% 0px")); document.readyState === "complete" ? go() : addEventListener("load", go); };
 
 /** Counts a figure up to the value already on the page. */
 export const count = el => { const node = [...el.childNodes].find(n => n.nodeType === 3 && /\d/.test(n.data)); if (!node) return; const full = node.data, m = full.match(/[\d,]*\.?\d+/), end = +m[0].replace(/,/g, ""), dp = (m[0].split(".")[1] || "").length, commas = m[0].includes(","); tween(1500, k => { const v = end * (1 - (1 - k) ** 4); node.data = k === 1 ? full : full.replace(m[0], commas ? Math.round(v).toLocaleString("en") : v.toFixed(dp)); }); };

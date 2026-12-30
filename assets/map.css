@@ -10,7 +10,7 @@
 .wire.lit{stroke-dashoffset:0}
 .spark{stroke:#fff6d6;stroke-width:6;stroke-dasharray:1 100;opacity:0}
 .pin{position:absolute;display:grid;place-items:center;width:44px;height:44px;margin:-22px;padding:0;border:0;background:none;color:var(--on-dark);cursor:pointer}
-.pin i{width:15px;height:15px;border:3px solid #55756b;border-radius:50%;background:#081a16;transition:background .3s .6s,border-color .3s .6s,box-shadow .5s .6s}
+.pin i{width:15px;height:15px;border:3px solid #55756b;border-radius:50%;background:#081a16;transition:background .2s .25s,border-color .2s .25s,box-shadow .3s .25s}
 .pin.lit i{border-color:var(--lamp);background:var(--lamp);box-shadow:0 0 26px 7px rgba(245,183,0,.42)}
 .pin[aria-pressed=true] i{box-shadow:0 0 0 6px rgba(245,183,0,.3),0 0 44px 14px rgba(245,183,0,.6)}
 .pin span{position:absolute;left:39px;top:50%;padding:3px 8px;border-radius:8px;background:rgba(8,26,22,.8);font:600 15.5px/1.25 var(--head);white-space:nowrap;transform:translateY(-50%)}
@@ -37,14 +37,14 @@
   .pin i{width:12px;height:12px}
 }
 @media(prefers-reduced-motion:no-preference){
-  .wire{transition:stroke-dashoffset .9s cubic-bezier(.5,0,.2,1)}
-  .home.lit{transition-delay:.8s}
+  .wire{transition:stroke-dashoffset .4s cubic-bezier(.5,0,.2,1)}
+  .home.lit{transition-delay:.3s}
   .spark.run{animation:spark 1.6s linear 3}
   @keyframes spark{from{stroke-dashoffset:0;opacity:1}to{stroke-dashoffset:-100;opacity:1}}
-  .map-job{animation:in .55s var(--ease)}
-  .auto .tick{animation:timer 5s linear both}
+  .map-job{animation:in .3s var(--ease)}
+  .auto .tick{animation:timer 4s linear both}
   .auto.held .tick{animation-play-state:paused}
-  .map-in{transition:filter 1.2s}
+  .map-in{transition:filter .4s}
   .map-in.asleep{filter:brightness(.35)}
 }
 /* jobs without a photo are set in large type */

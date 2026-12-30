@@ -1,7 +1,9 @@
 // Homepage motion and small automations. The page is complete without this file.
 import { officeAt } from "/assets/home-model.mjs?v=2";
 
-import { $, $$, auto, cable, count, dock, headings, hover, lamps, on, once, rows, sign, split, still, torch, tween, clamp } from "/assets/motion-kit.js?v=2";
+import { $, $$, ahead, auto, cable, count, dock, headings, hover, lamps, on, once, rows, sign, split, still, torch, tween, clamp } from "/assets/motion-kit.js?v=3";
+
+ahead();
 
 /* Is the office open right now, in Abuja? */
 const office = $("#office"), sayOffice = () => { const o = officeAt(new Date()); office.textContent = o.text; office.classList.toggle("open", o.open); office.hidden = false; };

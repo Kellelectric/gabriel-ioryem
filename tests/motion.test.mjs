@@ -45,3 +45,11 @@ test("pictures and the name sign brighten once and never flicker", async () => {
     assert.equal(line.match(/(from|to|\d+%)\{/g).length, 2, `${name} must go straight from dim to lit`);
   }
 });
+
+test("the map lights quickly and pictures are fetched ahead", async () => {
+  const [map, home, page, kit] = await Promise.all(["assets/map.js", "assets/motion.js", "assets/inner.js", "assets/motion-kit.js"].map(read));
+  const step = +map.match(/setTimeout\(light, i \* (\d+), i\)/)[1];
+  assert.ok(step * 9 <= 2000, "all places lit within about two seconds");
+  for (const js of [home, page]) assert.match(js, /^ahead\(\);$/m);
+  assert.match(kit, /img\[loading=lazy\]/);
+});
