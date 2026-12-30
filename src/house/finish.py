@@ -2,7 +2,7 @@
 import sys,cv2; from dev import *
 n=int(sys.argv[1]); f=sys.argv[2]; O=sys.argv[3]; c,g=groups(f'out/{n}-{f}.exr'); z=zed(c); H,W=z.shape
 L={0:dict(a=dict(sky=1,own=5,rooms=5,street=2.6),b=dict(sky=.42,own=5,rooms=5,street=0),hz=900,ex=2.1,tint=(1.1,.95,.86),tb=(.72,.92,1.15)),
-   1:dict(a=dict(sky=1.15,own=2.6,rooms=2.6,street=0),hz=420,hc=(.006,.0105,.0165),ex=6),
+   1:dict(a=dict(sky=1.15,own=2.6,rooms=2.6,street=.006),hz=420,hc=(.006,.0105,.0165),ex=6),
    2:dict(a=dict(sky=1,own=.8,rooms=.8,street=0),b=dict(sky=1,own=.8,rooms=.03,street=0),hz=600,ex=6),
    3:dict(a=dict(sky=1.1,own=.9,rooms=.03,street=0,gen=0),b=dict(sky=1.1,own=.9,rooms=.03,street=0,gen=2.2),hz=600,ex=7),
    4:dict(a=dict(sky=.8,own=1,rooms=.03,street=0,gen=0,flash=0),b=dict(sky=.8,own=1,rooms=.03,street=0,gen=0,flash=.06),hz=600,ex=5.5),

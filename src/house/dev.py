@@ -18,7 +18,9 @@ def agx(x):
   x=np.maximum(x,0); l=(x@np.array([.2126,.7152,.0722],np.float32))[...,None]; x=np.maximum(x,0)**1.18; x=l**1.18+1.3*(x-l**1.18)
   x=x@np.array([[1.19687900512017,-.0528968517574562,-.0529716355144438],[-.0980208811401368,1.15190312990417,-.0980434501171241],[-.0990297440797205,-.0989611768448433,1.15107367264116]],np.float32); return np.clip(x,0,1)
 def haze(x,z,col,dist,top=1):
-  f=1-np.exp(-np.maximum(z-30,0)/dist); f=np.where(z>2500,0,f).astype(np.float32); import cv2; m=cv2.medianBlur((f*255).astype(np.uint8),5).astype(np.float32)/255; f=cv2.GaussianBlur(m,(0,0),.9)[...,None]*top; return x*(1-f)+np.array(col,np.float32)*f
+  import cv2; sky=z>2500; f=(1-np.exp(-np.maximum(z-30,0)/dist)).astype(np.float32); f[sky]=0
+  rim=cv2.dilate(f*(z>200),np.ones((5,5),np.uint8)); f=np.where(sky,rim,np.minimum(f,cv2.dilate(cv2.medianBlur((f*255).astype(np.uint8),3).astype(np.float32)/255,np.ones((3,3),np.uint8))))
+  f=cv2.GaussianBlur(f.astype(np.float32),(0,0),.6)[...,None]*top; return x*(1-f)+np.array(col,np.float32)*f
 def bloom(x,amt=.06):
   import cv2
   H=x.shape[0]; b=np.minimum(np.maximum(x-1.2,0),14); return x+amt*sum(cv2.GaussianBlur(b,(0,0),H*q)*w for q,w in((.003,.9),(.009,.7),(.026,.6)))
