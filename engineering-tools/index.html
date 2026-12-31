@@ -47,12 +47,12 @@
   <main id="main-content">
     <div class="bench">
       <div class="bench-view">
-        <div class="scene" data-scene="bench"><img src="/assets/studies/bench.webp?v=2" srcset="/assets/studies/bench-900.webp?v=2 900w, /assets/studies/bench.webp?v=2 1600w" sizes="(max-width:900px) 100vw, 55vw" width="1600" height="1280" alt="A clamp meter around a cable between a supply board and a load, with the current on its screen" fetchpriority="high"></div>
+        <div class="scene" data-bench><img src="/assets/bench/still.webp" width="1600" height="1280" alt="A clamp meter closed round a brown cable in front of a distribution board, reading 24.15 amps" fetchpriority="high"></div>
         <p class="bench-note" id="bench-note">Change a number and watch it here.</p>
       </div>
       <div class="bench-side">
         <h1>Check the numbers yourself</h1>
-        <p class="hero-copy">Four quick calculators for the early questions: how much current, how much voltage drop, how many panels, how much battery. Change a figure and the scene changes with it. Nothing you type leaves your device unless you send it to me.</p>
+        <p class="hero-copy">Four quick calculators for the early questions: how much current, how much voltage drop, how many panels, how much battery. Change a figure and the picture changes with it. Nothing you type leaves your device unless you send it to me.</p>
         <p class="hero-copy">They show the size of a job. They don’t choose your cables, breakers or inverter. That needs a look at the actual site.</p>
         <section class="tool" data-station="0" aria-labelledby="current-title">
         <div class="tool-head"><div><h2 id="current-title">Load current estimate</h2><p class="tool-sub">Estimate steady-state current from useful load output power, voltage, power factor and efficiency.</p></div></div>
@@ -127,9 +127,9 @@
 </footer>
   <script type="module">
     import { estimateLoadCurrent, estimateVoltageDrop, estimatePvArrayKwp, estimateBatteryCapacityKwh } from "./calculations.mjs";
-    import { ready } from "/assets/scene.js?v=4";
+    import { mount, panels, modules, MOST } from "/assets/bench.js?v=1";
     (() => {
-      const now = {}; // what the 3D bench shows
+      const now = {}; // what the picture shows
       const byId = id => document.getElementById(id);
       const inputs = Array.from(document.querySelectorAll(".fields input, .fields select"));
       const read = id => Number(byId(id).value);
@@ -209,19 +209,20 @@
       let view = null, station = 0;
       const whole = n => n.toLocaleString("en"), count = (n, one, many) => "about " + whole(n) + " " + (n === 1 ? one : many);
       const notes = [
-        () => fmt(now.amps) + " A through the cable. It’s drawn thicker as the current rises.",
+        () => fmt(now.amps) + " A through the cable. More current needs a thicker cable.",
         () => { const left = Math.max(0, now.volts - now.drop); return fmt(left) + " V left at the far end. The lamp dims as the drop grows."; },
-        () => { const n = Math.max(1, Math.ceil(now.kwp / .45 - 1e-9)); return "That’s " + count(n, "panel", "panels") + " if each one is 450 W." + (n > 60 ? " The scene stops at 60." : ""); },
-        () => { const n = Math.max(1, Math.ceil(now.kwh / 5 - 1e-9)); return "That’s " + count(n, "battery module", "battery modules") + " if each one holds 5 kWh." + (n > 64 ? " The scene stops at 64." : ""); }
+        () => { const n = panels(now.kwp); return "That’s " + count(n, "panel", "panels") + " if each one is 450 W." + (n > MOST.solar ? " The picture stops at " + MOST.solar + "." : ""); },
+        () => { const n = modules(now.kwh); return "That’s " + count(n, "battery module", "battery modules") + " if each one holds 5 kWh." + (n > MOST.battery ? " The picture stops at " + MOST.battery + "." : ""); }
       ];
-      const show = () => { byId("bench-note").textContent = notes[station](); if (view) { Object.assign(view.shot.now, now); view.shot.station = station; view.shot.apply(); view.wake(); } };
+      const show = () => { byId("bench-note").textContent = notes[station](); if (view) view.set(station, now); };
       const update = () => {updateCurrent();updateDrop();updatePv();updateBattery();show();};
       const tools = [...document.querySelectorAll(".tool")], go = tool => { const n = +tool.dataset.station; if (n !== station) { station = n; show(); } };
       tools.forEach(tool => tool.addEventListener("focusin", () => go(tool)));
       // the bench follows whichever calculator is in the middle of the screen, unless one is being typed into
       const follow = new IntersectionObserver(list => { if (document.activeElement?.closest(".tool")) return; const seen = list.find(e => e.isIntersecting); if (seen) go(seen.target); }, { rootMargin: matchMedia("(max-width:900px)").matches ? "-68% 0px -22% 0px" : "-45% 0px -45% 0px" });
       tools.forEach(tool => follow.observe(tool));
-      ready.then(([mounted]) => { view = mounted; show(); });
+      const begin = () => mount(document.querySelector("[data-bench]")).then(mounted => { view = mounted; show(); });
+      document.readyState === "complete" ? begin() : addEventListener("load", begin);
       inputs.forEach(el=>el.addEventListener("input",update));
       inputs.forEach(el=>el.addEventListener("change",update));
       update();
