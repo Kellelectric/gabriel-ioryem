@@ -85,7 +85,7 @@ Buttons, navigation links and choices are pills. Photographs and panels have 24 
 - Slices: ten narrow windows onto the studies. The one you point at opens. On phones they swipe.
 - Before and after: one photograph slides over another. It is a range input, so it also works from the keyboard.
 - Wire: one line runs through the steps and lights up as you scroll.
-- Closer look: every study has a second camera (CLOSE in `assets/scenes.js`) used for one full-width picture.
+- Closer look: every study has a second camera (the `c` pictures in `src/house/hero.sh`) used for one full-width picture.
 - Planner: each appliance is a pill that lights up yellow when chosen.
 - Fees: hairline rows with the price on the right, then one yellow panel for the solar packages. Prices always match the company website.
 - Form: four short steps with a progress line, and a green panel that builds the summary. All steps show when scripts are off.
@@ -119,6 +119,6 @@ One idea: the power coming on. `assets/motion.css` and `assets/motion.js` hold a
 
 ## Inner pages
 
-Studies open with a full-width picture taken inside the same 3D street, with the title set over its dark side. On phones the picture sits above the title. The index is a run of pictures in rounded frames, with two sizes taking turns and the title on each picture. Pictures are always described as drawn. No small labels above headings and no numbered cards.
+Studies open with a full-width photographic picture of a computer model. It starts in the dark and its power comes on, with the title set over its dark side. On phones the picture sits above the title. The index is a run of pictures in rounded frames, with two sizes taking turns and the title on each picture. Pictures are always described as computer models. No small labels above headings and no numbered cards.
 
-Every page has a live scene, and each one shows something about its subject: a breaker that keeps tripping, a camera that sweeps the gate, a motor that turns, charge moving along a cable. On the calculators page the objects are the answer: the meter, the lamp, the panels and the batteries follow the numbers.
+Every page has a living picture, and each one shows something about its subject: floors lighting up, a storm passing over a protected house, an electric car on charge. On the calculators page the objects are the answer: the meter, the lamp, the panels and the batteries follow the numbers.

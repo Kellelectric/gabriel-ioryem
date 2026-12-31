@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { access, readFile, readdir, stat } from "node:fs/promises";
-import { bench } from "../assets/scenes.js";
+import { MOST, cable, frame, glow, modules, panels, short, unproject } from "../assets/bench.js";
 import { LIFE } from "../assets/photo.js";
 
 const root = new URL("../", import.meta.url), read = path => readFile(new URL(path, root), "utf8");
@@ -17,21 +17,28 @@ for (const [path, name] of pages) test("moving picture with a still one behind i
   for (const f of files) assert.ok((await stat(new URL("." + f, root))).size < 260000, f);
 });
 
-test("every page asks for the same version of the moving picture and 3D files", async () => {
+test("every page asks for the same version of the moving picture", async () => {
   const html = await Promise.all(pages.map(([p]) => read(p))); assert.equal(versions(html, "photo").size, 1);
-  const tools = [await read("engineering-tools/index.html"), await read("assets/scene.js")]; for (const f of ["scene", "scenes", "night"]) assert.equal(versions(tools, f).size, 1, f);
 });
 
-test("the calculators keep their bench, with a picture behind it", async () => {
-  assert.match(await read("engineering-tools/index.html"), /data-scene="bench"[^>]*><img src="\/assets\/studies\/bench\.webp\?v=\d+"[^>]*alt="[^"]{20,}"/);
-  for (const end of [".webp", "-900.webp"]) await access(new URL("assets/studies/bench" + end, root));
-  Object.assign(bench.now, { kwp: 4, kwh: 11.11 }); assert.equal(bench.panels(), 9); assert.equal(bench.modules(), 3);
-  Object.assign(bench.now, { kwp: .9, kwh: 10 }); assert.equal(bench.panels(), 2); assert.equal(bench.modules(), 2);
+test("the calculators' picture follows the numbers", async () => {
+  const html = await read("engineering-tools/index.html"); assert.match(html, /data-bench><img src="\/assets\/bench\/still\.webp"[^>]*alt="[^"]{20,}"/); assert.match(html, /assets\/bench\.js\?v=\d+/);
+  assert.equal(panels(4), 9); assert.equal(modules(11.11), 3); assert.equal(panels(.9), 2); assert.equal(modules(10), 2); assert.equal(panels(.01), 1);
+  assert.deepEqual([24, 63, 400].map(cable), [0, 1, 2]); assert.equal(glow(0, 230), 1); assert.ok(glow(5.52, 230) > .9); assert.ok(glow(60, 230) < .4); assert.equal(glow(300, 230), 0);
+  assert.deepEqual([5.519, 224.48, 1234.5, 250000].map(short), ["5.52", "224.5", "1,235", "250k"]);
+});
+
+test("each screen reads its figures the right way round, and every count has a view", async () => {
+  const { DATA } = await import("../assets/bench/data.js");
+  for (const k of Object.values(DATA.screens)) { const m = unproject(k), at = ([x, y]) => { const w = m[2] * x + m[5] * y + m[8]; return [(m[0] * x + m[3] * y + m[6]) / w, (m[1] * x + m[4] * y + m[7]) / w]; };
+    [[0, 0], [1, 0], [1, 1], [0, 1]].forEach((want, i) => at(k[i]).forEach((v, j) => assert.ok(Math.abs(v - want[j]) < 1e-6))); }
+  for (const [name, most] of Object.entries(MOST)) { assert.equal(DATA.boxes[name].length, most); for (const box of DATA.boxes[name]) { const [x, y, z] = frame(box, .86, 1); assert.ok(z > .4 && z <= 1 && x - .43 * z > -1e-9 && x + .43 * z < 1 + 1e-9 && y - z / 2 > -1e-9 && y + z / 2 < 1 + 1e-9); } }
+  let bytes = 0; for (const f of await readdir(new URL("assets/bench/", root))) bytes += (await stat(new URL("assets/bench/" + f, root))).size; assert.ok(bytes < 2600000, "pictures are " + bytes);
 });
 
 test("moving pictures respect reduced motion and data saver", async () => {
   const js = await read("assets/photo.js"); assert.match(js, /if \(reduced\.matches\) return plain\(\)/); assert.match(js, /saveData/);
-  assert.match(await read("assets/scene.js"), /still: reduced\.matches/);
+  const bench = await read("assets/bench.js"); assert.match(bench, /still = reduced\.matches/); assert.match(bench, /saveData/);
 });
 
 test("every study has a closer picture that moves as the page passes it", async () => {

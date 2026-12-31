@@ -10,7 +10,7 @@ def rgb(c,n):
 def denoise(x,al,no):
   H,W,_=x.shape; d=oidn.NewDevice(); oidn.CommitDevice(d); f=oidn.NewFilter(d,'RT'); o=np.zeros_like(x)
   for n,b in(('color',x),('albedo',al),('normal',no),('output',o)): oidn.SetSharedFilterImage(f,n,b,oidn.FORMAT_FLOAT3,W,H)
-  import ctypes; lib=vars(oidn)['__lib_oidn']; lib.oidnSetFilter1b.argtypes=[ctypes.c_void_p,ctypes.c_char_p,ctypes.c_bool]; lib.oidnSetFilter1b(f,b'hdr',True); oidn.CommitFilter(f); oidn.ExecuteFilter(f); e=oidn.GetDeviceError(d); e and print(e); return o
+  import ctypes; lib=vars(oidn)['__lib_oidn']; lib.oidnSetFilter1b.argtypes=[ctypes.c_void_p,ctypes.c_char_p,ctypes.c_bool]; lib.oidnSetFilter1b(f,b'hdr',True); oidn.CommitFilter(f); oidn.ExecuteFilter(f); e=oidn.GetDeviceError(d); e and print('denoiser',e); oidn.ReleaseFilter(f); oidn.ReleaseDevice(d); return o
 def agx(x):
   x=x@np.array([[.842479062253094,.0423282422610123,.0423756549057051],[.0784335999999992,.878468636469772,.0784336],[.0792237451477643,.0791661274605434,.879142973793104]],np.float32)
   x=(np.clip(np.log2(np.maximum(x,1e-10)),-12.47393,4.026069)+12.47393)/16.5; a=x*x; b=a*a
