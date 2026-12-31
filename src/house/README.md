@@ -1,7 +1,7 @@
 # The house on the homepage
 
 The opening night is a computer model, rendered in Blender 5.3 with Cycles. It is not a client's home, and the page says so.
-The trees, furniture, materials and skies come from [Poly Haven](https://polyhaven.com) (CC0). The house, street, generator, solar panels and palms are built by `build.py`.
+The trees, furniture, materials and skies come from [Poly Haven](https://polyhaven.com) (CC0). The house, street, generator, solar panels and palms are built by `build.py`. The two cars are other people's work and must stay credited on the pages that show them: "Mercedes E Class W212" by better_peter (https://sketchfab.com/3d-models/119c5e10733142b197aa53b86f6aeb04) and "Audi e-Tron GT" by gbarzu (https://sketchfab.com/3d-models/a48a8c4ac4474c47b8ddf5bba754db40), both CC BY 4.0. Their files are not kept here.
 
 ```bash
 python -m venv env && env/bin/pip install bpy==5.3.1 numpy pillow opencv-python-headless OpenEXR oidn
@@ -19,7 +19,7 @@ env/bin/python fly.py tall 800 20 fr 0:16:2-14-2 1:16:2-14-2 2:16:2-14-2 3:20:2-
 env/bin/python ffly.py tall fr fo 800 60          # finishes one frame per run; repeat until none is left (wide: 1272, the size actually rendered)
 env/bin/python ffly.py tall fr fo 800 60 0-0      # the two ends of each flight (0-0, 0-1 ... 4-1), from the chapter pictures
 env/bin/python pack.py tall fo ../../assets/house 40   # fly-t0.bin to fly-t4.bin
-env/bin/python carshot.py && env/bin/python carfin.py  # the passing car
+env/bin/python carmesh.py w212.glb car.bin && gzip -9nc car.bin > ../../assets/house/car.bin  # the passing car
 ```
 
 Each `.bin` file starts with the length of a small JSON header, then holds every frame followed by its depth. The shader rebuilds the view between two frames from their depth, so the camera path in `cameraAt()` (`assets/house.js`) and in `fly.py` must stay the same.

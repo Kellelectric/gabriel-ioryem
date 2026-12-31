@@ -1,11 +1,11 @@
-// Puts a live 3D scene over the picture in any element with data-scene="<name in scenes.js>".
+// Puts the live 3D bench over the picture in the element with data-scene="bench". The other pages use photo.js.
 // The picture stays for visitors with data saver on, without 3D support, or without JavaScript.
-import { SHOTS, bench } from "/assets/scenes.js?v=3";
+import { bench } from "/assets/scenes.js?v=4";
 
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 export async function mount(host) {
-  const shot = host.dataset.scene === "bench" ? bench : SHOTS[host.dataset.scene];
-  if (!shot || navigator.connection?.saveData) return null;
+  const shot = bench;
+  if (navigator.connection?.saveData) return null;
   const canvas = document.createElement("canvas"); canvas.setAttribute("aria-hidden", "true");
   try {
     const small = innerWidth < 900 || matchMedia("(pointer: coarse)").matches || (navigator.deviceMemory || 8) < 4;

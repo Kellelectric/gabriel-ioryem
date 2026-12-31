@@ -43,12 +43,15 @@ vec4 find(sampler2D d,float k,mat4 M,vec4 l,vec3 D){ float top=min(sqrt(k)*1.02,
   float z=1./(best*best); for(int i=0;i<4;i++){ s=seen(M,l,C[3].xyz+D*z); z=clamp(z*mix(1.,far(d,s.xy,k)/s.z,.85),.3,1700.); }
   s=seen(M,l,C[3].xyz+D*z); e=abs(far(d,s.xy,k)/s.z-1.); vec2 o=max(-s.xy,s.xy-1.); return vec4(s.xy,z,exp(-e*24.)*(1.-smoothstep(-.1,0.,max(o.x,o.y))*.985)*(1.-smoothstep(0.,.02,max(o.x,o.y)))); }
 float drops(vec2 p,float k,float speed){ p.x+=p.y*.07; p*=vec2(k,k*.055); p.y+=time*speed; vec2 i=floor(p); float r=h(i); p.y+=r*7.; i=floor(p); r=h(i+3.1); vec2 f=fract(p); return step(.72,r)*smoothstep(.07,.0,abs(f.x-.5-(r-.86)*2.))*smoothstep(0.,.5,f.y)*smoothstep(1.,.7,f.y); }
-// one car: its beams light what they fall on, then the body, then the lamps themselves
-void drive(inout vec3 c,vec3 D,vec3 X,float z,vec2 q,float x,float way,float lane,vec3 paint){
-  if(abs(x)>95.) return; vec3 e=X-vec3(x+way*2.1,.62,lane); float al=e.x*way, w=length(e.yz*vec2(1.5,1.)), on=smoothstep(0.,.8,al)*exp(-w*w/(.5+al*al*.055))/(1.+al*al*.011);
-  c+=(c*2.6+.035)*vec3(1.,.9,.72)*on*lamps*.75; vec3 b=X-vec3(x-way*2.2,.6,lane); c+=(c*1.3+.02)*vec3(1.,.07,.03)*lamps*exp(-dot(b,b)*.5)*.38;
-  float t=(lane-C[3].z)/D.z; if(t>.5&&t<z){ vec3 P=C[3].xyz+D*t; vec2 u=vec2((P.x-x)*way/5.2+.5,1.-(P.y-.02)/1.72); if(u.x>0.&&u.x<1.&&u.y>0.&&u.y<1.){ vec4 k=texture2D(car,u); vec3 body=k.rgb*paint*mix(.3,1.1,1.-lamps); c=mix(c,body,smoothstep(.1,.75,k.a)*.96); } }
-  for(int i=0;i<2;i++){ bool front=i==0; vec3 s=seen(C,Cl,vec3(x+way*(front?2.12:-2.2),front?.64:.74,lane)); if(s.z<1.||s.z>z+1.5) continue; vec2 g=(q-s.xy)*vec2(Cl.y,1.)*s.z*2.*Cl.x; float r=dot(g,g); c+=lamps*(front?vec3(1.,.93,.78):vec3(1.,.06,.03))*(exp(-r*26.)*(front?1.1:.8)+exp(-r*2.4)*(front?.3:.16)); } }
+// one car: its shadow, its beams on what they fall on, the car itself (drawn beforehand into its own layer), then the glare of its lamps
+void drive(inout vec3 c,vec3 D,vec3 X,float z,vec2 q,float x,float way,float lane){
+  if(abs(x)>95.) return; vec3 o=X-vec3(x,0.,lane); if(o.y<.35){ vec2 s=max(abs(o.xz)-vec2(1.95,.6),0.); c*=1.-.86*exp(-dot(s,s)*7.)*smoothstep(.35,.1,o.y); }
+  vec3 e=o-vec3(way*2.1,.66,0.); float al=e.x*way, w=length(e.yz*vec2(1.5,1.)), on=smoothstep(0.,.8,al)*exp(-w*w/(.5+al*al*.055))/(1.+al*al*.011);
+  c+=(c*2.6+.035)*vec3(1.,.93,.78)*on*lamps*.75; vec3 b=o-vec3(-way*2.5,.6,0.); c+=(c*1.3+.02)*vec3(1.,.07,.03)*lamps*exp(-dot(b,b)*.5)*.38;
+  float t=(lane-C[3].z)/D.z; if(t>.5&&t<z+1.9){ vec3 P=C[3].xyz+D*t; if(abs(P.x-x)<3.6&&P.y>-3.&&P.y<4.){ vec4 k=texture2D(car,gl_FragCoord.xy/size); c=c*(1.-k.a)+k.rgb; } }
+  vec3 to=normalize(C[3].xyz-vec3(x,.66,lane)); float ahead=to.x*way;
+  for(int i=0;i<4;i++){ bool front=i<2; float side=(i==0||i==2)?.66:-.66, sees=smoothstep(-.12,.55,front?ahead:-ahead); vec3 s=seen(C,Cl,vec3(x+way*(front?2.2:-2.42),front?.68:.82,lane+side)); if(sees<=0.||s.z<1.||s.z>z+1.8) continue;
+    vec2 g=(q-s.xy)*vec2(Cl.y,1.)*s.z*2.*Cl.x; float r=dot(g,g); c+=lamps*sees*(front?vec3(1.,.95,.84):vec3(1.,.06,.03))*(exp(-r*60.)*(front?1.1:.35)+exp(-r*5.)*(front?.34:.13)+exp(-r*.9)*(front?.12:.04)); } }
 void main(){
   vec2 q=(v*fit.xy+fit.zw-MID)/1.035+MID; vec3 D=ray(q),c; float z;
   if(fly>0.){
@@ -63,7 +66,8 @@ void main(){
     // the moment the supply changes over: the house's own light, and what it throws outside, sags and comes back
     if(dip>0.){ float warm=smoothstep(.03,.24,c.r-c.b)*(1.-smoothstep(12.,34.,length(X.xz-vec2(0.,3.))))*(1.-smoothstep(11.,15.,X.y)); float lit=smoothstep(.34,.6,dot(c,vec3(.33)))*step(max(abs(X.x),abs(X.z-1.)),12.); c*=1.-dip*max(warm,lit); }
     if(spark>0.){ vec3 s=seen(C,Cl,arc.xyz); if(dot(arc.xyz-C[3].xyz,C[2].xyz)>1.){ vec2 g=(q-s.xy)*vec2(Cl.y,1.)*s.z*2.*Cl.x; float d=dot(g,g)*arc.w; c+=vec3(.75,.88,1.)*spark*(exp(-d*7.)*1.6+exp(-d*.22)*.45); } }
-    if(cars.x<900.) drive(c,D,X,z,q,cars.x,1.,19.3,vec3(.8,.82,.86)); if(cars.y<900.) drive(c,D,X,z,q,cars.y,-1.,15.6,vec3(.32,.42,.6));
+    float g=(.04-C[3].y)/D.y; vec3 Y=g>0.&&abs(g/z-1.)<.07?C[3].xyz+D*g:X; // the road is flat: take it from the camera, not from the coarser depth
+    if(cars.y<900.) drive(c,D,Y,z,q,cars.y,-1.,15.6); if(cars.x<900.) drive(c,D,Y,z,q,cars.x,1.,19.3);
     if(gen>0.){ vec3 e=vec3(10.2,3.32,-3.28); float ez=dot(e-C[3].xyz,C[2].xyz); if(ez>1.&&ez<z+.4){ vec3 P=C[3].xyz+D*ez-e; vec2 g=vec2(dot(P,C[0].xyz),P.y); g.x-=g.y*.22; if(g.y>-.1&&g.y<4.5){ float w=.09+g.y*.3, f=n2(vec2(g.x*2.6,g.y*1.5-time*1.5))*.6+n2(vec2(g.x*6.,g.y*3.4-time*2.6)+4.)*.4; c=mix(c,vec3(.52,.50,.48)*(.5+.5*exp(-g.y*1.1)),gen*.8*exp(-g.x*g.x/(w*w))*smoothstep(-.1,.1,g.y)*exp(-g.y*.42)*smoothstep(.08,.55,f)); } } }
     if(strike>0.){ float s=0.,run=strike*6.9; vec2 k=vec2(Cl.y,1.); for(int i=0;i<4;i++){ vec3 m=rod[i],n=rod[i+1]; vec2 o=(q-m.xy)*k,l=(n.xy-m.xy)*k; float u=clamp(dot(o,l)/dot(l,l),0.,1.),d=length(o-l*u)*mix(m.z,n.z,u)*2.*Cl.x,at=run-float(i)-u; if(mix(m.z,n.z,u)<z+1.) s+=(exp(-d*d*90.)*1.2+exp(-d*d*4.)*.28)*smoothstep(0.,.12,at)*exp(-max(0.,at)*.55); }
       c+=vec3(.55,.8,1.)*s; if(X.y<.7){ float r=length(X.xz-vec2(-8.6,6.4)); for(int j=0;j<3;j++){ float p=(strike-.5-float(j)*.28)/1.5; if(p>0.&&p<1.) c+=vec3(.4,1.,.7)*(1.-p)*.7*smoothstep(.22,.0,abs(r-.6-p*6.)); } } }
@@ -71,6 +75,25 @@ void main(){
   if(rain>0.){ vec2 p=gl_FragCoord.xy/size.y; float s=drops(p,46.,3.1)*.5+drops(p+3.7,78.,3.9)*.34+drops(p+9.1,120.,4.6)*.2; c+=s*rain*(vec3(.3,.36,.44)*(.35+flash*.9)+c*.35); }
   c+=(h(gl_FragCoord.xy*.013+fract(time))-.5)/120.; gl_FragColor=vec4(c,1.);
 }`;
+
+// The car itself is real geometry, so it is right from the street and from the air. Its paint and glass mirror the sky, the ground and the lit house.
+const CAR_V = `attribute vec3 at; attribute vec2 kind; attribute vec4 facing; attribute vec3 tint; uniform mat4 C; uniform vec4 Cl,fit; uniform vec4 car; varying vec3 n,w,t; varying vec2 k; varying float along;
+void main(){ vec3 p=at*3.2767, m=facing.xyz; float wheel=floor(facing.w*127.+.5); if(wheel>.5){ vec2 o=vec2(wheel<1.5?1.481:-1.384,.33), q=p.xy-o; float a=-car.w, s=sin(a), c=cos(a); p.xy=o+vec2(q.x*c-q.y*s,q.x*s+q.y*c); m.xy=vec2(m.x*c-m.y*s,m.x*s+m.y*c); }
+  along=p.x; p=vec3(p.x*car.y,p.y+.03,p.z*car.y); n=vec3(m.x*car.y,m.y,m.z*car.y); w=p+vec3(car.x,0.,car.z); t=tint; k=vec2(kind.x,floor(kind.y*255.+.5)); vec3 d=w-C[3].xyz; float z=dot(d,C[2].xyz);
+  vec2 q=vec2((dot(d,C[0].xyz)/Cl.x-2.*Cl.z*z)/Cl.y+z,z-dot(d,C[1].xyz)/Cl.x+2.*Cl.w*z)*.5; q=((q-vec2(.5,.38)*z)*1.035+vec2(.5,.38)*z-fit.zw*z)/fit.xy; gl_Position=vec4(q.x*2.-z,z-q.y*2.,(z*220.6-201.)/219.6,z); }`;
+const CAR_F = `precision highp float; varying vec3 n,w,t; varying vec2 k; varying float along; uniform mat4 C; uniform vec3 top,edge,sun,aim,paint; uniform float night,lamps;
+vec3 around(vec3 r){ vec3 c=mix(edge,top,smoothstep(0.,.55,r.y)); vec3 low=mix(edge*.16,vec3(.02),night); c=mix(low,c,smoothstep(-.06,.05,r.y)); float home=exp(-pow((r.y-.12)*5.,2.))*smoothstep(.1,.75,-r.z)*(.55+.45*sin(r.x*22.+w.x*.7)); return c+vec3(1.,.66,.30)*home*mix(.35,1.1,night)*(1.-step(.99,sun.x*1.01))+sun*pow(max(dot(r,aim),0.),260.)*3.; }
+void main(){ vec3 N=normalize(n), V=normalize(C[3].xyz-w); if(dot(N,V)<0.) N=-N; float a=k.x, f=pow(1.-max(dot(N,V),0.),5.), kind=k.y; vec3 R=reflect(-V,N), T=pow(t,vec3(2.2));
+  vec3 light=mix(edge*.22,mix(edge,top,.5+.5*N.y)*1.05,.5+.5*N.y)*a+sun*max(dot(N,aim),0.)*smoothstep(.25,.7,a)+vec3(1.,.62,.27)*max(-N.z*.8+.15,0.)*mix(.12,.34,night)*a, m=around(R)*mix(.25,1.,smoothstep(.1,.8,a)), c;
+  if(kind<.5) c=paint*light+m*(.055+.95*f)+paint*around(normalize(R+N*.6))*.35*a;
+  else if(kind<1.5) c=vec3(.006)*light+m*(.09+.91*f);
+  else if(kind<2.5) c=m*vec3(.80,.81,.82)*(.6+.4*f)*max(T.r*1.3,.25);
+  else if(kind<3.5) c=min(T,vec3(.05))*light+m*(.018+.3*f);
+  else if(kind<4.5){ bool rear=along<0.; c=T*light*.9+m*(.08+.9*f); float red=smoothstep(.12,.5,t.r-t.g); c+=lamps*(rear?vec3(1.,.05,.02)*red*1.5:vec3(1.,.96,.88)*smoothstep(.25,.8,t.g)*1.7); }
+  else if(kind<5.5) c=vec3(.018)*light+m*.012; else c=vec3(.5)*light+m*(.30+.6*f);
+  c=1.-exp(-c*mix(1.05,.8,smoothstep(.0,.3,edge.r-.2))); gl_FragColor=vec4(pow(c,vec3(.4545)),1.); }`;
+// the light at each stop: sky above, sky at the horizon, sun, and how much of the light is the house's own
+const SKY = [[[.30, .30, .42], [.86, .58, .40], [0, 0, 0], .35], [[.030, .055, .10], [.075, .095, .14], [0, 0, 0], 1], [[.026, .055, .105], [.05, .085, .13], [0, 0, 0], 1], [[.022, .045, .085], [.04, .07, .11], [0, 0, 0], 1], [[.05, .065, .08], [.10, .12, .14], [0, 0, 0], .9], [[.26, .38, .56], [.78, .64, .50], [1.5, 1.12, .74], 0]];
 
 export function createHouse(canvas, { shape = "w", still = false, flights = true } = {}) {
   const gl = canvas.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power" }); if (!gl) throw new Error("no WebGL");
@@ -80,13 +103,36 @@ export function createHouse(canvas, { shape = "w", still = false, flights = true
   // moving views are drawn at the size of the flight frames and then enlarged, so a phone with a dense screen keeps up
   const enlarge = gl.createProgram(); gl.attachShader(enlarge, part(gl.VERTEX_SHADER, "attribute vec2 p; varying vec2 v; void main(){ v=p*.5+.5; gl_Position=vec4(p,0.,1.); }")); gl.attachShader(enlarge, part(gl.FRAGMENT_SHADER, "precision mediump float; uniform sampler2D t; varying vec2 v; void main(){ gl_FragColor=vec4(texture2D(t,v).rgb,1.); }"));
   gl.bindAttribLocation(enlarge, 0, "p"); gl.bindAttribLocation(program, 0, "p"); gl.linkProgram(enlarge); gl.linkProgram(program); gl.useProgram(program);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  const quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   const where = {}, U = n => where[n] ??= gl.getUniformLocation(program, n), one = (n, x) => gl.uniform1f(U(n), x);
   ["a", "a2", "ad", "fa", "da", "fb", "db", "car"].forEach((n, i) => gl.uniform1i(U(n), i));
 
   const picture = src => new Promise((ok, no) => { const i = new Image(); i.decoding = "async"; i.onload = () => (i.decode ? i.decode() : Promise.resolve()).then(() => ok(i), () => ok(i)); i.onerror = () => no(new Error(src)); i.src = src; });
   const upload = (img, { exact = false, clear = false, into = null } = {}) => { const t = into || gl.createTexture(), k = clear ? gl.RGBA : gl.RGB, m = exact ? gl.NEAREST : gl.LINEAR; gl.activeTexture(gl.TEXTURE7); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, k, k, gl.UNSIGNED_BYTE, img); for (const [n, x] of [[gl.TEXTURE_MIN_FILTER, m], [gl.TEXTURE_MAG_FILTER, m], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, n, x); return t; };
-  const blank = upload(new ImageData(new Uint8ClampedArray(4), 1, 1), { clear: true }); let carTexture = blank;
+  const blank = upload(new ImageData(new Uint8ClampedArray(4), 1, 1), { clear: true }); 
+
+  /* the cars: one model drawn twice into a layer of its own, which the scene then puts behind or in front of things */
+  const layer = { texture: gl.createTexture(), frame: gl.createFramebuffer(), depth: gl.createRenderbuffer(), w: 0, h: 0 }; let car = null;
+  const loadCar = async () => {
+    const r = await fetch("/assets/house/car.bin"); if (!r.ok || !("DecompressionStream" in window)) return;
+    const buf = await new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer(), [verts, count] = new Uint32Array(buf, 0, 2), p = gl.createProgram();
+    gl.attachShader(p, part(gl.VERTEX_SHADER, CAR_V)); gl.attachShader(p, part(gl.FRAGMENT_SHADER, CAR_F)); ["at", "kind", "facing", "tint"].forEach((n, i) => gl.bindAttribLocation(p, i, n)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error("car");
+    const vb = gl.createBuffer(), ib = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(buf, 8, verts * 16), gl.STATIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint8Array(buf, 8 + verts * 16, count * 2), gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER, quad); const at = {}; car = { p, vb, count, u: n => at[n] ??= gl.getUniformLocation(p, n) }; onChange();
+  };
+  const drawCars = (cam, fit, c, u, lamps, places, W, H) => {
+    const w = Math.min(2400, Math.round(W * 1.5)), h = Math.round(H * w / W);
+    if (w !== layer.w || h !== layer.h) {
+      gl.activeTexture(gl.TEXTURE7); gl.bindTexture(gl.TEXTURE_2D, layer.texture); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); for (const [n, x] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, n, x);
+      gl.bindRenderbuffer(gl.RENDERBUFFER, layer.depth); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, w, h); gl.bindFramebuffer(gl.FRAMEBUFFER, layer.frame); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, layer.texture, 0); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, layer.depth); layer.w = w; layer.h = h;
+    }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, layer.frame); gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.useProgram(car.p); gl.enable(gl.DEPTH_TEST);
+    gl.bindBuffer(gl.ARRAY_BUFFER, car.vb); [[3, gl.SHORT, true, 0], [2, gl.UNSIGNED_BYTE, true, 6], [4, gl.BYTE, true, 8], [3, gl.UNSIGNED_BYTE, true, 12]].forEach(([n, type, norm, off], i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, type, norm, 16, off); });
+    const a = SKY[c], b = SKY[Math.min(5, c + 1)], k = smooth(0, 1, u), three = (n, i) => gl.uniform3fv(car.u(n), a[i].map((x, j) => mix(x, b[i][j], k)));
+    gl.uniformMatrix4fv(car.u("C"), false, [...cam.r, 0, ...cam.u, 0, ...cam.f, 0, ...cam.p, 1]); gl.uniform4f(car.u("Cl"), ...cam.l); gl.uniform4f(car.u("fit"), ...fit); three("top", 0); three("edge", 1); three("sun", 2); gl.uniform1f(car.u("night"), mix(a[3], b[3], k)); gl.uniform1f(car.u("lamps"), lamps); gl.uniform3f(car.u("aim"), .74, .42, .53);
+    places.forEach(([x, way, lane, paint]) => { if (Math.abs(x) > 95) return; gl.uniform3f(car.u("paint"), ...paint); gl.uniform4f(car.u("car"), x, way, lane, x * way / .33); gl.drawElements(gl.TRIANGLES, car.count, gl.UNSIGNED_SHORT, 0); });
+    gl.disable(gl.DEPTH_TEST); for (let i = 1; i < 4; i++) gl.disableVertexAttribArray(i); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.useProgram(program); gl.viewport(0, 0, W, H);
+  };
 
   /* the six stops */
   const sets = []; let ratio = 1, onChange = () => {};
@@ -117,7 +163,7 @@ export function createHouse(canvas, { shape = "w", still = false, flights = true
   const ready = load(0); // the rest follow one at a time, so the first picture and the page never wait for them
   const rest = async () => {
     await ready; const moving = flights && !still && "createImageBitmap" in window;
-    if (moving) { picture("/assets/house/car.webp").then(i => { carTexture = upload(i, { clear: true }); }, () => {}); await loadTrip(0).catch(() => {}); }
+    if (moving) { await loadTrip(0).catch(() => {}); loadCar().catch(() => {}); }
     for (let n = 1; n < 6; n++) { await load(n).catch(() => {}); if (moving && n < 5) await loadTrip(n).catch(() => {}); }
   };
 
@@ -154,24 +200,26 @@ export function createHouse(canvas, { shape = "w", still = false, flights = true
         const ok = depth && usable(depth) && (u === 0 || u === 1); if (ok) { show(depth); place("A", depth.cam); bind(4, depth.tex[1]); }
         gl.uniform3f(U("hi"), ok ? depth.hi : 1, 1, ok ? 1 : 0); one("fly", 0);
       }
-      place("C", cam); const set = sets[near]; bind(0, set[0]); bind(1, set[1]); bind(2, set[2]); bind(7, carTexture);
-      one("va", near === 0 ? power : near === 4 ? flash : 0); gl.uniform2f(U("size"), W, H); wide ? gl.uniform4f(U("fit"), 1, 1 - spare, 0, spare * .3) : gl.uniform4f(U("fit"), 1 - spare, 1, spare * .5, 0);
+      place("C", cam); const set = sets[near]; bind(0, set[0]); bind(1, set[1]); bind(2, set[2]); 
+      one("va", near === 0 ? power : near === 4 ? flash : 0); gl.uniform2f(U("size"), W, H); const fit = wide ? [1, 1 - spare, 0, spare * .3] : [1 - spare, 1, spare * .5, 0]; gl.uniform4f(U("fit"), ...fit);
       gl.uniform2f(U("shift"), (sway * .0045 + px * .006) * calm, (py * .0035 + (still ? 0 : Math.sin(now * .17) * .0015)) * calm);
       one("time", still ? 1 : now % 1000); one("wind", still ? 0 : 1 + wet * 1.3); one("rain", still ? 0 : wet); one("flash", flash); one("strike", strike);
       const since = now - dimmed, k = still || since > .5 ? 0 : [[0, 0], [.04, .74], [.12, .2], [.19, .55], [.42, 0], [.6, 0]].reduce((v, [t, d], i, all) => since >= t && all[i + 1] ? mix(d, all[i + 1][1], clamp((since - t) / (all[i + 1][0] - t))) : v, 0);
       one("dip", k); shape === "w" ? gl.uniform4f(U("arc"), -31, 6.4, 23.4, 1) : gl.uniform4f(U("arc"), 9.5, 7.75, 22.6, 14); // the transformer, or on phones the line in front of the house
        one("spark", still ? 0 : Math.max(0, 1 - since * 2.2) * (.7 + .3 * Math.sin(since * 70)));
-      one("stars", still ? 0 : smooth(.86, 1, chapter) * (1 - smooth(3.5, 3.8, chapter))); one("gen", still ? 0 : smooth(2.6, 2.95, chapter) * (1 - smooth(4.1, 4.5, chapter))); one("lamps", 1 - .93 * smooth(4.3, 4.9, chapter));
-      const drive = (speed, start, way) => carTexture === blank || still ? 999 : ((now * speed + start) % 230 - 115) * way; gl.uniform4f(U("cars"), drive(11, 62, 1), drive(9.5, 150, -1), 0, 0);
+      one("stars", still ? 0 : smooth(.86, 1, chapter) * (1 - smooth(3.5, 3.8, chapter))); one("gen", still ? 0 : smooth(2.6, 2.95, chapter) * (1 - smooth(4.1, 4.5, chapter))); const lamps = 1 - smooth(4.3, 4.9, chapter); one("lamps", lamps);
+      const drive = (speed, start, way) => !car || still ? 999 : ((now * speed + start) % 230 - 115) * way, near1 = drive(11, 62, 1), near2 = drive(9.5, 150, -1); gl.uniform4f(U("cars"), near1, near2, 0, 0);
       gl.uniform3fv(U("rod"), [[-7.45, 13.6, 5.5], [-7.5, 7.7, 5.5], [-7.62, 6.9, 4.62], [-7.6, .3, 4.62], [-8.6, .3, 6.4]].flatMap(x => project(cam, x)));
       const other = !pair && u > 0 && u < 1 && !still ? nearest(stop === c ? c + 1 : c) : near; 
       const light = pair && Math.min(u, 1 - u) > .02 ? Math.min(1, (shape === "w" ? 1280 : 860) / W) : 1;
+      if (near1 < 900) { drawCars(cam, fit, c, u, lamps, [[near1, 1, 19.3, [.42, .43, .45]], [near2, -1, 15.6, [.012, .014, .02]]], Math.round(W * light), Math.round(H * light)); gl.viewport(0, 0, W, H); }
       if (light < .95) {
         const w = Math.round(W * light), h = Math.round(H * light); gl.activeTexture(gl.TEXTURE7);
         if (w !== bw || h !== bh) { upload(new ImageData(1, 1), { into: page, clear: true }); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); bw = w; bh = h; gl.bindFramebuffer(gl.FRAMEBUFFER, buffer); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, page, 0); }
-        bind(7, carTexture); gl.bindFramebuffer(gl.FRAMEBUFFER, buffer); gl.viewport(0, 0, w, h); gl.uniform2f(U("size"), w, h); gl.drawArrays(gl.TRIANGLES, 0, 3);
+        bind(7, layer.w ? layer.texture : blank); gl.bindFramebuffer(gl.FRAMEBUFFER, buffer); gl.viewport(0, 0, w, h); gl.uniform2f(U("size"), w, h); gl.drawArrays(gl.TRIANGLES, 0, 3);
         gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.useProgram(enlarge); bind(0, page); gl.uniform1i(gl.getUniformLocation(enlarge, "t"), 0); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.useProgram(program); return;
       }
+      if (car) bind(7, layer.w ? layer.texture : blank);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       if (other !== near) { // this flight has not arrived yet: fade between the two stops instead
         const next = sets[other]; bind(0, next[0]); bind(1, next[1]); bind(2, next[2]); one("va", other === 0 ? power : other === 4 ? flash : 0);
