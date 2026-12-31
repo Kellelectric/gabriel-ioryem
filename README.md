@@ -30,12 +30,12 @@ npx esbuild src/night.js --banner:js="/* Includes three.js r188, MIT License, Co
 
 - `assets/site.css`: shared header, footer, tokens and buttons
 - `assets/study.css`, `assets/directory.css`, `assets/tools.css`, `assets/notfound.css`, `assets/cv.css`: page types
-- `assets/scene.js`: puts a live 3D scene over the picture in any element with `data-scene`. Visitors can drag to look around. The picture stays with data saver on or without 3D support, and nothing moves by itself for visitors who prefer reduced motion.
-- `assets/scenes.js`: the scenes themselves (camera, extra objects, moving parts, how far a visitor may turn), including the calculators' bench. It needs no build step.
+- `assets/photo.js`: brings the pictures on the studies, CV and 404 pages to life. Any element with `data-photo` gets a canvas over its picture that uses a depth map (`data-deep`) to move the view with scrolling, the pointer or a drag. With `data-lit` it also fades from the picture before the power comes on to the one after. `LIFE` at the top sets how the light arrives on each page. The still picture stays with data saver on, without WebGL, and for visitors who prefer reduced motion.
+- `assets/photo/`: for each study, `<name>.webp` (before the power comes on, 2000 by 1000), `<name>-900.webp` (1200 wide, for phones), `<name>-lit.webp`, `<name>-deep.webp`, `<name>-share.jpg` (1200 by 630, shown when the link is shared) and the closer picture `<name>-close`. Rendered by `src/house/hero.sh` and finished by `src/house/hero.py`.
+- `assets/scene.js` and `assets/scenes.js`: the calculators' 3D bench, which changes with the figures. `assets/studies/bench.webp` is the still picture behind it.
 - `assets/cards/`: the photographic pictures on the study cards, `-tall` (900 by 1300) for phones and `-wide` (1600 by 1000). Rendered in Blender with `src/house/cards.py` and `render.py`, then cut by `crop.py`.
 - `assets/calls/`: the pictures beside “What people call me about”, 1800 by 1130 and 1100 by 691 for phones. Rendered with `src/house/calls.py` and cut by `crop-calls.py`.
-- `assets/studies/`: the still picture for each scene (`<name>.webp` 2000 wide, `<name>-900.webp`) and, for studies, `<name>-close.webp` (1800 by 860, the camera is in `CLOSE` in `scenes.js`) and `<name>-share.jpg` (1200 by 630, shown when the link is shared). Retake them if a scene changes: draw it with `createNight(canvas, { still: true, shot })` and save the canvas.
-- After changing `night.js`, `scenes.js`, `scene.js` or a stylesheet, raise its `?v=` number wherever it is linked.
+- After changing `photo.js`, `night.js`, `scenes.js`, `scene.js` or a stylesheet, raise its `?v=` number wherever it is linked.
 - `assets/fonts/archivo.woff2`: self-hosted, SIL Open Font License. three.js is MIT licensed.
 
 ## Local preview

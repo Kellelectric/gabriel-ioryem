@@ -1,5 +1,5 @@
 # The pictures on the study cards: python cards.py <name> <scale> <samples>
-import sys; from kit import *
+import sys, os; from kit import *
 name, scale, spp = sys.argv[1], float(sys.argv[2]), int(sys.argv[3])
 STEELG = plain('steelg', (.60, .62, .63), .42, 0, .25); PAPER = plain('paper', (.86, .86, .84), .7); INK = plain('ink', (.02, .022, .025), .6); RED = plain('red', (.62, .02, .015), .35, 0, .3); ORANGE = plain('orange', (.9, .3, .02), .4, 0, .2); BLUEP = plain('bluep', (.012, .075, .24), .36, .1, .55); BRASS = plain('brass', (.8, .56, .24), .28, 1); RUBBER = plain('rubber', (.015, .015, .016), .72); IRON = plain('iron', (.17, .185, .2), .48, .35, .15); ZINC = plain('zinc', (.66, .68, .7), .33, 1)
 BROWN, BLK, GRY, BLU, GRN, YLW = [plain('w'+k, c, .42, 0, .15) for k, c in (('br', (.16, .055, .02)), ('bk', (.012, .012, .013)), ('gr', (.3, .31, .32)), ('bl', (.015, .12, .5)), ('gn', (.02, .3, .06)), ('yl', (.85, .62, .03)))]
@@ -137,6 +137,18 @@ def car(x, z, paint, ry=0, L=4.35):
     for q in parts: q.matrix_world = M @ q.matrix_world
     return M
 
+def audi(x, front):
+    # "Audi e-Tron GT" by gbarzu, CC BY 4.0
+    old = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=os.environ.get('AUDI', f'{HERE}/a/etron.glb')); new = [o for o in bpy.data.objects if o not in old]; bpy.context.view_layer.update()
+    g = next(o for o in new if 'Ground' in o.name); print('G', [tuple(round(c, 3) for c in (g.matrix_world.to_3x3() @ Vector(e)).normalized()) for e in ((1, 0, 0), (0, 1, 0), (0, 0, 1))]); ax = [(g.matrix_world.to_3x3() @ Vector(e)).normalized() for e in ((1, 0, 0), (0, 1, 0), (0, 0, 1))]; n = max(ax, key=lambda q: abs(q.z)); n = n if n.z > 0 else -n
+    ms = [o for o in new if o.type == 'MESH' and o is not g and 'Binnana' not in [s.material.name for s in o.material_slots if s.material]]; tilt = n.rotation_difference(Vector((0, 0, 1))).to_matrix().to_4x4(); k = .01
+    pts = [tilt @ (o.matrix_world @ v.co) for o in ms for v in list(o.data.vertices)[::7]]; ty = [tilt @ (o.matrix_world @ v.co) for o in ms if any(s.material and s.material.name.startswith('rubber') for s in o.material_slots) for v in list(o.data.vertices)[::3]]
+    body = [p for p in pts]; cx = (min(p.x for p in ty)+max(p.x for p in ty))/2; lo = min(p.z for p in ty); nose = min(p.y for p in body); k = 4.99/(max(p.y for p in body)-nose); print('AUDI', [round(q*k, 2) for q in (cx, lo, nose)], 'k', k, 'n', n[:], 'width', (max(p.x for p in ty)-min(p.x for p in ty))*k)
+    M = Matrix.Translation(P(x, 0, front)) @ Matrix.Scale(k, 4) @ Matrix.Translation((-cx, -nose, -lo)) @ tilt
+    for o in ms: w = M @ o.matrix_world; o.parent = None; o.matrix_world = w
+    for o in new:
+        if o not in ms: o.hide_render = True
+
 def charger():
     global DARKG, HEAD, TAILL
     DARKG = plain('darkg', (.01, .012, .014), .05, 0, 1); HEAD = emit('head', (.85, .93, 1), 3); TAILL = emit('tail', (1, .05, .03), 1.5)
@@ -157,7 +169,7 @@ def charger():
     port = (.62, .86, -1.2); pts += [(X+.12, .55, Z-.12), (X+.2, .12, Z-.3), (X+.32, .035, Z-.55), (X+.46, .06, Z-.9), (X+.50, .42, Z-1.16), (port[0]-.17, port[1]-.04, port[2])]; cable(pts, .0095, RUBBER, 10)
     tube([(port[0]-.19, port[1]-.05, port[2]), (port[0]-.06, port[1], port[2])], .026, body); cyl(port[0]-.03, port[1], port[2], .036, .07, BLACK, 32, 'x')
     cyl(port[0]+.02, port[1], port[2], .062, .06, BLACK, 32, 'x'); e = cyl(port[0]-.012, port[1]+.075, port[2], .008, .02, emit('pl', (.12, 1, .42), 4), 20, 'x')
-    car(1.55, -.34, plain('paint2', (.30, .012, .012), .22, .35, 1)); light('AREA', 5.5, 2.2, 2.5, 40, '', (.6, .75, 1), 2, (1, .8, -2)); light('AREA', 1.0, 2.6, 1.6, 9, '', (1, .85, .66), .5, (0, 1.3, 0))
+    audi(1.57, -.34); light('AREA', 5.5, 2.2, 2.5, 40, '', (.6, .75, 1), 2, (1, .8, -2)); light('AREA', 1.0, 2.6, 1.6, 9, '', (1, .85, .66), .5, (0, 1.3, 0))
     pl = load('pachira_aquatica_01'); [put(pl[f'pachira_aquatica_01_{q}_d'], x, 0, z, 1.4, x) for x, z in ((3.6, -8), (5.2, -7.9)) for q in ('bark', 'leaves')]
     sky('qwantani_moonrise_puresky', .05, 40, (.6, .78, 1)); camera((1.2, 1.4, 2.0), (.33, 1.17, -.1), 35, 1.5, (.11, 1.4, 0))
 
@@ -228,4 +240,13 @@ def smart():
     for i in range(4): X_, Y_ = x0-.021+(i % 2)*.042, y0-.169-(i//2)*.042; box(X_, Y_, z0+.0095, .039, .039, .004, PLASTIC, .0012); cyl(X_, Y_-.013, z0+.0117, .0014, .0006, AMB if i == 0 else LT, 16, 'z')
     light('AREA', -1, 2.7, -3.4, 60, '', NEUT, 3, (-1, 0, -3.4)); light('AREA', -.6, 2.3, 1.7, 10, '', (1, .85, .66), .6, (.4, 1.4, .6)); sky('qwantani_moonrise_puresky', .07, 150, (.6, .78, 1)); camera((-.17, 1.5, 1.95), (.42, 1.40, .0), 34, 3.2, (.33, 1.44, .63))
 
-{'pumps': pumps, 'board': board, 'charger': charger, 'office': office, 'smart': smart}[name](); shoot(f'{HERE}/out/card-{name}.exr', scale, spp)
+{'pumps': pumps, 'board': board, 'charger': charger, 'office': office, 'smart': smart}[name]()
+HERO = os.environ.get('HERO')
+if HERO:
+    # daylight in one light group and every lamp, screen and panel in another, so the page can bring the power on
+    V = S.view_layers[0]; [V.lightgroups.add(name=g) for g in ('sky', 'own')]; S.world.lightgroup = 'sky'
+    for o in S.objects:
+        if o.type == 'LIGHT' or (o.type == 'MESH' and any(s.material and s.material.node_tree and any(n.type == 'EMISSION' or (n.type == 'BSDF_PRINCIPLED' and n.inputs['Emission Strength'].default_value > 0 and (n.inputs['Emission Color'].links or max(n.inputs['Emission Color'].default_value[:3]) > 0)) for n in s.material.node_tree.nodes) for s in o.material_slots)): o.lightgroup = 'own'
+    if os.environ.get('CAM'): v = [float(q) for q in os.environ['CAM'].split(',')]; bpy.data.objects.remove(S.camera); camera(v[:3], v[3:6], v[6], v[7] or None, v[8:11] if len(v) > 10 else None)
+    cd = S.camera.data; cd.angle *= float(os.environ.get('ZOOM', '1')); cd.shift_x = -float(HERO)*2; cd.shift_y = float(os.environ.get('UP', '0')); shoot(f"{HERE}/out/hero-{name}{os.environ.get('TAG', '')}.exr", scale, spp, 2000, 1000)
+else: shoot(f'{HERE}/out/card-{name}.exr', scale, spp)

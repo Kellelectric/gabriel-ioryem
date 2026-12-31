@@ -1,5 +1,5 @@
 // Homepage behaviour: the night scene, the backup planner and the message form.
-import { createHouse, files } from "/assets/house.js?v=2";
+import { createHouse, files } from "/assets/house.js?v=3";
 import { MOMENTS, momentAt, planFor } from "/assets/home-model.mjs?v=2";
 
 const $ = id => document.getElementById(id);
