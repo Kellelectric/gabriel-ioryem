@@ -114,20 +114,20 @@ def drop():
         elif any(s.material and s.material.name.startswith('lcd') for s in o.material_slots): o.lightgroup = 'sky'
 
 def packs():
-    W = tex('kw', 'painted_plaster_wall', 3, tint=(1, .98, .94), gain=1.6, bump=.35); F = tex('kf', 'concrete_floor_painted', 2.6, tint=(.78, .80, .80), rough=.55, bump=.5, gain=1.15); floor(14, 9, 0, F, 0, 3); box(0, 1.6, -.1, 14, 3.6, .2, W, 0); box(0, 3.35, 3, 14, .2, 9, CEIL, 0); box(0, .05, .01, 14, .1, .02, PLASTIC, .003)
-    IW = plain('kiw', (.80, .81, .81), .34, 0, .3); GF = plain('kgf', (.012, .014, .017), .08, 0, 1); SEAM = plain('kse', (.02, .02, .022), .6); GR = emit('kgr', (.12, 1, .4), 5); BG = plain('kbg', (.30, .32, .34), .42, .2, .15)
-    ty = 1.72; box(0, ty, .05, 7.2, .1, .1, PLASTIC, .004); box(0, ty+.028, .1005, 7.2, .002, .002, GRY, 0); box(0, ty-.028, .1005, 7.2, .002, .002, GRY, 0)
-    order = [3, 4, 2, 5, 1, 6, 0, 7]
+    """Seen level and low, so a short stack looks the same as the bottom of a tall one. The conduits stay when a stack is missing."""
+    W = tex('kw', 'painted_plaster_wall', 3, tint=(1, .98, .94), gain=1.6, bump=.35); F = tex('kf', 'concrete_floor_painted', 2.6, tint=(.78, .80, .80), rough=.5, bump=.4, gain=1.15); floor(16, 12, 0, F, 0, 4); box(0, 2.4, -.1, 16, 5, .2, W, 0); box(0, 4.6, 4, 16, .2, 12, CEIL, 0); box(0, .05, .01, 16, .1, .02, PLASTIC, .003)
+    IW = plain('kiw', (.80, .81, .81), .34, 0, .3); GF = plain('kgf', (.010, .012, .014), .4); SEAM = plain('kse', (.02, .02, .022), .6); GR = emit('kgr', (.12, 1, .4), 5); BG = plain('kbg', (.30, .32, .34), .42, .2, .15); LB = emit('klb', (.8, .84, .84), .5)
+    ty, PX, PH = 2.12, .775, .212; order = [3, 4, 2, 5, 1, 6, 0, 7]; box(0, ty, .05, 7.2, .1, .1, PLASTIC, .004); [box(0, ty+s*.028, .1005, 7.2, .002, .002, GRY, 0) for s in (-1, 1)]; cyl(3.3, 3.4, .03, .02, 2.5, PLASTIC, 24)
+    for c in range(8): x = (c-3.5)*PX; cyl(x, (ty+.42)/2, .022, .0125, ty-.42, PLASTIC, 24); [box(x, y, .02, .038, .018, .036, GRY, .003) for y in (.7, 1.25, 1.8)]; box(x, .36, .025, .1, .13, .05, PLASTIC, .006)
     def pack(i):
-        c, k = divmod(i, 8); x = (order[c]-3.5)*.80; y = .115+.0925+k*.187; old = set(bpy.data.objects)
-        if k == 0: box(x, .055, .22, .62, .11, .38, SEAM, .008)
-        box(x, y, .23, .64, .181, .42, IW, .014); box(x, y, .4405, .30, .062, .004, GF, .002); [box(x-.105+q*.03, y, .4428, .02, .026, .0014, GR if q < 4 else BG, .0005) for q in range(5)]; words('5 kWh', x+.085, y, .4427, .022, PAPER, bold=True); [box(x+s*.255, y, .443, .012, .09, .012, BG, .004) for s in (-1, 1)]; box(x, y-.0915, .23, .6, .004, .4, SEAM, .001)
-        if k == 0: [cable([(x-.27+q*.018, .24, .02), (x-.27+q*.018, 1.0, .02), (x-.27+q*.018, ty-.04, .03)], .008, m) for q, m in ((0, RED), (1, RUBBER))]
+        c, k = divmod(i, 8); x = (order[c]-3.5)*PX; y = .10+PH*(k+.5); old = set(bpy.data.objects)
+        if k == 0: box(x, .05, .23, .58, .10, .32, SEAM, .008)
+        box(x, y, .24, .60, PH-.006, .36, IW, .014); z = .42; box(x, y, z+.0005, .32, .072, .004, GF, .002); [box(x-.115+q*.031, y, z+.0028, .021, .032, .0014, GR if q < 4 else BG, .0005) for q in range(5)]; words('5 kWh', x+.093, y, z+.0027, .027, LB, bold=True); [box(x+s*.255, y, z+.003, .012, .10, .012, BG, .004) for s in (-1, 1)]; box(x, y-PH/2, .24, .57, .006, .335, SEAM, .001)
         for o in bpy.data.objects:
             if o not in old: o.pass_index = i+1
     if state == 'full': [pack(i) for i in range(64)]
-    for x in (-2.4, 0, 2.4): cyl(x, 3.245, 1.25, .08, .012, emit(f'kd{x}', (1, .82, .62), 14), 32); light('SPOT', x, 3.22, 1.25, 210, '', (1, .82, .62), .07, (x, .5, .1), 1.75)
-    light('AREA', -4.5, 2.4, 5, 60, '', (.62, .78, 1), 2.2, (0, .9, 0)); sky('boiler_room', .05, 60); camera((1.1, 1.62, 6.9), (.06, 1.12, .1), 41, None)
+    for x in (-2.7, 0, 2.7): cyl(x, 4.49, 1.9, .09, .012, emit(f'kd{x}', (1, .84, .66), 14), 32); light('SPOT', x, 4.46, 1.9, 330, '', (1, .84, .66), .1, (x, .9, .1), 1.5)
+    light('AREA', 0, 2.2, 7.5, 170, '', (1, .93, .85), 3.5, (0, 1, 0)).visible_glossy = False; light('AREA', -6, 2.6, 5, 60, '', (.62, .78, 1), 2.2, (0, .9, 0)); sky('boiler_room', .06, 60); camera((.35, .34, 8.2), (.35, .34, 0), 35.5, None); S.camera.data.shift_x, S.camera.data.shift_y = -.055, .20
 {'amps': amps, 'drop': drop, 'battery': packs}[name](); V = S.view_layers[0]; V.use_pass_object_index = True
 if SCREEN or name == 'drop':  # where the readout sits in the picture, for the page to write on
     from bpy_extras.object_utils import world_to_camera_view as wv; S.render.resolution_x, S.render.resolution_y = 1600, 1280; bpy.context.view_layer.update()

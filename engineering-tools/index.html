@@ -52,7 +52,7 @@
       </div>
       <div class="bench-side">
         <h1>Check the numbers yourself</h1>
-        <p class="hero-copy">Four quick calculators for the early questions: how much current, how much voltage drop, how many panels, how much battery. Change a figure and the picture changes with it. Nothing you type leaves your device unless you send it to me.</p>
+        <p class="hero-copy">Four quick calculators for the early questions: how much current, how much voltage drop, how many panels, how much battery. Change a figure and the picture changes with it. The pictures are computer models. Nothing you type leaves your device unless you send it to me.</p>
         <p class="hero-copy">They show the size of a job. They don’t choose your cables, breakers or inverter. That needs a look at the actual site.</p>
         <section class="tool" data-station="0" aria-labelledby="current-title">
         <div class="tool-head"><div><h2 id="current-title">Load current estimate</h2><p class="tool-sub">Estimate steady-state current from useful load output power, voltage, power factor and efficiency.</p></div></div>
@@ -210,7 +210,7 @@
       const whole = n => n.toLocaleString("en"), count = (n, one, many) => "about " + whole(n) + " " + (n === 1 ? one : many);
       const notes = [
         () => fmt(now.amps) + " A through the cable. More current needs a thicker cable.",
-        () => { const left = Math.max(0, now.volts - now.drop); return fmt(left) + " V left at the far end. The lamp dims as the drop grows."; },
+        () => { const left = Math.max(0, now.volts - now.drop); return left ? fmt(left) + " V left at the far end. The lamp dims as the drop grows." : "No voltage left at the far end. The cable is too long or too thin for that current."; },
         () => { const n = panels(now.kwp); return "That’s " + count(n, "panel", "panels") + " if each one is 450 W." + (n > MOST.solar ? " The picture stops at " + MOST.solar + "." : ""); },
         () => { const n = modules(now.kwh); return "That’s " + count(n, "battery module", "battery modules") + " if each one holds 5 kWh." + (n > MOST.battery ? " The picture stops at " + MOST.battery + "." : ""); }
       ];
