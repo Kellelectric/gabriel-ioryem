@@ -246,7 +246,7 @@ if HERO:
     # daylight in one light group and every lamp, screen and panel in another, so the page can bring the power on
     V = S.view_layers[0]; [V.lightgroups.add(name=g) for g in ('sky', 'own')]; S.world.lightgroup = 'sky'
     for o in S.objects:
-        if o.type == 'LIGHT' or (o.type == 'MESH' and any(s.material and s.material.node_tree and any(n.type == 'EMISSION' or (n.type == 'BSDF_PRINCIPLED' and n.inputs['Emission Strength'].default_value > 0 and (n.inputs['Emission Color'].links or max(n.inputs['Emission Color'].default_value[:3]) > 0)) for n in s.material.node_tree.nodes) for s in o.material_slots)): o.lightgroup = 'own'
+        if o.type == 'LIGHT' or (o.type in ('MESH', 'FONT', 'CURVE') and any(s.material and s.material.node_tree and any(n.type == 'EMISSION' or (n.type == 'BSDF_PRINCIPLED' and n.inputs['Emission Strength'].default_value > 0 and (n.inputs['Emission Color'].links or max(n.inputs['Emission Color'].default_value[:3]) > 0)) for n in s.material.node_tree.nodes) for s in o.material_slots)): o.lightgroup = 'own'
     if os.environ.get('CAM'): v = [float(q) for q in os.environ['CAM'].split(',')]; bpy.data.objects.remove(S.camera); camera(v[:3], v[3:6], v[6], v[7] or None, v[8:11] if len(v) > 10 else None)
     cd = S.camera.data; cd.angle *= float(os.environ.get('ZOOM', '1')); cd.shift_x = -float(HERO)*2; cd.shift_y = float(os.environ.get('UP', '0')); shoot(f"{HERE}/out/hero-{name}{os.environ.get('TAG', '')}.exr", scale, spp, 2000, 1000)
 else: shoot(f'{HERE}/out/card-{name}.exr', scale, spp)

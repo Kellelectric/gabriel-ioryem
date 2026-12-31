@@ -13,7 +13,7 @@ const VERT = "attribute vec2 p; varying vec2 v; void main(){ v=vec2(p.x*.5+.5,.5
 const FRAG = `precision highp float; uniform sampler2D lit,dark,deep; uniform vec2 size,shift,at; uniform vec4 fit; uniform float on,kind,cells,push,time,storm,flash,glint,hum,pulse,two,zoom; varying vec2 v;
 float h(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
 float drops(vec2 p,float k,float s){ p.x+=p.y*.07; p*=vec2(k,k*.055); p.y+=time*s; vec2 i=floor(p); float r=h(i); p.y+=r*7.; i=floor(p); r=h(i+3.1); vec2 f=fract(p); return step(.72,r)*smoothstep(.07,0.,abs(f.x-.5-(r-.86)*2.))*smoothstep(0.,.5,f.y)*smoothstep(1.,.7,f.y); }
-void main(){ vec2 q=(v*fit.xy+fit.zw-at)/zoom+at, r=q; float d; for(int i=0;i<5;i++){ d=texture2D(deep,r).r; r=q-(shift+(q-at)*push*.11)*(d-.35); }
+void main(){ vec2 q=(v*fit.xy+fit.zw-at)/zoom+at, r=q; float d; for(int i=0;i<5;i++){ d=texture2D(deep,r).r; r=q-(shift+(q-at)*push*.085)*(d-.35); }
   if(hum>0.) r+=hum*smoothstep(.5,.8,d)*vec2(sin(time*61.),cos(time*53.))*.00016;
   vec3 a=texture2D(lit,r).rgb,b=two>.5?texture2D(dark,r).rgb:a,c; float l=dot(a,vec3(.33));
   if(storm>.5) c=mix(b,a,flash);
@@ -45,7 +45,7 @@ export async function mount(host) {
       if (!drag) { dx *= Math.exp(-dt * .9); dy *= Math.exp(-dt * .9); } px += (mx + dx - px) * Math.min(1, dt * 4); py += (my + dy - py) * Math.min(1, dt * 4);
       const r = host.getBoundingClientRect(), go = clamp((innerHeight - r.top) / (innerHeight + r.height)), on = t0 ? ease(clamp((s - t0) / (life.slow || 2.2))) : 0;
       const start = r.top + scrollY < innerHeight * .5 ? clamp(-r.top / r.height) : go; // an opening starts at rest; a picture further down moves as it passes
-      const k = life.storm && t0 ? (s - t0) % 8 : 0, flash = !k || k < 1 ? 0 : clamp((k - 1) / .09) * Math.exp(-Math.max(0, k - 1.09) * 1.9);
+      const k = life.storm && t0 ? (s - t0) % 13 : 0, flash = k < 1 ? 0 : ease(clamp((k - 1) / .6)) * Math.exp(-Math.max(0, k - 2) * .9); // the lightning swells and fades, it never flickers
       one("on", on); one("flash", flash); one("time", s % 1000); // the first frame lies exactly on the still picture; from there the camera eases in
       const settled = t0 ? ease(clamp((s - t0) / 3.4)) : 0, near = start * 1.5 + settled * .35; one("push", near); one("zoom", 1 + settled * .05 + near * .03); gl.uniform2f(U("shift"), (px * .016 + Math.sin(s * .23) * .0045) * settled, (py * .010 + Math.sin(s * .17) * .002) * settled);
       gl.drawArrays(gl.TRIANGLES, 0, 3);

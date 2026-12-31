@@ -47,3 +47,7 @@ test("the car models are credited wherever they appear, and nowhere is a car fil
   assert.match(home, /119c5e10733142b197aa53b86f6aeb04[^>]*>Mercedes E Class W212<\/a> by better_peter/);
   const car = await readFile(new URL("assets/house/car.bin", root)); assert.deepEqual([...car.subarray(0, 2)], [0x1f, 0x8b]); assert.ok(car.length < 600000);
 });
+
+test("every picture, style and script a page asks for exists", async () => {
+  for (const page of [...pages.map(([p]) => p), "index.html", "engineering-tools/index.html"]) for (const [, f] of (await read(page)).matchAll(/["' (](\/assets\/[\w./-]+\.\w+)/g)) await assert.doesNotReject(access(new URL("." + f, root)), `${page} asks for ${f}`);
+});
