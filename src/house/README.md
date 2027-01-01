@@ -25,6 +25,15 @@ env/bin/python carmesh.py w212.glb car.bin && gzip -9nc car.bin > ../../assets/h
 Each `.bin` file starts with the length of a small JSON header, then holds every frame followed by its depth. The shader rebuilds the view between two frames from their depth, so the camera path in `cameraAt()` (`assets/house.js`) and in `fly.py` must stay the same.
 
 
+## The problem pictures, the planner and the cards
+
+```bash
+bash actall.sh                                                   # every moment in the problem pictures (acts.py draws only the part that moves)
+env/bin/python actfin.py breaker finished ../../assets/calls     # also pump, battery, diesel, dim, build. "finished" holds the still pictures from cfin.py
+PLAN=plan env/bin/python render.py 2 wide 1 96 && env/bin/python planfin.py ../../assets/plan   # the planner's house: dark, lamps, television
+env/bin/python cdeep.py ../../assets/cards                       # depth for the study cards, cut like crop.py
+```
+
 Every light belongs to a group (sky, street, own, rooms, gen, flash), so one render gives every state of a chapter: `finish.py` sets how bright each group is and saves the pictures and the depth map.
 
 Work on a copy outside the repository: the downloads and `scene.blend` are large. After changing a picture, add or raise a `?v=` in `files()` in `assets/house.js` and in `index.html`, because pictures are kept for 30 days.

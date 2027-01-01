@@ -21,7 +21,7 @@ if N == 'battery': patch((.375, .03, .745, .69), 7, 'battery-act')
 if N == 'diesel': patch((.355, .17, .50, .48), 12, 'diesel-act')
 if N in ('pump', 'dim'):
     c = load(f'out/act-{N}-0.exr'); al, no = rgb(c, 'Denoising Albedo'), rgb(c, 'Denoising Normal'); g = {n: denoise(rgb(c, 'Combined_'+n), al, no) for n in ('own', 'day', 'ac')}; rest = np.maximum(rgb(c, 'Combined.')-sum(rgb(c, 'Combined_'+n) for n in g), 0); print(N, {k: round(float(v.mean()), 4) for k, v in g.items()}, 'left over', round(float(rest.mean()), 5))
-    if N == 'pump': keep(develop(g['own']*.012+g['day']*np.array([.75, .95, 1.25], np.float32)*.62), 'pump-dark', 74)
+    if N == 'pump': keep(develop(g['own']*.012+g['day']*np.array([.75, .95, 1.25], np.float32)*1.5), 'pump-dark', 74)
     else:
         keep(develop(g['own']*.34+g['day']+g['ac']+rest), 'dim-low', 72)
         off = develop(g['own']+g['day']); x0, y0, x1, y1 = 618, 330, 1010, 510; w = np.zeros((1130, 1800), np.float32); w[y0+10:y1-10, x0+10:x1-10] = 1; w = cv2.GaussianBlur(w, (0, 0), 4)[..., None]; keep((base*(1-w)+off*w)[y0:y1, x0:x1], 'dim-act', 82, False)
