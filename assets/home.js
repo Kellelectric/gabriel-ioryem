@@ -1,6 +1,7 @@
 // Homepage behaviour: the night scene, the backup planner and the message form.
 import { createHouse, files } from "/assets/house.js?v=3";
 import { MOMENTS, momentAt, planFor } from "/assets/home-model.mjs?v=2";
+import { light } from "/assets/plan.js?v=1";
 
 const $ = id => document.getElementById(id);
 document.documentElement.classList.add("js");
@@ -110,11 +111,11 @@ if (document.readyState === "complete") startScene(); else addEventListener("loa
 
 /* Backup planner */
 const words = [...document.querySelectorAll(".words button")], hours = $("hours");
-let plan = null, sendPlan = false;
-const updatePlan = () => {
+let plan = null, sendPlan = false; const house = light($("plan-house"), words);
+const updatePlan = changed => {
   const items = words.filter(b => b.getAttribute("aria-pressed") === "true").map(b => ({ name: b.textContent, watts: +b.dataset.w, duty: +b.dataset.duty, fixedHours: +b.dataset.hours }));
   plan = planFor(items, +hours.value);
-  $("plan-house").style.setProperty("--lit", (items.length / words.length).toFixed(2)); // the more you keep on, the brighter the house
+  house(changed, true); // each choice is wired to its place in the house
   $("hours-out").textContent = plan.hours + " hours"; hours.setAttribute("aria-valuetext", plan.hours + " hours");
   const out = $("result"), strong = t => { const s = document.createElement("strong"); s.textContent = t; return s; };
   if (!items.length) out.textContent = "Nothing selected, so the whole house goes dark.";
@@ -124,8 +125,8 @@ const updatePlan = () => {
 };
 const planText = () => `Keep on for ${plan.hours} hours: ${plan.names.join(", ")}. Website estimate: ${plan.kva} kVA inverter, ${plan.kwh} kWh battery.`;
 const showCarried = () => { $("carried").hidden = !sendPlan; $("carried").textContent = sendPlan ? "Your plan goes with the message. " + planText() : ""; };
-words.forEach(b => b.addEventListener("click", () => { b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true")); updatePlan(); }));
-hours.addEventListener("input", updatePlan);
+words.forEach(b => b.addEventListener("click", () => { b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true")); updatePlan(b); }));
+hours.addEventListener("input", () => updatePlan());
 $("plan-send").addEventListener("click", () => { sendPlan = true; showCarried(); choose("solar"); });
 updatePlan();
 

@@ -1,6 +1,8 @@
 // Homepage motion and small automations. The page is complete without this file.
 import { officeAt } from "/assets/home-model.mjs?v=2";
 
+import { stage } from "/assets/acts.js?v=1";
+import { deck } from "/assets/deck.js?v=1";
 import { $, $$, ahead, auto, cable, count, dock, headings, hover, lamps, on, once, rows, sign, split, still, torch, tween, clamp } from "/assets/motion-kit.js?v=3";
 
 ahead();
@@ -19,21 +21,23 @@ parts.forEach(p => where.observe(p));
 
 if (!still) {
   const heads = headings($$("main section:not(.night) h2"));
-  lamps($$(".me img,.swap,.second>img,.also img,.shots img,.slices")); for (const list of [".also", ".shots"]) $$(list + ">li").forEach((li, i) => $("img", li).style.setProperty("--i", i));
+  lamps($$(".me img,.swap,.second>img,.also img,.shots img")); if (!deck($$(".slices a"), { hover })) lamps($$(".slices")); for (const list of [".also", ".shots"]) $$(list + ">li").forEach((li, i) => $("img", li).style.setProperty("--i", i));
   rows($$(".facts,.prices,.jobs,.places,.more,.picks"));
-  once([...$$(".facts dt").slice(0, 2), $(".packs .big"), $(".score .big")], count);
+  once([...$$(".facts dt").slice(0, 2), $(".score .big")], count); // prices never count up: every figure on the way would be a wrong price
 
   /* The before and after picture shows that it moves */
   const slide = $("#swap input"); let touched = false; $("#swap").addEventListener("pointerdown", () => touched = true); slide.addEventListener("keydown", () => touched = true);
   once($("#swap"), () => setTimeout(() => tween(2600, k => { if (touched) return false; slide.value = Math.round(30 + 46 * Math.sin(Math.PI * k) ** 2); slide.dispatchEvent(new Event("input")); }), 1100), "0px 0px -45% 0px");
 
   /* The planner's first choices light up one by one */
-  const picked = $$('.words [aria-pressed="true"]'); picked.forEach(b => b.classList.add("wait")); $(".words").addEventListener("pointerdown", () => picked.forEach(b => b.classList.remove("wait")));
-  once($(".words"), () => picked.forEach((b, i) => setTimeout(() => b.classList.remove("wait"), 300 + i * 230)), "0px 0px -20% 0px");
+  const picked = $$('.words [aria-pressed="true"]'); const house = $("#plan-house"), ready = b => { b.classList.remove("wait"); house.dispatchEvent(new Event("refresh")); }; picked.forEach(b => b.classList.add("wait")); house.dispatchEvent(new Event("refresh")); $(".words").addEventListener("pointerdown", () => picked.forEach(ready));
+  new IntersectionObserver(([e]) => $(".plan").classList.toggle("seen", e.isIntersecting)).observe(house);
+  once($(".words"), () => picked.forEach((b, i) => setTimeout(() => ready(b), 300 + i * 420)), "0px 0px -20% 0px");
 
   const list = $(".list"), problems = $$("details", list);
   const steady = () => { const now = problems.findIndex(d => d.open); list.style.minHeight = ""; const tall = Math.max(...problems.map(d => { d.open = true; problems.forEach(o => o !== d && (o.open = false)); return list.offsetHeight; })); problems.forEach((d, i) => d.open = i === now); list.style.minHeight = tall + "px"; };
   steady(); let width = innerWidth; addEventListener("resize", () => { if (innerWidth !== width) { width = innerWidth; steady(); } }); document.fonts?.ready.then(steady);
+  stage(list); // each picture acts out its problem
   auto(list, list, "list of problems", () => { const i = problems.findIndex(d => d.open), n = problems[(i + 1) % problems.length]; problems.forEach(d => d.open = d === n); });
   if (matchMedia("(min-width: 801px) and (hover: hover)").matches) {
     const row = $(".slices"), cuts = [...row.children]; let at = 0; cuts[0].classList.add("now");

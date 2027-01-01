@@ -86,7 +86,7 @@ Buttons, navigation links and choices are pills. Photographs and panels have 24 
 - Before and after: one photograph slides over another. It is a range input, so it also works from the keyboard.
 - Wire: one line runs through the steps and lights up as you scroll.
 - Closer look: every study has a second camera (the `c` pictures in `src/house/hero.sh`) used for one full-width picture.
-- Planner: each appliance is a pill that lights up yellow when chosen.
+- Planner: each appliance is a pill that lights up yellow when chosen, beside a house that shows where its power goes.
 - Fees: hairline rows with the price on the right, then one yellow panel for the solar packages. Prices always match the company website.
 - Form: four short steps with a progress line, and a green panel that builds the summary. All steps show when scripts are off.
 - Header, phone menu and footer live in `assets/shell.css` and are the same on every page.
@@ -97,6 +97,10 @@ One idea: the power coming on. `assets/motion.css` and `assets/motion.js` hold a
 
 - Cable: on wide screens one line runs down the left edge with the reader, lights a point at every heading and powers the message form at the end.
 - Lamps: pictures start slightly dim and brighten once, smoothly. Nothing on the site flashes or flickers: on a phone it reads as a fault.
+- Stories (`assets/acts.js`): each picture beside "What people call me about" acts out its problem once when it opens, then rests. Moving parts are real frames from `src/house/acts.py`, drawn over the still picture. Lights sink and swell over at least half a second.
+- Planner (`assets/plan.js`): every choice gets a wire from the battery to its place in the house, and the lamps and television come on in the picture. On phones the house stays in view while you choose.
+- Cards (`assets/deck.js`): study cards have depth, lean as they pass and light up once. One renderer draws them all.
+- Prices never count up, because every figure on the way would be a wrong price.
 - Lists: the problems and the studies move on by themselves. They wait while pointed at or focused, stop on a choice, and always have a Pause button.
 - Opening: if the visitor does nothing for a few seconds the grid goes off once and comes back.
 - Between pages: the picture you tap grows into the study it opens (`assets/cross.js`). Browsers without support simply open the page.
