@@ -27,14 +27,6 @@
 .band{background:var(--forest-deep);color:#fff}
 .diagram{padding-top:clamp(52px,6.4vw,100px)}
 
-/* Interactive labs keep their own inline styling; give them the dark-surface line colour */
-:is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab){--line:rgba(232,237,233,.16);margin:0!important}
-:is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab) :is([aria-pressed=true],[aria-selected=true]){background:var(--copper-ink)!important;border-color:var(--copper)!important;color:#fff!important}
-:is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab) button{min-height:44px!important;padding:10px 16px!important;border-radius:999px;font-size:13px!important;cursor:pointer;transition:background .2s,border-color .2s}
-:is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab) :is(.lab-kicker,small,[class$=-note],[class$=-footnote],[class$=-disclaimer]){font-size:12.5px!important;line-height:1.6}
-:is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab) button:hover{border-color:var(--copper)!important}
-:is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab) :is(p,li){color:#d7e3dd}
-:is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab) :is(h2,h3){color:#fff}
 
 /* Static system diagrams */
 .system-diagram{margin:0;padding:clamp(16px,3vw,44px);border-radius:24px;background:#f9f9f6}
@@ -90,16 +82,6 @@
   .system-diagram{padding:12px;overflow-x:auto;-webkit-overflow-scrolling:touch}
   .system-diagram svg{width:680px;max-width:none} /* scroll inside the frame instead of shrinking the text */
 }
-:is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab) [aria-pressed=true] span{color:#0e1712!important}
-/* Labs: night ground, lamp yellow for the part that is live */
-main :is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab){padding:clamp(44px,6vw,92px) 0;background:none;border:0;border-radius:0;box-shadow:none}
-main :is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab) :is(h2,h3){color:#fff!important}
-main :is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab) :is([aria-pressed=true],[aria-selected=true]){background:var(--copper)!important;border-color:var(--copper)!important;color:#0e1712!important}
-main :is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab) button{border-radius:14px;font-size:15px!important}
-main :is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab) :is(p,li){font-size:15.5px;line-height:1.6}
-main :is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab) :is(small,[class$=-note],[class$=-footnote],[class$=-disclaimer]){color:#bed4cc!important;font-size:14px!important;letter-spacing:0}
-main :is(.flow-canvas,.dist-svg,.security-visual,.motor-diagram){background:#0c221d;border-color:rgba(255,255,255,.12)}
-main :is(.dist-info,.security-detail,.motor-detail,.upgrade-detail,.auto-detail,.ats-status,.fault-detail,.lab-status div,.lab-explain){background:#112e28;border-color:transparent}
 
 /* Questions a client can take to any installer: a green band between the light parts */
 .part.ask,.part+.part.ask{padding:clamp(56px,6.4vw,100px) 0;background:#13322c;box-shadow:0 0 0 100vmax #13322c;clip-path:inset(0 -100vmax);color:#f5f5f2}
@@ -108,7 +90,6 @@ main :is(.dist-info,.security-detail,.motor-detail,.upgrade-detail,.auto-detail,
 .ask li{padding:20px 0;border-top:1px solid rgba(245,245,242,.18);font:500 clamp(1.3rem,2.1vw,1.95rem)/1.25 var(--serif);font-stretch:104%;letter-spacing:-.025em;text-wrap:balance}
 .ask .part-body>p{margin-top:20px;color:var(--copper);font-weight:600}
 .part.ask+.part{padding-top:clamp(52px,6.4vw,100px)}
-main :is(.interactive-lab,.upgrade-lab,.automation-lab,.ats-lab,.explorer,.lab) h2{margin:0 0 10px;font-size:clamp(1.9rem,3.6vw,3.4rem);line-height:1.04}
 .close[data-photo]{position:relative;overflow:clip}
 .close canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s;touch-action:pan-y;cursor:grab}
 .close.live canvas{opacity:1}

@@ -34,6 +34,15 @@ PLAN=plan env/bin/python render.py 2 wide 1 96 && env/bin/python planfin.py ../.
 env/bin/python cdeep.py ../../assets/cards                       # depth for the study cards, cut like crop.py
 ```
 
+## The travelling pictures (study pages and the steps on the homepage)
+
+```bash
+env/bin/python screens.py ../..                                  # what the screens, the phone and the paper show
+env/bin/python parts.py starter 1.33 140                         # also watch; VIEW=phone or VIEW=paper with desk. It prints where each part sits in the picture
+env/bin/python partfin.py starter ../../assets/tour              # also watch, phone, paper, and "heat ../../assets/tour .581,.635" from the breaker scene
+env/bin/python reading.py ../..                                  # the clamp meter with a reading on its screen
+```
+
 Every light belongs to a group (sky, street, own, rooms, gen, flash), so one render gives every state of a chapter: `finish.py` sets how bright each group is and saves the pictures and the depth map.
 
 Work on a copy outside the repository: the downloads and `scene.blend` are large. After changing a picture, add or raise a `?v=` in `files()` in `assets/house.js` and in `index.html`, because pictures are kept for 30 days.

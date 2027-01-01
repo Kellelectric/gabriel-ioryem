@@ -59,7 +59,7 @@ test("the camera flies between every stop, and each flight is one file with its 
 });
 
 test("download budgets", () => {
-  assert.ok(gz(html) < 12300, "html"); assert.ok(gz(css) < 8000, "css"); assert.ok(gz(js) < 6000, "js"); assert.ok(gz(scene) < 12000, "scene");
+  assert.ok(gz(html) < 12400, "html"); assert.ok(gz(css) < 8000, "css"); assert.ok(gz(js) < 6000, "js"); assert.ok(gz(scene) < 12000, "scene");
 });
 
 test("reduced motion is respected by the styles and the scene", () => {

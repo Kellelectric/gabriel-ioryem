@@ -1,6 +1,6 @@
 // Motion and small automations for every page except the homepage. The pages are complete without this file.
 import { deck } from "/assets/deck.js?v=1";
-import { $, $$, ahead, auto, cable, count, dock, headings, hover, lamps, on, once, rows, sign, still, torch } from "/assets/motion-kit.js?v=3";
+import { $, $$, ahead, cable, count, dock, headings, hover, lamps, on, once, rows, sign, still, torch } from "/assets/motion-kit.js?v=3";
 
 const study = $(".study"), tools = $$(".tool"), index = $(".project-grid"), sheet = $(".sheet");
 
@@ -41,14 +41,6 @@ if (!still) {
       svg.classList.add("draw");
     });
     once($$(".draw", study), on, "0px 0px -25% 0px");
-
-    /* The interactive drawing plays itself. While it does, screen readers are not interrupted. */
-    const lab = $(".band section", study), buttons = lab ? $$("button[aria-pressed]", lab) : [];
-    if (buttons.length) {
-      const live = $$("[aria-live]", lab), detail = live[0]; let quiet = true;
-      buttons.forEach(b => b.addEventListener("click", () => live.forEach(e => e.animate([{ opacity: .15, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 480, easing: "cubic-bezier(.16,1,.3,1)" }))));
-      auto(lab, detail && lab, "drawing", () => buttons[(buttons.findIndex(b => b.getAttribute("aria-pressed") === "true") + 1) % buttons.length].click(), off => { quiet = !off; live.forEach(e => e.setAttribute("aria-live", quiet ? "off" : "polite")); });
-    }
   }
 
   if (index) {

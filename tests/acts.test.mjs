@@ -72,7 +72,7 @@ test("the new pictures keep still for reduced motion and data saver", async () =
   for (const f of ["assets/acts.js", "assets/deck.js"]) { const js = await read(f); assert.match(js, /prefers-reduced-motion: reduce/); assert.match(js, /saveData/); }
 });
 
-test("prices are never shown counting up", async () => {
+test("prices and the review score are never shown counting up", async () => {
   const js = await read("assets/motion.js"), counted = js.match(/once\(\[([^\]]*)\], count\)/)[1];
-  assert.doesNotMatch(counted, /packs|prices/);
+  assert.doesNotMatch(counted, /packs|prices|score/);
 });

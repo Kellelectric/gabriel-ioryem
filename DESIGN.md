@@ -68,7 +68,7 @@ Archivo, wide and firm, for headings, prices and the clock. Inter for reading, b
 
 ## Layout
 
-Text sits left, the scene sits right. On phones the scene is above and the text below. Backgrounds run full width and content sits in a 1240 px column. In a study the heading sits left and its text right, and pictures, labs and the closing invitation run edge to edge between the parts.
+Text sits left, the scene sits right. On phones the scene is above and the text below. Backgrounds run full width and content sits in a 1240 px column. In a study the heading sits left and its text right, and pictures, tours and the closing invitation run edge to edge between the parts.
 
 ## Elevation & Depth
 
@@ -99,6 +99,7 @@ One idea: the power coming on. `assets/motion.css` and `assets/motion.js` hold a
 - Lamps: pictures start slightly dim and brighten once, smoothly. Nothing on the site flashes or flickers: on a phone it reads as a fault.
 - Stories (`assets/acts.js`): each picture beside "What people call me about" acts out its problem once when it opens, then rests. Moving parts are real frames from `src/house/acts.py`, drawn over the still picture. Lights sink and swell over at least half a second.
 - Planner (`assets/plan.js`): every choice gets a wire from the battery to its place in the house, and the lamps and television come on in the picture. On phones the house stays in view while you choose.
+- Travelling pictures (`assets/tour.js`): in a study, the view moves to the part you open and current runs along the real conductors, cables or pipes in the picture. On the homepage the same view follows the steps as you read them. A marker lands on the part, waits and leaves. Never replace these with boxes and arrows.
 - Cards (`assets/deck.js`): study cards have depth, lean as they pass and light up once. One renderer draws them all.
 - Prices never count up, because every figure on the way would be a wrong price.
 - Lists: the problems and the studies move on by themselves. They wait while pointed at or focused, stop on a choice, and always have a Pause button.

@@ -23,7 +23,7 @@ if (!still) {
   const heads = headings($$("main section:not(.night) h2"));
   lamps($$(".me img,.swap,.second>img,.also img,.shots img")); if (!deck($$(".slices a"), { hover })) lamps($$(".slices")); for (const list of [".also", ".shots"]) $$(list + ">li").forEach((li, i) => $("img", li).style.setProperty("--i", i));
   rows($$(".facts,.prices,.jobs,.places,.more,.picks"));
-  once([...$$(".facts dt").slice(0, 2), $(".score .big")], count); // prices never count up: every figure on the way would be a wrong price
+  once([...$$(".facts dt").slice(0, 2)], count); // prices and the review score never count up: every figure on the way would be wrong
 
   /* The before and after picture shows that it moves */
   const slide = $("#swap input"); let touched = false; $("#swap").addEventListener("pointerdown", () => touched = true); slide.addEventListener("keydown", () => touched = true);
