@@ -44,7 +44,7 @@ main{position:relative}
   .auto li.now a:before{bottom:0;height:4px;animation-duration:4.2s}
   .auto.held [open]>summary:after,.auto.held li.now a:before{animation-play-state:paused}
   @keyframes timer{from{transform:scaleX(0)}}
-  .list details>div>:not(img){animation:in .6s var(--ease) both}
+  .list details>div>:not(img,canvas){animation:in .6s var(--ease) both}
   .slices.auto li{flex:1}.slices.auto li.now{flex:5}
   .slices.auto li.now a:after{background:linear-gradient(0deg,rgba(14,38,33,.88),rgba(14,38,33,.1) 60%)}
 
@@ -52,6 +52,10 @@ main{position:relative}
   .read .w{opacity:.28;transition:opacity .35s}.read .w.lit{opacity:1}
   .words .wait,.words .wait:hover{border-color:rgba(245,245,242,.32)!important;background:rgba(14,38,33,.6)!important;color:var(--on-dark)!important;box-shadow:none!important}
 
+  /* current runs along the planner's wires, faster for the things that draw more */
+  .plan-wires .on .run{opacity:1;animation:feed var(--pace,2s) linear infinite;transition-delay:.8s}
+  @keyframes feed{to{stroke-dashoffset:-25}}
+  .plan:not(.seen) .run{animation-play-state:paused!important}
   /* a torch follows the pointer over the green sections */
   .torch{background-image:radial-gradient(520px at var(--mx,-600px) var(--my,-600px),rgba(245,183,0,.15),transparent 72%)}
   .me img{transition:transform .5s var(--ease)}

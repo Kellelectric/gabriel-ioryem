@@ -102,12 +102,12 @@ main h2{max-width:19ch;font-size:clamp(34px,3.7vw,56px);line-height:1.05}
 .list{margin-top:clamp(24px,3vw,44px)}
 .list details{max-width:680px;margin:0;border-top:1px solid var(--rule-dark);font-size:inherit}
 .list details:last-child{border-bottom:1px solid var(--rule-dark)}
-.list img{position:absolute;z-index:-2;inset:0 0 0 auto;width:64%;height:100%;object-fit:cover;object-position:60% 50%;animation:light .9s var(--ease)}
+.list :is(img,canvas){position:absolute;z-index:-2;inset:0 0 0 auto;width:64%;height:100%;object-fit:cover;object-position:60% 50%;animation:light .9s var(--ease)}
 @keyframes light{from{opacity:0;transform:scale(1.04)}}
-.list details:nth-child(3) img{object-position:26% 50%}
-.list details:nth-child(4) img{object-position:36% 50%}
-.list details:nth-child(5) img{object-position:39% 50%}
-.list details:nth-child(6) img{object-position:78% 50%}
+.list details:nth-child(3) :is(img,canvas){object-position:26% 50%}
+.list details:nth-child(4) :is(img,canvas){object-position:36% 50%}
+.list details:nth-child(5) :is(img,canvas){object-position:39% 50%}
+.list details:nth-child(6) :is(img,canvas){object-position:78% 50%}
 .list summary{padding:17px 0;font:500 clamp(22px,2.2vw,33px)/1.2 var(--head);font-stretch:104%;letter-spacing:-.025em;color:#dfe8e3;list-style:none;transition:color .15s}
 .list summary::-webkit-details-marker{display:none}
 .list summary:hover{color:#fff}
@@ -116,7 +116,7 @@ main h2{max-width:19ch;font-size:clamp(34px,3.7vw,56px);line-height:1.05}
 .problems>.fine{margin-top:34px;color:#dae5df}
 @media(max-width:1100px){
   .problems:after{display:none}
-  .list img{position:static;width:100%;height:auto;aspect-ratio:1.57;margin:0 0 10px;border-radius:18px}
+  .list :is(img,canvas){position:static;width:100%;height:auto;aspect-ratio:1.57;margin:0 0 10px;border-radius:18px}
 }
 
 /* what a visit costs */
@@ -197,16 +197,34 @@ main h3{font-family:var(--head);font-weight:600;font-stretch:106%;letter-spacing
 
 /* the words are the switches */
 .plan{position:relative;isolation:isolate;overflow:hidden}
-.plan-house{position:absolute;z-index:-1;right:0;bottom:0;width:min(62%,1100px);height:auto;filter:brightness(calc(.3 + var(--lit,.4) * 1.1));-webkit-mask:linear-gradient(90deg,transparent,#000 46%),linear-gradient(transparent,#000 40%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 46%),linear-gradient(transparent,#000 40%);mask-composite:intersect;transition:filter .5s}
+.list .acting>div>img{display:none}
+.plan-house{position:absolute;z-index:-1;right:0;top:clamp(84px,8.4vw,150px);width:min(61%,1120px);aspect-ratio:1720/968}
+.plan-view{position:absolute;inset:0;isolation:isolate;-webkit-mask:linear-gradient(90deg,transparent,#000 42%),linear-gradient(transparent,#000 24%,#000 78%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 42%),linear-gradient(transparent,#000 24%,#000 78%,transparent);mask-composite:intersect}
+.plan-view img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .9s}
+.plan-view .by-tv{mix-blend-mode:screen}
+.plan-house:not(.lamps) .by-lamps,.plan-house:not(.tv) .by-tv{opacity:0}
+/* one wire for each choice, from the battery to its place in the house */
+.plan-wires{position:absolute;inset:0;width:100%;height:100%}
+.plan-wires .line{stroke-dashoffset:100;transition:stroke-dashoffset .9s var(--ease)}
+.plan-wires .run{opacity:0;transition:opacity .3s}
+.plan-wires .on .line{stroke-dashoffset:0}
+.plan-wires circle{fill:var(--lamp);opacity:0;transform-box:fill-box;transform-origin:50% 50%;transform:scale(.2);transition:opacity .3s,transform .5s var(--ease)}
+.plan-wires .on circle{opacity:1;transform:none;transition-delay:.6s;filter:drop-shadow(0 0 12px rgba(245,183,0,.9))}
+.plan-wires .source{opacity:1;transform:none}
+.none .source{fill:#5f746b}
+.plan-tag{position:absolute;padding:8px 14px;border-radius:999px;background:var(--paper);color:var(--ink);font-size:15px;font-weight:600;white-space:nowrap;opacity:0;transform:translate(16px,-50%);transition:opacity .25s;pointer-events:none}
+.plan-tag.left{transform:translate(calc(-100% - 16px),-50%)}
+.plan-tag.on{opacity:1;transition-delay:.5s}
 .hint{margin-top:12px}
-.words{display:flex;flex-wrap:wrap;gap:10px;max-width:920px;margin:clamp(26px,3vw,42px) 0 clamp(32px,4vw,52px)}
+.words{display:flex;flex-wrap:wrap;gap:10px;max-width:min(44vw,680px);margin:clamp(26px,3vw,42px) 0 clamp(32px,4vw,52px)}
 .words button{min-height:54px;padding:0 24px;border:1px solid rgba(245,245,242,.32);border-radius:999px;background:rgba(14,38,33,.6);color:var(--on-dark);font:500 clamp(18px,1.6vw,23px)/1 var(--head);font-stretch:104%;letter-spacing:-.015em;cursor:pointer;transition:background .15s,color .15s,border-color .15s,box-shadow .4s}
 .words button:hover{border-color:var(--lamp)}
 .words [aria-pressed=true]{border-color:var(--lamp);background:var(--lamp);color:var(--ink);font-weight:600;box-shadow:0 0 34px -4px rgba(245,183,0,.55)}
-.hours{display:grid;grid-template-columns:auto minmax(160px,380px) auto;align-items:center;gap:12px 26px}
+.hours{display:grid;grid-template-columns:1fr auto;max-width:min(44vw,560px);align-items:center;gap:4px 26px}
+.hours input{grid-row:2;grid-column:1/-1}
 .hours output{font-weight:650;font-variant-numeric:tabular-nums}
 input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--lamp);cursor:pointer}
-.result{margin:clamp(26px,3vw,44px) 0 30px;max-width:20ch;font:400 clamp(30px,3.7vw,56px)/1.12 var(--head);font-stretch:104%;letter-spacing:-.03em;text-wrap:balance}
+.result{margin:clamp(26px,3vw,44px) 0 30px;max-width:27ch;font:400 clamp(30px,3.7vw,56px)/1.12 var(--head);font-stretch:104%;letter-spacing:-.03em;text-wrap:balance}
 .result strong{font-weight:600;color:var(--lamp)}
 details{margin-top:32px;max-width:62ch;font-size:16px}
 summary{padding:12px 0;font-weight:600;cursor:pointer}
@@ -221,7 +239,8 @@ details p+p{margin-top:12px}
 .slices li:is(:hover,:focus-within){flex:5!important}
 .slices a{position:relative;display:block;height:100%;overflow:hidden;border-radius:18px;background:var(--night);color:#fff;text-decoration:none}
 .slices picture{display:contents}
-.slices img{width:100%;height:100%;object-fit:cover}
+.slices :is(img,canvas){width:100%;height:100%;object-fit:cover}
+.slices canvas{position:absolute;inset:0}
 .slices a:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,38,33,.92),rgba(14,38,33,.58) 55%,rgba(14,38,33,.12) 85%)}
 .slices li:first-child a:after{background:linear-gradient(0deg,rgba(14,38,33,.88),rgba(14,38,33,.1) 60%)}
 .slices span{position:absolute;z-index:1;left:50%;bottom:22px;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);font-size:16.5px;font-weight:600;line-height:1.1;white-space:nowrap}
@@ -322,14 +341,17 @@ form .fine{margin-top:18px;color:#46534c}
   .shots li:first-child img{height:80vw}
   .jobs li{grid-template-columns:minmax(0,1fr)}
   .steps{grid-template-columns:1fr;gap:30px}
-  .plan{padding-bottom:60vw!important}
-  .plan-house{width:100%;-webkit-mask:linear-gradient(transparent,#000 34%);mask:linear-gradient(transparent,#000 34%)}
-  .slices img{object-position:50% 50%!important}
+  /* the house stays under the header while you choose, so you see each thing come on */
+  .plan{display:flex;flex-direction:column;align-items:flex-start;overflow:clip}
+  .plan :is(h2,.hint){order:-2}
+  .plan-house{order:-1;position:sticky;z-index:3;top:60px;width:calc(100% + var(--gut)*2);margin:22px calc(var(--gut)*-1) 0;background:var(--petrol)}
+  .plan .words,.plan .hours{max-width:none}.plan .hours{width:100%}
+  .plan-tag{padding:5px 11px;font-size:13px}.plan-tag,.plan-tag.left{transform:translate(-50%,-165%)}.plan-tag.left{transform:translate(-78%,-165%)}
+  .plan-view{-webkit-mask:linear-gradient(#000 84%,transparent);mask:linear-gradient(#000 84%,transparent)}
+  .slices :is(img,canvas){object-position:50% 50%!important}
   .slices{overflow-x:auto;height:104vw;margin-inline:calc(var(--gut)*-1);padding:0 var(--gut);scroll-snap-type:x mandatory;scroll-padding:var(--gut);-webkit-overflow-scrolling:touch}
   .slices li,.slices li:first-child,.slices li:is(:hover,:focus-within){flex:0 0 72vw!important;scroll-snap-align:start}
   .slices span,.slices li:first-child span{left:20px;right:20px;bottom:20px;writing-mode:horizontal-tb;transform:none;font-size:23px;white-space:normal}
-  .hours{grid-template-columns:1fr auto}
-  .hours input{grid-row:2;grid-column:1/-1}
 }
 @media(max-width:560px){
   .more{grid-template-columns:1fr}

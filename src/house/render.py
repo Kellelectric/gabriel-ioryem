@@ -30,6 +30,11 @@ for g in GR: V.lightgroups.add(name=g)
 known=set(GR)
 for ob in bpy.data.objects:
   if ob.lightgroup and ob.lightgroup not in known: ob.hide_render=ob.type=='LIGHT'; ob.lightgroup=''
+if os.environ.get('PLAN'):  # the planner's house: the television has its own light, so it can be chosen apart from the lamps
+  V.lightgroups.add(name='tv'); m=bpy.data.materials['tv']
+  for ob in bpy.data.objects:
+    if ob.type=='MESH' and any(s.material==m for s in ob.material_slots): ob.lightgroup='tv'
+  l=bpy.data.lights.new('tvglow','AREA'); l.energy=70; l.color=(.42,.64,1); l.shape='RECTANGLE'; l.size=2.2; l.size_y=1.1; ob=bpy.data.objects.new('tvglow',l); ob.location=P(-3.6,2.02,-1.36); ob.rotation_euler=P(0,-.12,1).to_track_quat('-Z','Y').to_euler(); ob.lightgroup='tv'; ob.visible_camera=False; S.collection.objects.link(ob)
 V.use_pass_z=True; V.use_pass_object_index=True; V.cycles.denoising_store_passes=True
 p,tg,f,sh=(*CARD[1:],(float(HERO or 0),float(os.environ.get('UP','0')))) if CARD else VIEW[fmt][ch]; cd=bpy.data.cameras.new('c'); co=bpy.data.objects.new('c',cd); S.collection.objects.link(co); S.camera=co; cd.sensor_fit='VERTICAL'; cd.angle=math.radians(f*float(os.environ.get('ZOOM','1'))); cd.clip_end=3000; co.location=P(*p); co.rotation_euler=(P(*tg)-P(*p)).to_track_quat('-Z','Y').to_euler()
 
@@ -40,4 +45,4 @@ if sys.argv[1]=='cctv':
   l=bpy.data.lights.new('key','AREA'); l.energy=14; l.size=.6; l.color=(1,.86,.7); o=bpy.data.objects.new('key',l); o.location=P(7.6,3.9,14.4); o.rotation_euler=(P(5,2.7,12.1)-o.location).to_track_quat('-Z','Y').to_euler(); o.lightgroup='own'; S.collection.objects.link(o)
 mx=max(W,H)/H; cd.shift_x=-sh[0]*W/H; cd.shift_y=sh[1]
 r.image_settings.media_type='MULTI_LAYER_IMAGE' if hasattr(r.image_settings,'media_type') else None; r.image_settings.file_format='OPEN_EXR_MULTILAYER'; r.image_settings.color_depth='16'; r.image_settings.exr_codec='ZIP'
-out=f"{HERE}/out/{'hero' if HERO else 'card'}-{sys.argv[1]}{os.environ.get('TAG','')}.exr" if CARD else f'{HERE}/out/{ch}-{fmt}.exr'; r.filepath=out; r.use_file_extension=False; bpy.ops.render.render(write_still=True); print('DONE',out)
+out=f"{HERE}/out/{'hero' if HERO else 'card'}-{sys.argv[1]}{os.environ.get('TAG','')}.exr" if CARD else f"{HERE}/out/{os.environ.get('PLAN') or ch}-{fmt}.exr"; r.filepath=out; r.use_file_extension=False; bpy.ops.render.render(write_still=True); print('DONE',out)

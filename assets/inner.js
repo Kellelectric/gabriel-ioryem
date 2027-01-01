@@ -1,4 +1,5 @@
 // Motion and small automations for every page except the homepage. The pages are complete without this file.
+import { deck } from "/assets/deck.js?v=1";
 import { $, $$, ahead, auto, cable, count, dock, headings, hover, lamps, on, once, rows, sign, still, torch } from "/assets/motion-kit.js?v=3";
 
 const study = $(".study"), tools = $$(".tool"), index = $(".project-grid"), sheet = $(".sheet");
@@ -52,7 +53,7 @@ if (!still) {
 
   if (index) {
     const cards = $$(".project-card", index);
-    lamps($$(".shot", index)); headings($$(".index-end h2")); rows($$(".places"));
+    if (!deck(cards, { hover })) lamps($$(".shot", index)); headings($$(".index-end h2")); rows($$(".places"));
     if (hover) cards.forEach(c => { c.addEventListener("pointermove", e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; c.style.setProperty("--mx", x * 100 + "%"); c.style.setProperty("--my", y * 100 + "%"); c.style.transform = `perspective(1400px) rotateY(${((x - .5) * 3).toFixed(2)}deg) rotateX(${((.5 - y) * 3).toFixed(2)}deg)`; }); c.addEventListener("pointerleave", () => { c.style.transform = ""; }); });
     cable({ from: index, end: $(".index-end .btn"), heads: [...cards.filter(c => c.offsetLeft === cards[0].offsetLeft).map(c => $("h2", c)), $(".index-end h2")] });
   }
