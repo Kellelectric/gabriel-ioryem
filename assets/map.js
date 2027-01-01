@@ -1,6 +1,6 @@
 // The night map in "Work we've done". A cable leaves the office in Gwarinpa and lights each place Kell Electricals has worked.
 // Everything it says is also written elsewhere on the page, so the page is complete without it.
-import { $, $$, auto, once, still } from "/assets/motion-kit.js?v=3";
+import { $, $$, auto, once, still } from "/assets/motion-kit.js?v=4";
 
 // x and y are the real positions (OpenStreetMap), north up, on a 760 by 640 drawing. "wire" runs from the place before it.
 export const PLACES = [
@@ -43,6 +43,6 @@ if (host) {
     // the photos are fetched before the map is reached, and the whole cable lights in about two seconds
     once(box, () => PLACES.forEach(p => { if (p.img) new Image().src = `/assets/work/${p.img}.webp`; }), "0px 0px 300% 0px");
     once(box, () => { box.classList.remove("asleep"); PLACES.forEach((_, i) => setTimeout(light, i * 200, i)); }, "0px 0px -20% 0px");
-    auto(box, box, "map", () => show((now + 1) % PLACES.length), off => card.setAttribute("aria-live", off ? "polite" : "off"));
+    auto(box, box, PLACES.length, () => show((now + 1) % PLACES.length), off => card.setAttribute("aria-live", off ? "polite" : "off"));
   }
 }

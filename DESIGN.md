@@ -68,7 +68,7 @@ Archivo, wide and firm, for headings, prices and the clock. Inter for reading, b
 
 ## Layout
 
-Text sits left, the scene sits right. On phones the scene is above and the text below. Backgrounds run full width and content sits in a 1240 px column. In a study the heading sits left and its text right, and pictures, labs and the closing invitation run edge to edge between the parts.
+Text sits left, the scene sits right. On phones the scene is above and the text below. Backgrounds run full width and content sits in a 1240 px column. In a study the heading sits left and its text right, and pictures, tours and the closing invitation run edge to edge between the parts.
 
 ## Elevation & Depth
 
@@ -99,13 +99,14 @@ One idea: the power coming on. `assets/motion.css` and `assets/motion.js` hold a
 - Lamps: pictures start slightly dim and brighten once, smoothly. Nothing on the site flashes or flickers: on a phone it reads as a fault.
 - Stories (`assets/acts.js`): each picture beside "What people call me about" acts out its problem once when it opens, then rests. Moving parts are real frames from `src/house/acts.py`, drawn over the still picture. Lights sink and swell over at least half a second.
 - Planner (`assets/plan.js`): every choice gets a wire from the battery to its place in the house, and the lamps and television come on in the picture. On phones the house stays in view while you choose.
+- Travelling pictures (`assets/tour.js`): in a study, the view moves to the part you open and current runs along the real conductors, cables or pipes in the picture. On the homepage the same view follows the steps as you read them. A marker lands on the part, waits and leaves. Never replace these with boxes and arrows.
 - Cards (`assets/deck.js`): study cards have depth, lean as they pass and light up once. One renderer draws them all.
 - Prices never count up, because every figure on the way would be a wrong price.
-- Lists: the problems and the studies move on by themselves. They wait while pointed at or focused, stop on a choice, and always have a Pause button.
+- Lists: the problems and the studies move on by themselves. They go round once and rest. They wait while pointed at or focused, and a choice stops them. There is no Pause button: the owner finds it generic.
 - Opening: if the visitor does nothing for a few seconds the grid goes off once and comes back.
 - Between pages: the picture you tap grows into the study it opens (`assets/cross.js`). Browsers without support simply open the page.
 - Green sections on the homepage and the bands in studies open like a shutter as they come up.
-- Studies (`assets/inner.js`): the steps light one by one, drawings assemble and carry current, and the interactive drawing plays itself with a Pause button. The yellow panel switches on at the end.
+- Studies (`assets/inner.js`): the steps light one by one, drawings assemble and carry current, and the travelling picture goes round once by itself. The yellow panel switches on at the end.
 - Calculators: the answer moves when it changes, and "Ask me about these numbers" takes them to the form. They stay in the visitor's browser until they send the message.
 - Night map (`assets/map.js`): a cable runs from the office in Gwarinpa and lights each place worked in. Positions are the districts, never a client's address, and every job on it must also be in the page. New jobs need a line in `PLACES`. All nine places are lit about two seconds after it comes into view; only the job card moves on by itself.
 - Speed: pictures are fetched about three screens ahead (`ahead` in the kit) and phones get the smaller version. Fonts and pictures are kept for 30 days, so a changed picture needs a new file name or a new `?v=`.

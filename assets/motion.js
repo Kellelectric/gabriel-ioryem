@@ -3,7 +3,7 @@ import { officeAt } from "/assets/home-model.mjs?v=2";
 
 import { stage } from "/assets/acts.js?v=1";
 import { deck } from "/assets/deck.js?v=1";
-import { $, $$, ahead, auto, cable, count, dock, headings, hover, lamps, on, once, rows, sign, split, still, torch, tween, clamp } from "/assets/motion-kit.js?v=3";
+import { $, $$, ahead, auto, cable, count, dock, headings, hover, lamps, on, once, rows, sign, split, still, torch, tween, clamp } from "/assets/motion-kit.js?v=4";
 
 ahead();
 
@@ -23,7 +23,7 @@ if (!still) {
   const heads = headings($$("main section:not(.night) h2"));
   lamps($$(".me img,.swap,.second>img,.also img,.shots img")); if (!deck($$(".slices a"), { hover })) lamps($$(".slices")); for (const list of [".also", ".shots"]) $$(list + ">li").forEach((li, i) => $("img", li).style.setProperty("--i", i));
   rows($$(".facts,.prices,.jobs,.places,.more,.picks"));
-  once([...$$(".facts dt").slice(0, 2), $(".score .big")], count); // prices never count up: every figure on the way would be a wrong price
+  once([...$$(".facts dt").slice(0, 2)], count); // prices and the review score never count up: every figure on the way would be wrong
 
   /* The before and after picture shows that it moves */
   const slide = $("#swap input"); let touched = false; $("#swap").addEventListener("pointerdown", () => touched = true); slide.addEventListener("keydown", () => touched = true);
@@ -38,10 +38,10 @@ if (!still) {
   const steady = () => { const now = problems.findIndex(d => d.open); list.style.minHeight = ""; const tall = Math.max(...problems.map(d => { d.open = true; problems.forEach(o => o !== d && (o.open = false)); return list.offsetHeight; })); problems.forEach((d, i) => d.open = i === now); list.style.minHeight = tall + "px"; };
   steady(); let width = innerWidth; addEventListener("resize", () => { if (innerWidth !== width) { width = innerWidth; steady(); } }); document.fonts?.ready.then(steady);
   stage(list); // each picture acts out its problem
-  auto(list, list, "list of problems", () => { const i = problems.findIndex(d => d.open), n = problems[(i + 1) % problems.length]; problems.forEach(d => d.open = d === n); });
+  auto(list, list, problems.length, () => { const i = problems.findIndex(d => d.open), n = problems[(i + 1) % problems.length]; problems.forEach(d => d.open = d === n); });
   if (matchMedia("(min-width: 801px) and (hover: hover)").matches) {
     const row = $(".slices"), cuts = [...row.children]; let at = 0; cuts[0].classList.add("now");
-    auto(row, row, "studies", () => { cuts[at].classList.remove("now"); at = (at + 1) % cuts.length; cuts[at].classList.add("now"); });
+    auto(row, row, cuts.length, () => { cuts[at].classList.remove("now"); at = (at + 1) % cuts.length; cuts[at].classList.add("now"); });
   }
 
   /* Once, if the visitor is only looking: the grid goes, the house stays on, the grid comes back */

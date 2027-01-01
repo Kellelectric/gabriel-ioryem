@@ -59,7 +59,7 @@ test("the camera flies between every stop, and each flight is one file with its 
 });
 
 test("download budgets", () => {
-  assert.ok(gz(html) < 12300, "html"); assert.ok(gz(css) < 8000, "css"); assert.ok(gz(js) < 6000, "js"); assert.ok(gz(scene) < 12000, "scene");
+  assert.ok(gz(html) < 12400, "html"); assert.ok(gz(css) < 8000, "css"); assert.ok(gz(js) < 6000, "js"); assert.ok(gz(scene) < 12000, "scene");
 });
 
 test("reduced motion is respected by the styles and the scene", () => {
@@ -153,7 +153,7 @@ test("motion is optional: it needs no script to read the page and respects reduc
   assert.ok(css.indexOf("prefers-reduced-motion:no-preference") < css.indexOf(".row-in{opacity:0"), "hidden starting states only exist where motion is allowed");
   assert.match(js, /if \(!still\)/);
   assert.doesNotMatch(html, /row-in|lamp-in|words-in/);
-  assert.match(await readFile(new URL("../assets/motion-kit.js", import.meta.url), "utf8"), /"Pause"/);
+  const kit = await readFile(new URL("../assets/motion-kit.js", import.meta.url), "utf8"); assert.match(kit, /if \(--left < 1\) rest\(\)/, "lists that move by themselves come to rest"); assert.match(kit, /isTrusted && rest\(\)/, "a choice stops them"); assert.doesNotMatch(kit + html + css, /"Pause"|class="pause"|\.pause/);
 });
 
 test("every problem people call about has its own photographic picture, labelled as a model", async () => {

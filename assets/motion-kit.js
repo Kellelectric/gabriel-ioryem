@@ -18,17 +18,15 @@ export const ahead = () => { const go = () => $$("img[loading=lazy]").forEach(i 
 /** Counts a figure up to the value already on the page. */
 export const count = el => { const node = [...el.childNodes].find(n => n.nodeType === 3 && /\d/.test(n.data)); if (!node) return; const full = node.data, m = full.match(/[\d,]*\.?\d+/), end = +m[0].replace(/,/g, ""), dp = (m[0].split(".")[1] || "").length, commas = m[0].includes(","); tween(1500, k => { const v = end * (1 - (1 - k) ** 4); node.data = k === 1 ? full : full.replace(m[0], commas ? Math.round(v).toLocaleString("en") : v.toFixed(dp)); }); };
 
-/** A list that moves on by itself. It waits while someone points at it or tabs into it, and stops for good on a choice or on Pause. */
-export const auto = (host, zone, name, next, changed) => {
-  const button = document.createElement("button"), held = new Set(["away"]); button.type = "button"; button.className = "pause"; button.textContent = "Pause";
-  const set = (why, yes) => { yes ? held.add(why) : held.delete(why); host.classList.toggle("held", held.size > 0); };
-  const stop = off => { set("off", off); button.toggleAttribute("data-off", off); button.textContent = off ? "Play" : "Pause"; button.setAttribute("aria-label", (off ? "Play" : "Pause") + " the " + name); changed?.(off); };
-  host.classList.add("auto"); host.after(button); stop(false);
-  button.addEventListener("click", () => stop(!held.has("off")));
-  host.addEventListener("click", e => e.isTrusted && stop(true));
+/** A list that moves on by itself, once round, and then rests. It waits while someone points at it or tabs into it, and a choice stops it for good. */
+export const auto = (host, zone, rounds, next, changed) => {
+  const held = new Set(["away"]), set = (why, yes) => { yes ? held.add(why) : held.delete(why); host.classList.toggle("held", held.size > 0); };
+  const rest = () => { set("done", true); host.classList.add("rest"); changed?.(true); }; let left = rounds;
+  host.classList.add("auto", "held"); changed?.(false);
+  host.addEventListener("click", e => e.isTrusted && rest());
   host.addEventListener("pointerenter", e => e.pointerType === "mouse" && set("over", true)); host.addEventListener("pointerleave", () => set("over", false));
   host.addEventListener("focusin", () => set("focus", true)); host.addEventListener("focusout", () => set("focus", false));
-  host.addEventListener("animationend", e => { if (e.animationName === "timer") next(); });
+  host.addEventListener("animationend", e => { if (e.animationName !== "timer" || held.has("done")) return; next(); if (--left < 1) rest(); });
   new IntersectionObserver(([e]) => set("away", !e.isIntersecting), { rootMargin: "-30% 0px -30% 0px" }).observe(zone);
 };
 

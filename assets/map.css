@@ -25,7 +25,6 @@
 .map-job p{font-size:16.5px;line-height:1.5}
 .tick{position:absolute;left:0;bottom:0;width:100%;height:4px;background:var(--lamp);transform:scaleX(0);transform-origin:0 50%}
 .map-note{margin:14px 0 34px;color:var(--soft-dark);font-size:14.5px}
-.map .pause{margin-top:16px}
 @media(max-width:900px){
   .map-in{grid-template-columns:minmax(0,1fr)}
   .map-card{height:400px}
@@ -43,6 +42,7 @@
   @keyframes spark{from{stroke-dashoffset:0;opacity:1}to{stroke-dashoffset:-100;opacity:1}}
   .map-job{animation:in .3s var(--ease)}
   .auto .tick{animation:timer 4s linear both}
+  .auto.rest .tick{display:none}
   .auto.held .tick{animation-play-state:paused}
   .map-in{transition:filter .4s}
   .map-in.asleep{filter:brightness(.35)}

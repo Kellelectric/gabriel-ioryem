@@ -27,3 +27,9 @@
 /assets/calls/*
   ! Cache-Control
   Cache-Control: public, max-age=2592000
+/assets/plan/*
+  ! Cache-Control
+  Cache-Control: public, max-age=2592000
+/assets/tour/*
+  ! Cache-Control
+  Cache-Control: public, max-age=2592000
