@@ -102,11 +102,11 @@ One idea: the power coming on. `assets/motion.css` and `assets/motion.js` hold a
 - Travelling pictures (`assets/tour.js`): in a study, the view moves to the part you open and current runs along the real conductors, cables or pipes in the picture. On the homepage the same view follows the steps as you read them. A marker lands on the part, waits and leaves. Never replace these with boxes and arrows.
 - Cards (`assets/deck.js`): study cards have depth, lean as they pass and light up once. One renderer draws them all.
 - Prices never count up, because every figure on the way would be a wrong price.
-- Lists: the problems and the studies move on by themselves. They wait while pointed at or focused, stop on a choice, and always have a Pause button.
+- Lists: the problems and the studies move on by themselves. They go round once and rest. They wait while pointed at or focused, and a choice stops them. There is no Pause button: the owner finds it generic.
 - Opening: if the visitor does nothing for a few seconds the grid goes off once and comes back.
 - Between pages: the picture you tap grows into the study it opens (`assets/cross.js`). Browsers without support simply open the page.
 - Green sections on the homepage and the bands in studies open like a shutter as they come up.
-- Studies (`assets/inner.js`): the steps light one by one, drawings assemble and carry current, and the interactive drawing plays itself with a Pause button. The yellow panel switches on at the end.
+- Studies (`assets/inner.js`): the steps light one by one, drawings assemble and carry current, and the travelling picture goes round once by itself. The yellow panel switches on at the end.
 - Calculators: the answer moves when it changes, and "Ask me about these numbers" takes them to the form. They stay in the visitor's browser until they send the message.
 - Night map (`assets/map.js`): a cable runs from the office in Gwarinpa and lights each place worked in. Positions are the districts, never a client's address, and every job on it must also be in the page. New jobs need a line in `PLACES`. All nine places are lit about two seconds after it comes into view; only the job card moves on by itself.
 - Speed: pictures are fetched about three screens ahead (`ahead` in the kit) and phones get the smaller version. Fonts and pictures are kept for 30 days, so a changed picture needs a new file name or a new `?v=`.

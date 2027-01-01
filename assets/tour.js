@@ -1,6 +1,6 @@
 // A picture that takes you round: the view travels to each part, and current runs along the real equipment on the way.
 // Used by the interactive parts of the studies (.tour) and by the steps on the homepage (.walk). Without this file every part is simply open.
-import { $, $$, auto, still } from "/assets/motion-kit.js?v=3";
+import { $, $$, auto, still } from "/assets/motion-kit.js?v=4";
 
 const nums = s => (s || "").trim().split(/[\s,]+/).filter(Boolean).map(Number);
 /** Size and place of a picture (iw x ih) in a view (w x h) so that x, y (0 to 1) sits as near `to` as the picture's edges allow. */
@@ -57,7 +57,7 @@ for (const host of $$(".tour")) {
   host.classList.add("ready"); steady(); document.fonts?.ready.then(steady); let w = innerWidth; addEventListener("resize", () => { if (innerWidth !== w) { w = innerWidth; steady(); } });
   // on a phone the tapped part stays under the finger while the one above it closes
   buttons.forEach((b, i) => b.addEventListener("click", e => { const was = b.getBoundingClientRect().top; choose(i); if (e.isTrusted && innerWidth < 801) scrollBy({ top: b.getBoundingClientRect().top - was, behavior: "instant" }); })); near(host, () => view.show(now));
-  if (!still) auto(list, $(".tour-view", host), "tour", () => choose((now + 1) % items.length));
+  if (!still) auto(list, $(".tour-view", host), items.length, () => choose((now + 1) % items.length));
 }
 
 /* The homepage: the picture follows the step you are reading */

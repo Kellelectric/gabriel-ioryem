@@ -1,6 +1,6 @@
 // Motion and small automations for every page except the homepage. The pages are complete without this file.
 import { deck } from "/assets/deck.js?v=1";
-import { $, $$, ahead, cable, count, dock, headings, hover, lamps, on, once, rows, sign, still, torch } from "/assets/motion-kit.js?v=3";
+import { $, $$, ahead, cable, count, dock, headings, hover, lamps, on, once, rows, sign, still, torch } from "/assets/motion-kit.js?v=4";
 
 const study = $(".study"), tools = $$(".tool"), index = $(".project-grid"), sheet = $(".sheet");
 

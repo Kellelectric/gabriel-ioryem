@@ -47,7 +47,7 @@
 /* the line under the open part is the time left before the next one */
 .tour-list.auto li:has([aria-expanded=true]):before{content:"";position:absolute;inset:-1px 0 auto;height:2px;background:var(--copper);transform-origin:0 50%;animation:timer 7.5s linear both}
 .tour-list.auto.held li:before{animation-play-state:paused!important}
-.tour-list+.pause{justify-self:start;align-self:start;margin-top:18px}
+.tour-list.auto.rest li:before{display:none}
 .tour>.tour-note{max-width:80ch;color:#bed4cc;font-size:14px}
 
 .walk{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,8fr);gap:0 clamp(32px,5vw,84px);margin-top:36px}
